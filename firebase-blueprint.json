@@ -1,0 +1,260 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "User profile, visual theme, modern font selection, and cloud synchronization settings.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this profile."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in cloud sync profile."
+        },
+        "themeId": {
+          "type": "string",
+          "enum": [
+            "sunset_coral", "midnight_rose", "magenta_vinyl", "ocean_wave", "deep_violet",
+            "emerald_mint", "solar_amber", "neon_lime", "crimson_velvet", "aurora_slate"
+          ],
+          "description": "Active application theme identifier."
+        },
+        "dynamicCoverTheme": {
+          "type": "boolean",
+          "description": "Whether Material You extracts dynamic colors from active album art."
+        },
+        "fontId": {
+          "type": "string",
+          "enum": ["plus_jakarta_sans", "inter", "outfit", "space_grotesk"],
+          "description": "Active clean modern typography identifier."
+        },
+        "preferredCloudProvider": {
+          "type": "string",
+          "enum": ["GOOGLE_DRIVE", "DROPBOX", "ONEDRIVE", "OTHER_CLOUD"],
+          "description": "Preferred external cloud storage provider for media backups."
+        },
+        "autoScanEnabled": {
+          "type": "boolean",
+          "description": "Whether linked local folders auto-rescan on app launch."
+        },
+        "lastSyncDevice": {
+          "type": "string",
+          "description": "Optional human-readable device name of last sync."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on every update."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "themeId",
+        "fontId",
+        "preferredCloudProvider",
+        "autoScanEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MediaCategory": {
+      "title": "MediaCategory",
+      "description": "Custom user-defined music or video category for organizing the media library.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Category display name."
+        },
+        "iconKey": {
+          "type": "string",
+          "description": "Material icon identifier key."
+        },
+        "colorHex": {
+          "type": "string",
+          "description": "Hex accent color string (#RRGGBB)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "iconKey", "colorHex", "createdAt", "updatedAt"]
+    },
+    "UserPlaylist": {
+      "title": "UserPlaylist",
+      "description": "User-created custom audio/video playlist synchronized across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Playlist title."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short playlist description."
+        },
+        "trackIds": {
+          "type": "array",
+          "description": "Bounded list (max 200) of SyncedMediaItem document IDs."
+        },
+        "accentHex": {
+          "type": "string",
+          "description": "Playlist cover accent hex color."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "name", "description", "trackIds", "accentHex", "createdAt", "updatedAt"]
+    },
+    "SyncedMediaItem": {
+      "title": "SyncedMediaItem",
+      "description": "Synced metadata, categorization, favorite status, and external cloud backup state for a local audio or video item.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Track or video title."
+        },
+        "artist": {
+          "type": "string",
+          "description": "Artist or creator name."
+        },
+        "album": {
+          "type": "string",
+          "description": "Album or collection name."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["AUDIO", "VIDEO"],
+          "description": "Whether the media item is audio or video."
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Assigned category identifier."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the user marked this item as favorite."
+        },
+        "durationMs": {
+          "type": "integer",
+          "description": "Media duration in milliseconds."
+        },
+        "fileSizeBytes": {
+          "type": "integer",
+          "description": "Media file size in bytes."
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "MIME type (e.g., audio/mpeg, video/mp4)."
+        },
+        "folderName": {
+          "type": "string",
+          "description": "Source folder name used for automatic playlist grouping."
+        },
+        "localUri": {
+          "type": "string",
+          "description": "Optional last known content URI on device."
+        },
+        "cloudProvider": {
+          "type": "string",
+          "enum": ["NONE", "GOOGLE_DRIVE", "DROPBOX", "ONEDRIVE", "OTHER_CLOUD"],
+          "description": "Cloud provider where this file was backed up."
+        },
+        "backedUp": {
+          "type": "boolean",
+          "description": "Whether the media file has been backed up to external cloud storage."
+        },
+        "cloudBackupPath": {
+          "type": "string",
+          "description": "Optional URI or file reference in Google Drive / Dropbox / cloud storage."
+        },
+        "playCount": {
+          "type": "integer",
+          "description": "Total playback count across devices."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "artist",
+        "album",
+        "mediaType",
+        "categoryId",
+        "favorite",
+        "durationMs",
+        "fileSizeBytes",
+        "mimeType",
+        "folderName",
+        "cloudProvider",
+        "backedUp",
+        "playCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Per-user visual theme, modern font choice, and cloud sync settings."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/MediaCategory" },
+      "description": "Custom categories created by the user to organize music and videos."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/UserPlaylist" },
+      "description": "Custom playlists synchronized across user devices."
+    },
+    "/users/{userId}/mediaItems/{itemId}": {
+      "schema": { "$ref": "#/entities/SyncedMediaItem" },
+      "description": "Synced library catalog entries, categories, favorites, and cloud backup status."
+    }
+  }
+}

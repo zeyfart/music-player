@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Music Player</string>
+
+    <!-- World Languages -->
+    <string name="language_section_title">Language</string>
+    <string name="language_section_subtitle">Choose your preferred app language anytime</string>
+    <string name="language_picker_title">Select Language</string>
+    <string name="language_picker_subtitle">Available in 18 world languages with instant switching</string>
+    <string name="language_search_placeholder">Search language or country…</string>
+    <string name="language_current_badge">Active</string>
+    <string name="language_rtl_badge">RTL</string>
+
+    <!-- Auth -->
+    <string name="auth_headline">Your Music &amp; Videos, Everywhere With You</string>
+    <string name="auth_subtitle">Scan local files automatically, build smart playlists, customize studio themes, and back up safely to the cloud.</string>
+    <string name="auth_google_button">Sign in with Google</string>
+    <string name="auth_guest_button">Continue as Guest</string>
+    <string name="auth_guest_badge">Guest Mode</string>
+    <string name="auth_guest_exit">Return to Sign-In</string>
+    <string name="auth_guest_user">Guest User</string>
+    <string name="auth_local_session">Local Session</string>
+    <string name="auth_default_user">Music Player User</string>
+    <string name="auth_feature_scan">Auto Folder Scanning &amp; Smart Playlists</string>
+    <string name="auth_feature_media">High-Quality MP3 &amp; Video Player</string>
+    <string name="auth_feature_cloud">Cloud Sync &amp; Drive / Dropbox Backup</string>
+    <string name="auth_sign_out">Sign Out</string>
+    <string name="auth_signing_in">Signing in…</string>
+    <string name="auth_or">or</string>
+
+    <!-- Navigation -->
+    <string name="nav_library">Library</string>
+    <string name="nav_playlists">Playlists</string>
+    <string name="nav_radio">Radio</string>
+    <string name="nav_cloud">Cloud</string>
+    <string name="nav_appearance">Studio</string>
+    <string name="nav_collections">Collections</string>
+
+    <!-- Library & Scanner -->
+    <string name="library_title">Browse</string>
+    <string name="library_header_subtitle">All your local tracks, videos, and smart folders</string>
+    <string name="search_placeholder">Search songs, videos, artists or folders…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_music">Tracks</string>
+    <string name="filter_videos">Videos</string>
+    <string name="filter_favorites">Favorites</string>
+    <string name="media_type_audio">Music</string>
+    <string name="media_type_video">Video</string>
+    <string name="action_auto_scan_device">Scan Phone Media</string>
+    <string name="action_rescan_device">Scan Device</string>
+    <string name="action_scan_folder">Scan Folder</string>
+    <string name="action_pick_files">Pick Files</string>
+    <string name="action_pick_video">Pick Video</string>
+    <string name="action_rescan">Rescan</string>
+    <string name="action_scanning">Scanning…</string>
+    <string name="action_add_category">New Category</string>
+    <string name="action_share">Share</string>
+    <string name="action_backup">Back Up to Cloud</string>
+    <string name="action_add_to_playlist">Add to Playlist</string>
+    <string name="action_change_category">Change Category</string>
+    <string name="action_delete">Remove</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_create">Create</string>
+    <string name="action_save">Save</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_open_settings">Open Settings</string>
+    <string name="action_grant_permission">Grant Permission</string>
+    <string name="library_categories_heading">Categories</string>
+    <string name="library_my_list_heading">My List</string>
+    <string name="library_folders_heading">Linked Folders</string>
+    <string name="library_collections_pill">Artists &amp; Albums</string>
+    <string name="library_no_results_title">No matching tracks or videos</string>
+    <string name="library_no_results_body">Try clearing your search or choosing another filter.</string>
+    <string name="library_partial_access_title">Partial Video Access</string>
+    <string name="library_partial_access_body">Allow full media access or select additional videos.</string>
+    <string name="library_permission_needed_title">Media Permission Needed</string>
+    <string name="library_permission_needed_body">Allow audio &amp; video access to scan your phone automatically, or pick a folder.</string>
+    <string name="library_stats_tracks">%1$d Tracks</string>
+    <string name="library_stats_videos">%1$d Videos</string>
+    <string name="library_stats_favorites">%1$d Favs</string>
+    <string name="library_pill_remix">Tracks</string>
+    <string name="library_pill_favorites">Favorites</string>
+    <string name="library_pill_videos">Videos</string>
+    <string name="library_pill_recent">Recent</string>
+
+    <!-- Empty states -->
+    <string name="empty_library_title">Pull Music &amp; Videos From Your Phone</string>
+    <string name="empty_library_body">Grant media access so Music Player automatically detects all MP3s, audio files, and videos on your device, sorts them into categories, and builds smart playlists.</string>
+
+    <!-- Grouped Media Collections -->
+    <string name="collections_title">Collection</string>
+    <string name="collections_subtitle">Media grouped by artist, album, and genre</string>
+    <string name="collections_banner_title">Artist • Album • Genre</string>
+    <string name="collections_banner_subtitle">Explore all detected audio and video files grouped neatly</string>
+    <string name="group_by_artist">Artists</string>
+    <string name="group_by_album">Albums</string>
+    <string name="group_by_genre">Genres</string>
+    <string name="collections_search_placeholder">Search artist, album, genre or track…</string>
+    <string name="collections_empty_title">Nothing to group yet</string>
+    <string name="collections_empty_body">Once you scan phone storage or folders, audio and video files are grouped automatically by artist, album, and genre.</string>
+    <string name="collections_play_all">Play All</string>
+    <string name="collections_shuffle">Shuffle</string>
+    <string name="collections_back_to_groups">All Groups</string>
+    <string name="cd_back">Go Back</string>
+
+    <!-- Playlists -->
+    <string name="playlists_title">Playlists</string>
+    <string name="playlists_subtitle">Auto-curated collections and your custom mixes</string>
+    <string name="playlists_smart_section">Smart Auto Playlists</string>
+    <string name="playlists_custom_section">My Playlists</string>
+    <string name="playlists_new">New List</string>
+    <string name="playlists_empty_custom">No custom playlists yet. Group your favorite tracks and videos in one list.</string>
+    <string name="playlists_tracks_count">%1$d items</string>
+    <string name="playlists_dialog_title">Create Playlist</string>
+    <string name="playlists_dialog_name">Playlist name</string>
+    <string name="playlists_dialog_desc">Description (optional)</string>
+    <string name="playlists_add_sheet_title">Add to Playlist</string>
+    <string name="playlists_add_empty">Create your first playlist to add this track.</string>
+    <string name="smart_kind_audio">Auto • Music</string>
+    <string name="smart_kind_video">Auto • Video</string>
+    <string name="smart_kind_favorites">Auto • Favorites</string>
+    <string name="smart_kind_recent">Auto • Recent</string>
+    <string name="smart_kind_folder">Auto • Folder</string>
+    <string name="smart_kind_category">Auto • Category</string>
+    <string name="smart_kind_artist">Auto • Artist</string>
+    <string name="smart_kind_duration">Auto • Long Mix</string>
+
+    <!-- Categories & Dialogs -->
+    <string name="category_picker_title">Choose Category</string>
+    <string name="category_dialog_title">New Category</string>
+    <string name="category_dialog_name">Category name</string>
+    <string name="category_color_label">Accent Color</string>
+
+    <!-- Player -->
+    <string name="player_now_playing">Now Playing</string>
+    <string name="player_video_mode">Video Player</string>
+    <string name="player_audio_mode">Audio Player</string>
+    <string name="player_live_radio_mode">Live Radio</string>
+    <string name="player_live_badge">LIVE</string>
+    <string name="player_connecting_badge">CONNECTING</string>
+    <string name="player_queue">Queue</string>
+    <string name="player_speed">Speed</string>
+    <string name="player_share_media">Share With Friends</string>
+    <string name="player_swipe_hint">Swipe cover to skip</string>
+    <string name="repeat_off">Repeat Off</string>
+    <string name="repeat_all">Repeat All</string>
+    <string name="repeat_one">Repeat One</string>
+    <string name="lyrics_title">Lyrics</string>
+    <string name="lyrics_synced_badge">Synced</string>
+    <string name="lyrics_plain_badge">Plain Text</string>
+    <string name="lyrics_loading">Searching lyrics…</string>
+    <string name="lyrics_empty_title">No lyrics found yet</string>
+    <string name="lyrics_search_placeholder">Type song or artist name…</string>
+    <string name="lyrics_retry">Retry</string>
+    <string name="lyrics_search_btn">Search</string>
+    <string name="cd_lyrics">Show or hide lyrics</string>
+    <string name="sleep_timer_title">Sleep Timer</string>
+    <string name="sleep_timer_short">Sleep</string>
+    <string name="sleep_timer_subtitle">Schedule automatic playback pause</string>
+    <string name="sleep_timer_end_of_track">Stop at End of Track</string>
+    <string name="sleep_timer_end_of_track_short">Track End</string>
+    <string name="sleep_timer_fade_out">Gentle fade-out before stopping</string>
+    <string name="sleep_timer_cancel">Cancel Timer</string>
+    <string name="sleep_timer_extend_5">+5 min</string>
+    <string name="sleep_timer_extend_15">+15 min</string>
+    <string name="sleep_timer_minutes_format">%1$d min</string>
+    <string name="cd_sleep_timer">Set sleep timer</string>
+
+    <!-- Equalizer -->
+    <string name="eq_title">Studio Equalizer</string>
+    <string name="eq_subtitle">5-band frequency tuning &amp; bass boost</string>
+    <string name="eq_enabled_label">Equalizer Active</string>
+    <string name="eq_presets_label">Sound Presets</string>
+    <string name="eq_bass_boost">Bass Boost</string>
+    <string name="eq_system_eq">System Equalizer</string>
+    <string name="eq_preset_flat">Flat</string>
+    <string name="eq_preset_bass">Deep Bass</string>
+    <string name="eq_preset_vocal">Vocal Clarity</string>
+    <string name="eq_preset_pop">Pop Studio</string>
+    <string name="eq_preset_rock">Rock Energy</string>
+    <string name="eq_preset_acoustic">Acoustic</string>
+    <string name="eq_preset_electronic">Electronic</string>
+    <string name="eq_preset_custom">Custom</string>
+
+    <!-- Turkish Radio -->
+    <string name="radio_title">Turkish Radio</string>
+    <string name="radio_subtitle">Listen to popular national and digital radio stations uninterrupted in the background</string>
+    <string name="radio_search_placeholder">Search station, genre or frequency…</string>
+    <string name="radio_stations_count">%1$d Stations</string>
+    <string name="radio_cat_all">All</string>
+    <string name="radio_cat_favorites">Favorites</string>
+    <string name="radio_cat_pop">Turkish Pop</string>
+    <string name="radio_cat_slow">Slow &amp; Romantic</string>
+    <string name="radio_cat_arabesk">Arabesk</string>
+    <string name="radio_cat_turku">Folk &amp; Classical</string>
+    <string name="radio_cat_foreign">Global Hits</string>
+    <string name="radio_cat_rock">Rock &amp; Indie</string>
+    <string name="radio_cat_news">News &amp; Sports</string>
+
+    <!-- Cloud & Backup -->
+    <string name="cloud_title">Cloud &amp; Backup</string>
+    <string name="cloud_subtitle">Sync playlists across devices and back up files</string>
+    <string name="cloud_sync_active">Cloud Sync Active</string>
+    <string name="cloud_guest_banner_title">Sign in to Enable Cloud Sync</string>
+    <string name="cloud_guest_banner_body">Link a Google account to migrate your local categories, playlists, and media safely.</string>
+    <string name="cloud_providers_title">Cloud Storage Providers</string>
+    <string name="cloud_provider_none">Not Backed Up</string>
+    <string name="cloud_provider_none_desc">Device only</string>
+    <string name="cloud_provider_gdrive_desc">Safe file backup to your Google Drive folder</string>
+    <string name="cloud_provider_dropbox_desc">Synced backup to Dropbox cloud space</string>
+    <string name="cloud_provider_onedrive_desc">Cross-device access with Microsoft OneDrive</string>
+    <string name="cloud_provider_other">Other Cloud</string>
+    <string name="cloud_provider_other_desc">Backup via Android Document Provider</string>
+    <string name="cloud_backup_folder">Choose Backup Folder (Drive / Dropbox)</string>
+    <string name="cloud_backup_all">Back Up All New Files</string>
+    <string name="cloud_export_catalog">Export Library Catalog (.json)</string>
+    <string name="cloud_import_files">Import Media From Cloud</string>
+    <string name="cloud_import_catalog">Restore Playlists From Backup</string>
+    <string name="cloud_backed_up_badge">Backed up</string>
+    <string name="cloud_local_only_badge">On device</string>
+
+    <!-- Themes & Fonts -->
+    <string name="appearance_title">Studio Theme</string>
+    <string name="appearance_subtitle">10 vivid light studio palettes, modern fonts &amp; languages</string>
+    <string name="themes_section">10 Color Themes</string>
+    <string name="fonts_section">Modern Typography</string>
+    <string name="preview_section">Live Studio Preview</string>
+    <string name="dynamic_cover_title">Material You Cover Theme</string>
+    <string name="dynamic_cover_subtitle">Automatically adapts accents and canvas tint from the playing album art</string>
+    <string name="auto_scan_title">Auto-Scan Device Media</string>
+    <string name="auto_scan_subtitle">Detect new songs and videos when opening the app</string>
+    <string name="account_section">Account &amp; Audio</string>
+
+    <!-- 10 Light Studio Theme Names -->
+    <string name="theme_mint_studio_title">Mint Studio</string>
+    <string name="theme_mint_studio_badge">White &amp; Vivid Mint</string>
+    <string name="theme_sky_cyan_title">Sky Cyan</string>
+    <string name="theme_sky_cyan_badge">White &amp; Glacier Cyan</string>
+    <string name="theme_coral_peach_title">Coral Peach</string>
+    <string name="theme_coral_peach_badge">White &amp; Warm Coral</string>
+    <string name="theme_royal_violet_title">Royal Violet</string>
+    <string name="theme_royal_violet_badge">White &amp; Soft Violet</string>
+    <string name="theme_rose_berry_title">Rose Berry</string>
+    <string name="theme_rose_berry_badge">White &amp; Berry Pink</string>
+    <string name="theme_solar_amber_title">Solar Amber</string>
+    <string name="theme_solar_amber_badge">White &amp; Golden Amber</string>
+    <string name="theme_cobalt_blue_title">Cobalt Blue</string>
+    <string name="theme_cobalt_blue_badge">White &amp; Crisp Cobalt</string>
+    <string name="theme_spring_lime_title">Spring Green</string>
+    <string name="theme_spring_lime_badge">White &amp; Fresh Emerald</string>
+    <string name="theme_ruby_coral_title">Ruby Red</string>
+    <string name="theme_ruby_coral_badge">White &amp; Studio Crimson</string>
+    <string name="theme_indigo_ink_title">Indigo Studio</string>
+    <string name="theme_indigo_ink_badge">White &amp; Deep Indigo</string>
+
+    <!-- Font Subtitles -->
+    <string name="font_manrope_desc">Crisp geometric clarity • Default</string>
+    <string name="font_dm_sans_desc">Clean &amp; modern proportions</string>
+    <string name="font_jakarta_desc">Balanced editorial studio</string>
+    <string name="font_inter_desc">Ultra legible interface text</string>
+    <string name="font_outfit_desc">Friendly rounded modernism</string>
+    <string name="font_space_desc">Distinctive studio tech look</string>
+
+    <!-- Status Messages -->
+    <string name="status_language_updated">Language changed to %1$s.</string>
+    <string name="status_sleep_timer_finished">Sleep timer finished; playback paused.</string>
+    <string name="status_sleep_timer_set">Sleep timer set for %1$d min.</string>
+    <string name="status_sleep_timer_extended">Added +%1$d min to sleep timer.</string>
+    <string name="status_sleep_timer_end_of_track">Playback will stop after the current track.</string>
+    <string name="status_sleep_timer_cancelled">Sleep timer cancelled.</string>
+    <string name="status_dynamic_theme_on">Material You album cover theme enabled.</string>
+    <string name="status_dynamic_theme_off">Switched back to fixed color theme.</string>
+
+    <!-- Common Accessibility -->
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_next">Next</string>
+    <string name="cd_previous">Previous</string>
+    <string name="cd_shuffle">Shuffle</string>
+    <string name="cd_repeat">Repeat</string>
+    <string name="cd_favorite">Add to Favorites</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_more">More Options</string>
+    <string name="cd_album_art">Album Artwork</string>
+    <string name="cd_video_thumb">Video Thumbnail</string>
+    <string name="cd_language">Change Language</string>
+</resources>

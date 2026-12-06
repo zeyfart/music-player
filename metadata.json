@@ -1,0 +1,6 @@
+{
+  "name": "Music Player",
+  "description": "Temalar, müzik ve video oynatma, otomatik yerel dosya tarama, akıllı çalma listeleri, kategorizasyon, paylaşım ve bulut senkronizasyonu sunan modern Android medya oynatıcı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,249 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL PRIMITIVE HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidHexColor(value) {
+      return value is string && value.size() >= 7 && value.size() <= 9 && value.matches('^#[0-9A-Fa-f]{6,8}$');
+    }
+
+    function isValidTimestamp(value) {
+      return value is timestamp && value <= request.time;
+    }
+
+    function isValidThemeId(value) {
+      return value in [
+        'mint_studio', 'sky_cyan', 'coral_peach', 'royal_violet', 'rose_berry',
+        'solar_amber', 'cobalt_blue', 'spring_lime', 'ruby_coral', 'indigo_ink',
+        'lavender_glass', 'periwinkle_aurora', 'sakura_frost', 'midnight_glass',
+        'emerald_glass', 'sunset_glass', 'obsidian_smoke', 'crimson_glass',
+        'arctic_cyan', 'solar_amethyst',
+        'sunset_coral', 'midnight_rose', 'magenta_vinyl', 'ocean_wave', 'deep_violet',
+        'emerald_mint', 'solar_amber', 'neon_lime', 'crimson_velvet', 'aurora_slate',
+        'obsidian_volt', 'coral_cream', 'cobalt_mist',
+        'obsidian_copper', 'daylight_minimal', 'ocean_mist', 'coral_rhythm', 'sage_calm'
+      ];
+    }
+
+    function isValidFontId(value) {
+      return value in ['manrope', 'dm_sans', 'plus_jakarta_sans', 'inter', 'outfit', 'space_grotesk'];
+    }
+
+    function isValidCloudProvider(value) {
+      return value in ['NONE', 'GOOGLE_DRIVE', 'DROPBOX', 'ONEDRIVE', 'OTHER_CLOUD'];
+    }
+
+    function isValidPreferredProvider(value) {
+      return value in ['GOOGLE_DRIVE', 'DROPBOX', 'ONEDRIVE', 'OTHER_CLOUD'];
+    }
+
+    // --- ENTITY VALIDATION BLUEPRINTS ---
+
+    function isValidUserPreferences(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             data.themeId is string && isValidThemeId(data.themeId) &&
+             data.fontId is string && isValidFontId(data.fontId) &&
+             (!('dynamicCoverTheme' in data) || data.dynamicCoverTheme is bool) &&
+             data.preferredCloudProvider is string && isValidPreferredProvider(data.preferredCloudProvider) &&
+             data.autoScanEnabled is bool &&
+             (!('lastSyncDevice' in data) || data.lastSyncDevice == null || (data.lastSyncDevice is string && data.lastSyncDevice.size() <= 80)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMediaCategory(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 40 &&
+             data.iconKey is string && data.iconKey.size() >= 1 && data.iconKey.size() <= 30 &&
+             isValidHexColor(data.colorHex) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidUserPlaylist(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 60 &&
+             data.description is string && data.description.size() <= 200 &&
+             data.trackIds is list && data.trackIds.size() <= 200 &&
+             (data.trackIds.size() == 0 || data.trackIds[0] is string) &&
+             isValidHexColor(data.accentHex) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSyncedMediaItem(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 150 &&
+             data.artist is string && data.artist.size() <= 100 &&
+             data.album is string && data.album.size() <= 100 &&
+             (!('genre' in data) || (data.genre is string && data.genre.size() <= 80)) &&
+             data.mediaType in ['AUDIO', 'VIDEO'] &&
+             data.categoryId is string && data.categoryId.size() >= 1 && data.categoryId.size() <= 64 &&
+             data.favorite is bool &&
+             data.durationMs is int && data.durationMs >= 0 && data.durationMs <= 86400000 &&
+             data.fileSizeBytes is int && data.fileSizeBytes >= 0 &&
+             data.mimeType is string && data.mimeType.size() >= 1 && data.mimeType.size() <= 80 &&
+             data.folderName is string && data.folderName.size() <= 100 &&
+             (!('localUri' in data) || data.localUri == null || (data.localUri is string && data.localUri.size() <= 600)) &&
+             data.cloudProvider is string && isValidCloudProvider(data.cloudProvider) &&
+             data.backedUp is bool &&
+             (!('cloudBackupPath' in data) || data.cloudBackupPath == null || (data.cloudBackupPath is string && data.cloudBackupPath.size() <= 600)) &&
+             data.playCount is int && data.playCount >= 0 &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // --- USER PROFILE & PREFERENCES ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'themeId', 'fontId',
+                         'preferredCloudProvider', 'autoScanEnabled', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'themeId', 'fontId', 'dynamicCoverTheme',
+                         'preferredCloudProvider', 'autoScanEnabled', 'lastSyncDevice', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserPreferences(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserPreferences(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action: Appearance (Theme, Font, Dynamic Album Art)
+                         incoming().diff(existing()).affectedKeys().hasOnly(['themeId', 'fontId', 'dynamicCoverTheme', 'updatedAt']) ||
+                         // Action: Cloud & Profile Preferences
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'displayName', 'themeId', 'fontId', 'dynamicCoverTheme', 'preferredCloudProvider',
+                           'autoScanEnabled', 'lastSyncDevice', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // --- CUSTOM CATEGORIES SUBCOLLECTION ---
+      match /categories/{categoryId} {
+        allow get: if isOwner(userId) && isValidId(categoryId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(categoryId) &&
+                         incoming().keys().hasAll(['userId', 'name', 'iconKey', 'colorHex', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'name', 'iconKey', 'colorHex', 'createdAt', 'updatedAt']) &&
+                         isValidMediaCategory(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(categoryId) &&
+                         isValidMediaCategory(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['name', 'iconKey', 'colorHex', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(categoryId);
+      }
+
+      // --- CUSTOM PLAYLISTS SUBCOLLECTION ---
+      match /playlists/{playlistId} {
+        allow get: if isOwner(userId) && isValidId(playlistId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(playlistId) &&
+                         incoming().keys().hasAll(['userId', 'name', 'description', 'trackIds', 'accentHex', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'name', 'description', 'trackIds', 'accentHex', 'createdAt', 'updatedAt']) &&
+                         isValidUserPlaylist(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(playlistId) &&
+                         isValidUserPlaylist(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           // Action: Edit playlist metadata
+                           incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'accentHex', 'updatedAt']) ||
+                           // Action: Update playlist track list
+                           incoming().diff(existing()).affectedKeys().hasOnly(['trackIds', 'updatedAt']) ||
+                           // Action: Full playlist edit
+                           incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'trackIds', 'accentHex', 'updatedAt'])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(playlistId);
+      }
+
+      // --- SYNCED MEDIA LIBRARY & CLOUD BACKUP RECORDS ---
+      match /mediaItems/{itemId} {
+        allow get: if isOwner(userId) && isValidId(itemId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(itemId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'artist', 'album', 'mediaType', 'categoryId',
+                           'favorite', 'durationMs', 'fileSizeBytes', 'mimeType', 'folderName',
+                           'cloudProvider', 'backedUp', 'playCount', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'artist', 'album', 'genre', 'mediaType', 'categoryId',
+                           'favorite', 'durationMs', 'fileSizeBytes', 'mimeType', 'folderName',
+                           'localUri', 'cloudProvider', 'backedUp', 'cloudBackupPath', 'playCount',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidSyncedMediaItem(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(itemId) &&
+                         isValidSyncedMediaItem(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           // Action: Categorize, favorite, or refresh scanned metadata
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'title', 'artist', 'album', 'genre', 'categoryId', 'favorite', 'localUri',
+                             'folderName', 'durationMs', 'fileSizeBytes', 'mimeType', 'updatedAt'
+                           ]) ||
+                           // Action: Record cloud backup status (Google Drive / Dropbox / OneDrive)
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'cloudProvider', 'backedUp', 'cloudBackupPath', 'updatedAt'
+                           ]) ||
+                           // Action: Increment playback count
+                           incoming().diff(existing()).affectedKeys().hasOnly(['playCount', 'updatedAt'])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+    }
+  }
+}
