@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Music Player</string>
-
     <string name="language_section_title">Dil Seçeneği</string>
     <string name="language_section_subtitle">Uygulama dilini istediğin zaman anında değiştir</string>
     <string name="language_picker_title">Dil Seç</string>
@@ -9,7 +8,6 @@
     <string name="language_search_placeholder">Dil veya ülke ara…</string>
     <string name="language_current_badge">Aktif</string>
     <string name="language_rtl_badge">Sağdan Sola</string>
-
     <string name="auth_headline">Müziğin ve Videoların, Her Yerde Seninle</string>
     <string name="auth_subtitle">Yerel dosyalarını otomatik tara, akıllı çalma listeleri oluştur, stüdyo temalarını kişiselleştir ve bulutta güvenle yedekle.</string>
     <string name="auth_google_button">Google ile Giriş Yap</string>
@@ -25,14 +23,12 @@
     <string name="auth_sign_out">Çıkış Yap</string>
     <string name="auth_signing_in">Giriş yapılıyor…</string>
     <string name="auth_or">veya</string>
-
     <string name="nav_library">Kitaplık</string>
     <string name="nav_playlists">Listeler</string>
     <string name="nav_radio">Radyolar</string>
     <string name="nav_cloud">Bulut</string>
     <string name="nav_appearance">Stüdyo</string>
     <string name="nav_collections">Koleksiyon</string>
-
     <string name="library_title">Keşfet</string>
     <string name="library_header_subtitle">Cihazındaki tüm müzikler, videolar ve akıllı klasörler</string>
     <string name="search_placeholder">Şarkı, video, sanatçı veya klasör ara…</string>
@@ -78,10 +74,8 @@
     <string name="library_pill_favorites">Favoriler</string>
     <string name="library_pill_videos">Videolar</string>
     <string name="library_pill_recent">Yeniler</string>
-
     <string name="empty_library_title">Telefonundaki Müzik ve Videoları Çek</string>
     <string name="empty_library_body">Medya izni verdiğinde Music Player, telefonundaki tüm MP3, ses ve video dosyalarını otomatik olarak kitaplığa çeker, kategorilere ayırır ve akıllı çalma listeleri oluşturur.</string>
-
     <string name="collections_title">Koleksiyon</string>
     <string name="collections_subtitle">Sanatçı, albüm ve türe göre gruplanmış medyalar</string>
     <string name="collections_banner_title">Sanatçı • Albüm • Tür</string>
@@ -96,7 +90,6 @@
     <string name="collections_shuffle">Karıştır</string>
     <string name="collections_back_to_groups">Tüm Gruplar</string>
     <string name="cd_back">Geri Dön</string>
-
     <string name="playlists_title">Çalma Listeleri</string>
     <string name="playlists_subtitle">Otomatik akıllı seçkiler ve özel listelerin</string>
     <string name="playlists_smart_section">Otomatik Akıllı Listeler</string>
@@ -117,12 +110,10 @@
     <string name="smart_kind_category">Otomatik • Kategori</string>
     <string name="smart_kind_artist">Otomatik • Sanatçı</string>
     <string name="smart_kind_duration">Otomatik • Uzun Set</string>
-
     <string name="category_picker_title">Kategori Seç</string>
     <string name="category_dialog_title">Yeni Kategori</string>
     <string name="category_dialog_name">Kategori adı</string>
     <string name="category_color_label">Vurgu Rengi</string>
-
     <string name="player_now_playing">Şimdi Çalıyor</string>
     <string name="player_video_mode">Video Oynatıcı</string>
     <string name="player_audio_mode">Ses Oynatıcı</string>
@@ -156,7 +147,6 @@
     <string name="sleep_timer_extend_15">+15 dk</string>
     <string name="sleep_timer_minutes_format">%1$d dk</string>
     <string name="cd_sleep_timer">Uyku zamanlayıcısını ayarla</string>
-
     <string name="eq_title">Stüdyo Ekolayzer</string>
     <string name="eq_subtitle">5 bant frekans ayarı ve bas güçlendirici</string>
     <string name="eq_enabled_label">Ekolayzer Aktif</string>
@@ -171,21 +161,19 @@
     <string name="eq_preset_acoustic">Akustik</string>
     <string name="eq_preset_electronic">Elektronik</string>
     <string name="eq_preset_custom">Özel Ayar</string>
-
-    <string name="radio_title">Türkiye Radyoları</string>
-    <string name="radio_subtitle">Popüler ulusal ve dijital radyoları arka planda kesintisiz dinle</string>
+    <string name="radio_title">Dünya Radyoları</string>
+    <string name="radio_subtitle">18 dünya dilinde canlı radyo yayınlarını kesintisiz dinle</string>
     <string name="radio_search_placeholder">Radyo, tür veya frekans ara…</string>
     <string name="radio_stations_count">%1$d İstasyon</string>
     <string name="radio_cat_all">Tümü</string>
     <string name="radio_cat_favorites">Favoriler</string>
-    <string name="radio_cat_pop">Türkçe Pop</string>
+    <string name="radio_cat_pop">Pop &amp; Hit</string>
     <string name="radio_cat_slow">Slow &amp; Romantik</string>
     <string name="radio_cat_arabesk">Arabesk</string>
     <string name="radio_cat_turku">Türkü &amp; TSM</string>
     <string name="radio_cat_foreign">Yabancı Hit</string>
     <string name="radio_cat_rock">Rock &amp; Alternatif</string>
     <string name="radio_cat_news">Haber &amp; Spor</string>
-
     <string name="cloud_title">Bulut &amp; Yedekleme</string>
     <string name="cloud_subtitle">Listelerini cihazlar arasında eşitle ve dosyalarını yedekle</string>
     <string name="cloud_sync_active">Bulut Senkronizasyonu Aktif</string>
@@ -206,7 +194,6 @@
     <string name="cloud_import_catalog">Yedekten Listeleri Geri Yükle</string>
     <string name="cloud_backed_up_badge">Yedekli</string>
     <string name="cloud_local_only_badge">Cihazda</string>
-
     <string name="appearance_title">Stüdyo Tema</string>
     <string name="appearance_subtitle">10 canlı beyaz stüdyo teması, modern yazı tipleri ve dünya dilleri</string>
     <string name="themes_section">10 Renk Seçeneği</string>
@@ -217,7 +204,6 @@
     <string name="auto_scan_title">Otomatik Cihaz Taraması</string>
     <string name="auto_scan_subtitle">Uygulama açılışında yeni müzik ve videoları otomatik algıla</string>
     <string name="account_section">Hesap &amp; Ses</string>
-
     <string name="theme_mint_studio_title">Mint Studio</string>
     <string name="theme_mint_studio_badge">Beyaz &amp; Nane Yeşili</string>
     <string name="theme_sky_cyan_title">Sky Cyan</string>
@@ -238,14 +224,12 @@
     <string name="theme_ruby_coral_badge">Beyaz &amp; Yakut Kırmızı</string>
     <string name="theme_indigo_ink_title">Indigo Studio</string>
     <string name="theme_indigo_ink_badge">Beyaz &amp; Derin İndigo</string>
-
     <string name="font_manrope_desc">Net geometrik okunabilirlik • Varsayılan</string>
     <string name="font_dm_sans_desc">Modern ve ferah harf oranları</string>
     <string name="font_jakarta_desc">Dengeli editoryal stüdyo</string>
     <string name="font_inter_desc">Yüksek netlikte arayüz yazısı</string>
     <string name="font_outfit_desc">Yumuşak ve çağdaş tasarım</string>
     <string name="font_space_desc">Karakteristik teknik stüdyo</string>
-
     <string name="status_language_updated">Uygulama dili %1$s olarak değiştirildi.</string>
     <string name="status_sleep_timer_finished">Uyku zamanlayıcısı tamamlandı; oynatma durduruldu.</string>
     <string name="status_sleep_timer_set">Uyku zamanlayıcısı %1$d dakika olarak ayarlandı.</string>
@@ -254,7 +238,6 @@
     <string name="status_sleep_timer_cancelled">Uyku zamanlayıcısı iptal edildi.</string>
     <string name="status_dynamic_theme_on">Albüm kapağına göre Material You renk teması açıldı.</string>
     <string name="status_dynamic_theme_off">Sabit renk temasına dönüldü.</string>
-
     <string name="cd_play">Oynat</string>
     <string name="cd_pause">Duraklat</string>
     <string name="cd_next">Sonraki</string>
@@ -268,4 +251,70 @@
     <string name="cd_album_art">Albüm Kapağı</string>
     <string name="cd_video_thumb">Video Önizlemesi</string>
     <string name="cd_language">Dili Değiştir</string>
+    <string name="apk_license_card_title">APK Lisans ve İmza</string>
+    <string name="apk_license_card_subtitle">İmza sertifikası, MIT lisansı ve derleme doğrulaması</string>
+    <string name="apk_license_sheet_title">APK Lisans ve Doğrulama</string>
+    <string name="apk_license_signed_badge">İmzalı APK</string>
+    <string name="apk_license_debug_badge">Debug Keystore</string>
+    <string name="apk_license_release_badge">Release İmzalı</string>
+    <string name="apk_license_pkg_label">Paket Kimliği</string>
+    <string name="apk_license_version_label">Sürüm</string>
+    <string name="apk_license_sha256_label">SHA-256 Sertifika İzi</string>
+    <string name="apk_license_issuer_label">Sertifika Sahibi</string>
+    <string name="apk_license_installer_label">Yükleme Kaynağı</string>
+    <string name="apk_license_sideload_value">Doğrudan APK / Emülatör</string>
+    <string name="apk_license_play_value">Google Play Store</string>
+    <string name="apk_license_copy_sha">SHA-256 Kopyala</string>
+    <string name="apk_license_copied">SHA-256 parmak izi kopyalandı.</string>
+    <string name="apk_license_eula_title">Yazılım Lisansı (MIT)</string>
+    <string name="apk_license_eula_body">Music Player, MIT Lisansı ile lisanslanmıştır. İmzalı Release APK veya App Bundle (.aab) çıktısını Ayarlar &gt; Generate APK / AAB menüsünden yükleme anahtarınızla alabilirsiniz.</string>
+    <string name="apk_license_oss_title">Açık Kaynak Lisansları</string>
+    <string name="eq_preset_jazz">Jazz</string>
+    <string name="eq_dsp_active">DSP Aktif</string>
+    <string name="eq_dsp_ready">DSP Hazır</string>
+    <string name="eq_dsp_bypass">Kapalı</string>
+    <string name="eq_band_sub">Sub</string>
+    <string name="eq_band_bass">Bas</string>
+    <string name="eq_band_mid">Orta</string>
+    <string name="eq_band_vocal">Vokal</string>
+    <string name="eq_band_treble">Tiz</string>
+    <string name="radio_all_countries">Tüm Ülkeler</string>
+    <string name="radio_refreshed_status">%2$s için %1$d canlı radyo güncellendi.</string>
+    <string name="radio_refresh_fallback_status">Canlı dizin güncellenemedi; hazır popüler radyolar aktif.</string>
+    <string name="player_waveform_cd">Gerçek zamanlı ses dalgası</string>
+    <string name="ai_dj_title">Gemini AI DJ</string>
+    <string name="ai_dj_subtitle">Akıllı çalma listesi ve müzik asistanı</string>
+    <string name="ai_dj_banner_title">AI DJ • Akıllı Miks &amp; Sohbet</string>
+    <string name="ai_dj_banner_subtitle">Parçalarından miks oluştur veya müzik ve EQ hakkında sor</string>
+    <string name="ai_dj_tab_mix">Akıllı Miks</string>
+    <string name="ai_dj_tab_chat">Müzik Sohbeti</string>
+    <string name="ai_dj_mix_prompt_label">Modunu, aktiviteni veya atmosferini tarif et…</string>
+    <string name="ai_dj_mix_generate">Miks Oluştur</string>
+    <string name="ai_dj_mix_streaming">Gemini AI parçalarını seçiyor…</string>
+    <string name="ai_dj_mix_play">Miksi Çal</string>
+    <string name="ai_dj_mix_save">Listeye Kaydet</string>
+    <string name="ai_dj_mix_apply_eq">%1$s EQ Uygula</string>
+    <string name="ai_dj_mix_no_tracks">AI DJ kitaplığından miks hazırlayabilmesi için önce yerel parçaları tara.</string>
+    <string name="ai_dj_chat_prompt_label">Çalan parça, tür veya EQ hakkında sor…</string>
+    <string name="ai_dj_chat_send">Gönder</string>
+    <string name="ai_dj_chat_empty">Gemini AI\'ya ekolayzır önerileri, ruh hali fikirleri veya çalan parça hakkında sorular sor.</string>
+    <string name="ai_dj_chip_workout">Yüksek tempolu spor miksi</string>
+    <string name="ai_dj_chip_chill">Gece sakinliği ve odak</string>
+    <string name="ai_dj_chip_roadtrip">Enerjik yol şarkıları</string>
+    <string name="ai_dj_chip_now_playing_insight">Çalan parçayı ve EQ\'yu analiz et</string>
+    <string name="ai_dj_chip_eq_tips">Bu parça için en iyi EQ</string>
+    <string name="ai_dj_chip_discover">Müzik modları öner</string>
+    <string name="ai_dj_error_timeout">Yapay zeka isteği zaman aşımına uğradı. Tekrar dene.</string>
+    <string name="ai_dj_retry">Tekrar Dene</string>
+    <string name="ai_dj_clear_chat">Temizle</string>
+    <string name="ai_dj_tab_for_you">Sana Özel</string>
+    <string name="ai_dj_history_card_title">Dinleme Profilin</string>
+    <string name="ai_dj_history_plays_badge">%1$d dinleme</string>
+    <string name="ai_dj_history_plays_subtitle">Dinleme geçmişindeki %1$d oynatmaya göre öneriler</string>
+    <string name="ai_dj_history_empty_hint">Profilini oluşturmak için parça veya radyo dinle ya da kitaplığından hemen öneri al.</string>
+    <string name="ai_dj_recent_listens_label">Son Dinlenenler</string>
+    <string name="ai_dj_clear_history">Geçmişi Temizle</string>
+    <string name="ai_dj_foryou_generate">Geçmişime Göre Listeler Öner</string>
+    <string name="ai_dj_foryou_refresh">Önerileri Yenile</string>
+    <string name="ai_dj_foryou_streaming">Dinleme geçmişin analiz ediliyor…</string>
 </resources>

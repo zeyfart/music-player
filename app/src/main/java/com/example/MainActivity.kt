@@ -81,6 +81,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.data.ai.configureAppCheck
 import com.example.data.firebase.RitimFirestoreRepository
 import com.example.data.firebase.authStateFlow
 import com.example.data.firebase.onGoogleSignInClicked
@@ -94,6 +95,7 @@ import com.example.data.local.LocalPreferencesStore
 import com.example.data.local.MediaShareHelper
 import com.example.data.model.SyncedMediaItem
 import com.example.data.model.UiState
+import com.example.ui.ai.AiDjBottomSheet
 import com.example.ui.auth.AuthScreen
 import com.example.ui.components.AddToPlaylistSheet
 import com.example.ui.components.CategoryPickerSheet
@@ -145,6 +147,7 @@ private enum class RitimNavTab(
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        configureAppCheck(this, intent)
         enableEdgeToEdge()
         setContent {
             RitimRootApp()
@@ -305,6 +308,7 @@ private fun RitimMainShell(
     val playbackState by viewModel.playbackState.collectAsStateWithLifecycle()
     val equalizerState by viewModel.equalizerState.collectAsStateWithLifecycle()
     val sleepTimerState by viewModel.sleepTimerState.collectAsStateWithLifecycle()
+    val waveformLevels by viewModel.waveformLevels.collectAsStateWithLifecycle()
     val lyricsState by viewModel.lyricsState.collectAsStateWithLifecycle()
     val isFullPlayerOpen by viewModel.isFullPlayerOpen.collectAsStateWithLifecycle()
     val radioStations by viewModel.radioStations.collectAsStateWithLifecycle()
@@ -312,11 +316,16 @@ private fun RitimMainShell(
     val isRefreshingRadio by viewModel.isRefreshingRadio.collectAsStateWithLifecycle()
     val radioSearchQuery by viewModel.radioSearchQuery.collectAsStateWithLifecycle()
     val selectedRadioCategory by viewModel.selectedRadioCategory.collectAsStateWithLifecycle()
+    val selectedRadioLanguage by viewModel.selectedRadioLanguage.collectAsStateWithLifecycle()
     val dynamicCoverPalette by viewModel.dynamicCoverPalette.collectAsStateWithLifecycle()
     val mediaGroupingMode by viewModel.mediaGroupingMode.collectAsStateWithLifecycle()
     val mediaGroupsSearchQuery by viewModel.mediaGroupsSearchQuery.collectAsStateWithLifecycle()
     val groupedMediaCollections by viewModel.groupedMediaCollections.collectAsStateWithLifecycle()
     val lastMediaScanSummary by viewModel.lastMediaScanSummary.collectAsStateWithLifecycle()
+    val aiForYouState by viewModel.aiForYouState.collectAsStateWithLifecycle()
+    val listeningProfile by viewModel.listeningProfile.collectAsStateWithLifecycle()
+    val aiMixState by viewModel.aiMixState.collectAsStateWithLifecycle()
+    val aiChatState by viewModel.aiChatState.collectAsStateWithLifecycle()
 
     LaunchedEffect(dynamicCoverPalette) {
         onDynamicPaletteChanged(dynamicCoverPalette)
@@ -489,6 +498,8 @@ private fun RitimMainShell(
     var showCreatePlaylistDialog by remember { mutableStateOf(false) }
     var showEqualizerSheet by remember { mutableStateOf(false) }
     var showSleepTimerSheet by remember { mutableStateOf(false) }
+    var showAiDjSheet by remember { mutableStateOf(false) }
+    var aiDjInitialTab by remember { mutableStateOf(0) }
     var isSigningInWithGoogle by remember { mutableStateOf(false) }
 
     val triggerGoogleUpgradeSignIn: () -> Unit = {
@@ -554,6 +565,7 @@ private fun RitimMainShell(
                                 MiniPlayerBar(
                                     playbackState = playbackState,
                                     sleepTimerState = sleepTimerState,
+                                    waveformLevels = waveformLevels,
                                     thumbnailFile = playbackState.currentItem?.let { viewModel.getThumbnailFile(it.id) },
                                     onExpandClick = { viewModel.openFullPlayer() },
                                     onTogglePlayPause = { viewModel.playerController.togglePlayPause() },
@@ -730,6 +742,10 @@ private fun RitimMainShell(
                                                     launchSingleTop = true
                                                 }
                                             },
+                                            onOpenAiDj = {
+                                                aiDjInitialTab = 0
+                                                showAiDjSheet = true
+                                            },
                                             onPlayItem = {
                                                 ensureNotificationPermissionForPlayback()
                                                 viewModel.playMediaItem(it)
@@ -786,7 +802,14 @@ private fun RitimMainShell(
                                             categories = categories,
                                             playbackState = playbackState,
                                             thumbnailProvider = { viewModel.getThumbnailFile(it) },
+                                            aiForYouState = aiForYouState,
+                                            listeningProfile = listeningProfile,
                                             onCreatePlaylistClick = { showCreatePlaylistDialog = true },
+                                            onOpenAiDj = {
+                                                aiDjInitialTab = 0
+                                                showAiDjSheet = true
+                                            },
+                                            onSaveAiPlaylist = viewModel::saveAiForYouPlaylist,
                                             onDeletePlaylist = viewModel::deletePlaylist,
                                             onRemoveTrackFromPlaylist = viewModel::removeTrackFromPlaylist,
                                             onPlayQueue = { queue, shuffle ->
@@ -815,11 +838,14 @@ private fun RitimMainShell(
                                             favoriteRadioIds = localSettings.favoriteRadioIds,
                                             searchQuery = radioSearchQuery,
                                             selectedCategory = selectedRadioCategory,
+                                            selectedLanguageFilter = selectedRadioLanguage,
+                                            activeAppLanguage = localSettings.languageOption,
                                             isRefreshing = isRefreshingRadio,
                                             playbackState = playbackState,
                                             equalizerState = equalizerState,
                                             onSearchQueryChange = viewModel::setRadioSearchQuery,
                                             onCategorySelected = viewModel::setSelectedRadioCategory,
+                                            onLanguageFilterSelected = viewModel::setSelectedRadioLanguage,
                                             onRefreshStations = { viewModel.refreshTurkishRadioStations(silent = false) },
                                             onPlayStation = { station ->
                                                 ensureNotificationPermissionForPlayback()
@@ -900,6 +926,7 @@ private fun RitimMainShell(
                                 MiniPlayerBar(
                                     playbackState = playbackState,
                                     sleepTimerState = sleepTimerState,
+                                    waveformLevels = waveformLevels,
                                     thumbnailFile = playbackState.currentItem?.let { viewModel.getThumbnailFile(it.id) },
                                     onExpandClick = { viewModel.openFullPlayer() },
                                     onTogglePlayPause = { viewModel.playerController.togglePlayPause() },
@@ -923,6 +950,7 @@ private fun RitimMainShell(
                     playbackState = playbackState,
                     lyricsState = lyricsState,
                     sleepTimerState = sleepTimerState,
+                    waveformLevels = waveformLevels,
                     category = currentCat,
                     thumbnailProvider = { viewModel.getThumbnailFile(it) },
                     onClose = viewModel::closeFullPlayer,
@@ -942,6 +970,10 @@ private fun RitimMainShell(
                     onCategorize = { itemForCategorySheet = it },
                     onAddToPlaylist = { itemForPlaylistSheet = it },
                     onOpenSleepTimer = { showSleepTimerSheet = true },
+                    onOpenAiDj = {
+                        aiDjInitialTab = 2
+                        showAiDjSheet = true
+                    },
                     onRetryLyrics = viewModel::retryLyricsForCurrentTrack,
                     onSearchLyrics = viewModel::searchLyricsManuallyForCurrentTrack,
                     onQueueItemClick = { index ->
@@ -1013,6 +1045,39 @@ private fun RitimMainShell(
             onToggleFadeOut = viewModel::setSleepTimerFadeOut,
             onCancelTimer = viewModel::cancelSleepTimer,
             onDismiss = { showSleepTimerSheet = false }
+        )
+    }
+
+    if (showAiDjSheet) {
+        AiDjBottomSheet(
+            forYouState = aiForYouState,
+            listeningProfile = listeningProfile,
+            mixState = aiMixState,
+            chatState = aiChatState,
+            libraryTrackCount = allMediaItems.size,
+            currentTrackTitle = playbackState.currentItem?.title,
+            thumbnailProvider = { viewModel.getThumbnailFile(it) },
+            initialTab = aiDjInitialTab,
+            onGenerateForYou = viewModel::generateAiForYouPlaylists,
+            onPlayForYouPlaylist = { playlist ->
+                ensureNotificationPermissionForPlayback()
+                viewModel.playPlaylist(playlist.tracks, shuffle = false)
+                showAiDjSheet = false
+            },
+            onSaveForYouPlaylist = viewModel::saveAiForYouPlaylist,
+            onClearListeningHistory = viewModel::clearListeningHistory,
+            onGenerateMix = viewModel::generateAiSmartMix,
+            onPlayMix = { mix ->
+                ensureNotificationPermissionForPlayback()
+                viewModel.playPlaylist(mix.tracks, shuffle = false)
+                showAiDjSheet = false
+            },
+            onSaveMixAsPlaylist = viewModel::saveAiMixAsPlaylist,
+            onApplyEqPreset = viewModel::applyEqualizerPreset,
+            onSendChat = viewModel::sendAiChatMessage,
+            onRetryChat = viewModel::retryLastAiChat,
+            onClearChat = viewModel::clearAiChat,
+            onDismiss = { showAiDjSheet = false }
         )
     }
 }

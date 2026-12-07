@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Music Player</string>
-
     <string name="language_section_title">भाषा</string>
     <string name="language_section_subtitle">किसी भी समय अपनी पसंदीदा ऐप भाषा चुनें</string>
     <string name="language_picker_title">भाषा चुनें</string>
@@ -9,7 +8,6 @@
     <string name="language_search_placeholder">भाषा या देश खोजें…</string>
     <string name="language_current_badge">सक्रिय</string>
     <string name="language_rtl_badge">RTL</string>
-
     <string name="auth_headline">आपका संगीत और वीडियो, हर जगह आपके साथ</string>
     <string name="auth_subtitle">लोकल फ़ाइलें स्वतः स्कैन करें, स्मार्ट प्लेलिस्ट बनाएँ, स्टूडियो थीम चुनें और क्लाउड पर सुरक्षित बैकअप लें।</string>
     <string name="auth_google_button">Google से साइन इन करें</string>
@@ -25,14 +23,12 @@
     <string name="auth_sign_out">साइन आउट</string>
     <string name="auth_signing_in">साइन इन हो रहा है…</string>
     <string name="auth_or">या</string>
-
     <string name="nav_library">लाइब्रेरी</string>
     <string name="nav_playlists">प्लेलिस्ट</string>
     <string name="nav_radio">रेडियो</string>
     <string name="nav_cloud">क्लाउड</string>
     <string name="nav_appearance">स्टूडियो</string>
     <string name="nav_collections">संग्रह</string>
-
     <string name="library_title">ब्राउज़ करें</string>
     <string name="library_header_subtitle">आपके सभी लोकल गाने, वीडियो और स्मार्ट फ़ोल्डर</string>
     <string name="search_placeholder">गाने, वीडियो, कलाकार या फ़ोल्डर खोजें…</string>
@@ -78,10 +74,8 @@
     <string name="library_pill_favorites">पसंदीदा</string>
     <string name="library_pill_videos">वीडियो</string>
     <string name="library_pill_recent">हाल के</string>
-
     <string name="empty_library_title">फ़ोन से संगीत और वीडियो लाएँ</string>
     <string name="empty_library_body">मीडिया अनुमति दें ताकि Music Player आपके सभी MP3 और वीडियो अपने आप ढूँढ सके।</string>
-
     <string name="collections_title">संग्रह</string>
     <string name="collections_subtitle">कलाकार, एल्बम और शैली के अनुसार समूह</string>
     <string name="collections_banner_title">कलाकार • एल्बम • शैली</string>
@@ -96,7 +90,6 @@
     <string name="collections_shuffle">शफ़ल</string>
     <string name="collections_back_to_groups">सभी समूह</string>
     <string name="cd_back">वापस</string>
-
     <string name="playlists_title">प्लेलिस्ट</string>
     <string name="playlists_subtitle">स्मार्ट संग्रह और आपकी सूचियाँ</string>
     <string name="playlists_smart_section">स्मार्ट प्लेलिस्ट</string>
@@ -117,12 +110,10 @@
     <string name="smart_kind_category">ऑटो • श्रेणी</string>
     <string name="smart_kind_artist">ऑटो • कलाकार</string>
     <string name="smart_kind_duration">ऑटो • लंबे मिक्स</string>
-
     <string name="category_picker_title">श्रेणी चुनें</string>
     <string name="category_dialog_title">नई श्रेणी</string>
     <string name="category_dialog_name">श्रेणी का नाम</string>
     <string name="category_color_label">रंग</string>
-
     <string name="player_now_playing">अभी बज रहा है</string>
     <string name="player_video_mode">वीडियो प्लेयर</string>
     <string name="player_audio_mode">ऑडियो प्लेयर</string>
@@ -156,7 +147,6 @@
     <string name="sleep_timer_extend_15">+15 मिनट</string>
     <string name="sleep_timer_minutes_format">%1$d मिनट</string>
     <string name="cd_sleep_timer">स्लीप टाइमर सेट करें</string>
-
     <string name="eq_title">स्टूडियो इक्वलाइज़र</string>
     <string name="eq_subtitle">5-बैंड ट्यूनिंग और बास बूस्ट</string>
     <string name="eq_enabled_label">इक्वलाइज़र सक्रिय</string>
@@ -171,21 +161,19 @@
     <string name="eq_preset_acoustic">अकॉस्टिक</string>
     <string name="eq_preset_electronic">इलेक्ट्रॉनिक</string>
     <string name="eq_preset_custom">कस्टम</string>
-
-    <string name="radio_title">तुर्की रेडियो</string>
-    <string name="radio_subtitle">लोकप्रिय राष्ट्रीय और डिजिटल स्टेशन बैकग्राउंड में सुनें</string>
+    <string name="radio_title">वर्ल्ड रेडियो</string>
+    <string name="radio_subtitle">18 विश्व भाषाओं में लाइव रेडियो स्टेशन बिना रुकावट सुनें</string>
     <string name="radio_search_placeholder">स्टेशन, शैली या आवृत्ति खोजें…</string>
     <string name="radio_stations_count">%1$d स्टेशन</string>
     <string name="radio_cat_all">सभी</string>
     <string name="radio_cat_favorites">पसंदीदा</string>
-    <string name="radio_cat_pop">तुर्की पॉप</string>
+    <string name="radio_cat_pop">पॉप और हिट्स</string>
     <string name="radio_cat_slow">स्लो व रोमांटिक</string>
     <string name="radio_cat_arabesk">अराबेस्क</string>
     <string name="radio_cat_turku">लोक संगीत</string>
     <string name="radio_cat_foreign">ग्लोबल हिट्स</string>
     <string name="radio_cat_rock">रॉक और इंडी</string>
     <string name="radio_cat_news">समाचार और खेल</string>
-
     <string name="cloud_title">क्लाउड और बैकअप</string>
     <string name="cloud_subtitle">डिवाइसों के बीच प्लेलिस्ट सिंक करें</string>
     <string name="cloud_sync_active">क्लाउड सिंक सक्रिय</string>
@@ -206,7 +194,6 @@
     <string name="cloud_import_catalog">बैकअप से पुनर्स्थापित करें</string>
     <string name="cloud_backed_up_badge">बैकअप पूर्ण</string>
     <string name="cloud_local_only_badge">डिवाइस पर</string>
-
     <string name="appearance_title">स्टूडियो थीम</string>
     <string name="appearance_subtitle">10 आकर्षक लाइट थीम, आधुनिक फ़ॉन्ट और भाषाएँ</string>
     <string name="themes_section">10 रंग थीम</string>
@@ -217,7 +204,6 @@
     <string name="auto_scan_title">स्वतः डिवाइस स्कैन</string>
     <string name="auto_scan_subtitle">ऐप खोलते समय नए गाने और वीडियो खोजें</string>
     <string name="account_section">खाता और ऑडियो</string>
-
     <string name="theme_mint_studio_title">Mint Studio</string>
     <string name="theme_mint_studio_badge">सफ़ेद और मिंट</string>
     <string name="theme_sky_cyan_title">Sky Cyan</string>
@@ -238,14 +224,12 @@
     <string name="theme_ruby_coral_badge">सफ़ेद और रूबी लाल</string>
     <string name="theme_indigo_ink_title">Indigo Studio</string>
     <string name="theme_indigo_ink_badge">सफ़ेद और इंडिगो</string>
-
     <string name="font_manrope_desc">स्पष्ट ज्यामितीय • डिफ़ॉल्ट</string>
     <string name="font_dm_sans_desc">साफ़ और आधुनिक अनुपात</string>
     <string name="font_jakarta_desc">संतुलित स्टूडियो शैली</string>
     <string name="font_inter_desc">उच्च पठनीयता UI टेक्स्ट</string>
     <string name="font_outfit_desc">मृदु आधुनिक डिज़ाइन</string>
     <string name="font_space_desc">विशिष्ट तकनीकी स्टूडियो</string>
-
     <string name="status_language_updated">भाषा %1$s में बदली गई।</string>
     <string name="status_sleep_timer_finished">स्लीप टाइमर समाप्त; प्लेबैक रुका।</string>
     <string name="status_sleep_timer_set">स्लीप टाइमर %1$d मिनट पर सेट।</string>
@@ -254,7 +238,6 @@
     <string name="status_sleep_timer_cancelled">स्लीप टाइमर रद्द।</string>
     <string name="status_dynamic_theme_on">Material You कवर थीम चालू।</string>
     <string name="status_dynamic_theme_off">निश्चित रंग थीम बहाल।</string>
-
     <string name="cd_play">चलाएँ</string>
     <string name="cd_pause">रोकें</string>
     <string name="cd_next">अगला</string>
@@ -268,4 +251,70 @@
     <string name="cd_album_art">एल्बम कला</string>
     <string name="cd_video_thumb">वीडियो पूर्वावलोकन</string>
     <string name="cd_language">भाषा बदलें</string>
+    <string name="apk_license_card_title">APK लाइसेंस और हस्ताक्षर</string>
+    <string name="apk_license_card_subtitle">हस्ताक्षर प्रमाणपत्र, MIT लाइसेंस और बिल्ड सत्यापन</string>
+    <string name="apk_license_sheet_title">APK लाइसेंस और सत्यापन</string>
+    <string name="apk_license_signed_badge">हस्ताक्षरित APK</string>
+    <string name="apk_license_debug_badge">डिबग कीस्टोर</string>
+    <string name="apk_license_release_badge">रिलीज़ हस्ताक्षरित</string>
+    <string name="apk_license_pkg_label">पैकेज आईडी</string>
+    <string name="apk_license_version_label">संस्करण</string>
+    <string name="apk_license_sha256_label">SHA-256 प्रमाणपत्र</string>
+    <string name="apk_license_issuer_label">प्रमाणपत्र स्वामी</string>
+    <string name="apk_license_installer_label">इंस्टॉल स्रोत</string>
+    <string name="apk_license_sideload_value">सीधा APK / एमुलेटर</string>
+    <string name="apk_license_play_value">Google Play Store</string>
+    <string name="apk_license_copy_sha">SHA-256 कॉपी करें</string>
+    <string name="apk_license_copied">SHA-256 फिंगरप्रिंट कॉपी किया गया।</string>
+    <string name="apk_license_eula_title">सॉफ़्टवेयर लाइसेंस (MIT)</string>
+    <string name="apk_license_eula_body">Music Player MIT लाइसेंस के अंतर्गत है। Settings &gt; Generate APK / AAB से रिलीज़ हस्ताक्षरित APK या AAB बनाएं।</string>
+    <string name="apk_license_oss_title">ओपन-सोर्स लाइसेंस</string>
+    <string name="eq_preset_jazz">जैज़</string>
+    <string name="eq_dsp_active">DSP सक्रिय</string>
+    <string name="eq_dsp_ready">DSP तैयार</string>
+    <string name="eq_dsp_bypass">बायपास</string>
+    <string name="eq_band_sub">सब</string>
+    <string name="eq_band_bass">बास</string>
+    <string name="eq_band_mid">मिड</string>
+    <string name="eq_band_vocal">वोकल</string>
+    <string name="eq_band_treble">ट्रेबल</string>
+    <string name="radio_all_countries">सभी देश</string>
+    <string name="radio_refreshed_status">%2$s के लिए %1$d लाइव स्टेशन अपडेट किए गए।</string>
+    <string name="radio_refresh_fallback_status">लाइव निर्देशिका अनुपलब्ध; चयनित स्टेशन सक्रिय हैं।</string>
+    <string name="player_waveform_cd">रीयल-टाइम ऑडियो वेवफ़ॉर्म</string>
+    <string name="ai_dj_title">Gemini AI DJ</string>
+    <string name="ai_dj_subtitle">Smart playlist curation &amp; music assistant</string>
+    <string name="ai_dj_banner_title">AI DJ • Smart Mix &amp; Chat</string>
+    <string name="ai_dj_banner_subtitle">Curate playlists from your tracks or ask about music &amp; EQ</string>
+    <string name="ai_dj_tab_mix">Smart Mix</string>
+    <string name="ai_dj_tab_chat">Music Chat</string>
+    <string name="ai_dj_mix_prompt_label">Describe your vibe, workout, or mood…</string>
+    <string name="ai_dj_mix_generate">Generate Mix</string>
+    <string name="ai_dj_mix_streaming">Curating tracks with Gemini AI…</string>
+    <string name="ai_dj_mix_play">Play Mix</string>
+    <string name="ai_dj_mix_save">Save Playlist</string>
+    <string name="ai_dj_mix_apply_eq">Apply %1$s EQ</string>
+    <string name="ai_dj_mix_no_tracks">Scan or add local tracks first so AI DJ can curate a mix from your library.</string>
+    <string name="ai_dj_chat_prompt_label">Ask about the active track, genres, or EQ…</string>
+    <string name="ai_dj_chat_send">Send</string>
+    <string name="ai_dj_chat_empty">Ask Gemini AI for equalizer tips, mood ideas, or context about what is playing now.</string>
+    <string name="ai_dj_chip_workout">High-energy workout mix</string>
+    <string name="ai_dj_chip_chill">Late-night chill &amp; focus</string>
+    <string name="ai_dj_chip_roadtrip">Upbeat road trip hits</string>
+    <string name="ai_dj_chip_now_playing_insight">Analyze current sound &amp; EQ</string>
+    <string name="ai_dj_chip_eq_tips">Best EQ for my track</string>
+    <string name="ai_dj_chip_discover">Suggest music moods</string>
+    <string name="ai_dj_error_timeout">AI request timed out. Please try again.</string>
+    <string name="ai_dj_retry">Retry</string>
+    <string name="ai_dj_clear_chat">Clear</string>
+    <string name="ai_dj_tab_for_you">आपके लिए</string>
+    <string name="ai_dj_history_card_title">आपकी सुनने की पसंद</string>
+    <string name="ai_dj_history_plays_badge">%1$d प्ले</string>
+    <string name="ai_dj_history_plays_subtitle">आपके सुनने के इतिहास में %1$d प्ले के आधार पर</string>
+    <string name="ai_dj_history_empty_hint">अपनी प्रोफ़ाइल बनाने के लिए ट्रैक या रेडियो चलाएं, या अभी अपनी लाइब्रेरी से मिक्स बनाएं।</string>
+    <string name="ai_dj_recent_listens_label">हाल ही में चलाए गए</string>
+    <string name="ai_dj_clear_history">इतिहास साफ़ करें</string>
+    <string name="ai_dj_foryou_generate">व्यक्तिगत प्लेलिस्ट बनाएं</string>
+    <string name="ai_dj_foryou_refresh">सुझाव रीफ़्रेश करें</string>
+    <string name="ai_dj_foryou_streaming">सुनने के इतिहास का विश्लेषण हो रहा है…</string>
 </resources>

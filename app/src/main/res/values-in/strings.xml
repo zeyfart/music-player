@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Music Player</string>
-
     <string name="language_section_title">Bahasa</string>
     <string name="language_section_subtitle">Pilih bahasa aplikasi kapan saja</string>
     <string name="language_picker_title">Pilih Bahasa</string>
@@ -9,7 +8,6 @@
     <string name="language_search_placeholder">Cari bahasa atau negara…</string>
     <string name="language_current_badge">Aktif</string>
     <string name="language_rtl_badge">RTL</string>
-
     <string name="auth_headline">Musik &amp; Video Anda, Selalu Bersama Anda</string>
     <string name="auth_subtitle">Pindai file lokal otomatis, buat playlist pintar, sesuaikan tema studio, dan cadangkan ke cloud.</string>
     <string name="auth_google_button">Masuk dengan Google</string>
@@ -25,14 +23,12 @@
     <string name="auth_sign_out">Keluar</string>
     <string name="auth_signing_in">Masuk…</string>
     <string name="auth_or">atau</string>
-
     <string name="nav_library">Pustaka</string>
     <string name="nav_playlists">Playlist</string>
     <string name="nav_radio">Radio</string>
     <string name="nav_cloud">Cloud</string>
     <string name="nav_appearance">Studio</string>
     <string name="nav_collections">Koleksi</string>
-
     <string name="library_title">Jelajah</string>
     <string name="library_header_subtitle">Semua lagu, video, dan folder lokal Anda</string>
     <string name="search_placeholder">Cari lagu, video, artis, atau folder…</string>
@@ -78,10 +74,8 @@
     <string name="library_pill_favorites">Favorit</string>
     <string name="library_pill_videos">Video</string>
     <string name="library_pill_recent">Terbaru</string>
-
     <string name="empty_library_title">Ambil Musik &amp; Video dari Ponsel</string>
     <string name="empty_library_body">Berikan izin media agar Music Player mendeteksi MP3, audio, dan video Anda secara otomatis.</string>
-
     <string name="collections_title">Koleksi</string>
     <string name="collections_subtitle">Media dikelompokkan berdasarkan artis, album, dan genre</string>
     <string name="collections_banner_title">Artis • Album • Genre</string>
@@ -96,7 +90,6 @@
     <string name="collections_shuffle">Acak</string>
     <string name="collections_back_to_groups">Semua Grup</string>
     <string name="cd_back">Kembali</string>
-
     <string name="playlists_title">Playlist</string>
     <string name="playlists_subtitle">Koleksi otomatis dan daftar pilihan Anda</string>
     <string name="playlists_smart_section">Playlist Pintar</string>
@@ -117,12 +110,10 @@
     <string name="smart_kind_category">Otomatis • Kategori</string>
     <string name="smart_kind_artist">Otomatis • Artis</string>
     <string name="smart_kind_duration">Otomatis • Durasi Panjang</string>
-
     <string name="category_picker_title">Pilih Kategori</string>
     <string name="category_dialog_title">Kategori Baru</string>
     <string name="category_dialog_name">Nama kategori</string>
     <string name="category_color_label">Warna Aksen</string>
-
     <string name="player_now_playing">Sedang Diputar</string>
     <string name="player_video_mode">Pemutar Video</string>
     <string name="player_audio_mode">Pemutar Audio</string>
@@ -156,7 +147,6 @@
     <string name="sleep_timer_extend_15">+15 mnt</string>
     <string name="sleep_timer_minutes_format">%1$d mnt</string>
     <string name="cd_sleep_timer">Atur timer tidur</string>
-
     <string name="eq_title">Equalizer Studio</string>
     <string name="eq_subtitle">Pengaturan 5-band &amp; bass boost</string>
     <string name="eq_enabled_label">Equalizer Aktif</string>
@@ -171,21 +161,19 @@
     <string name="eq_preset_acoustic">Akustik</string>
     <string name="eq_preset_electronic">Elektronik</string>
     <string name="eq_preset_custom">Kustom</string>
-
-    <string name="radio_title">Radio Turki</string>
-    <string name="radio_subtitle">Dengarkan stasiun radio nasional dan digital di latar belakang tanpa jeda</string>
+    <string name="radio_title">Radio Dunia</string>
+    <string name="radio_subtitle">Dengarkan siaran radio langsung dalam 18 bahasa dunia tanpa henti</string>
     <string name="radio_search_placeholder">Cari stasiun, genre, atau frekuensi…</string>
     <string name="radio_stations_count">%1$d Stasiun</string>
     <string name="radio_cat_all">Semua</string>
     <string name="radio_cat_favorites">Favorit</string>
-    <string name="radio_cat_pop">Pop Turki</string>
+    <string name="radio_cat_pop">Pop &amp; Hits</string>
     <string name="radio_cat_slow">Slow &amp; Romantis</string>
     <string name="radio_cat_arabesk">Arabesk</string>
     <string name="radio_cat_turku">Folk &amp; Klasik</string>
     <string name="radio_cat_foreign">Hits Global</string>
     <string name="radio_cat_rock">Rock &amp; Indie</string>
     <string name="radio_cat_news">Berita &amp; Olahraga</string>
-
     <string name="cloud_title">Cloud &amp; Cadangan</string>
     <string name="cloud_subtitle">Sinkronkan playlist antar perangkat</string>
     <string name="cloud_sync_active">Sinkronisasi Cloud Aktif</string>
@@ -206,7 +194,6 @@
     <string name="cloud_import_catalog">Pulihkan dari Cadangan</string>
     <string name="cloud_backed_up_badge">Tercadang</string>
     <string name="cloud_local_only_badge">Di perangkat</string>
-
     <string name="appearance_title">Tema Studio</string>
     <string name="appearance_subtitle">10 palet studio terang, font modern &amp; bahasa dunia</string>
     <string name="themes_section">10 Pilihan Warna</string>
@@ -217,7 +204,6 @@
     <string name="auto_scan_title">Pindai Otomatis Saat Buka</string>
     <string name="auto_scan_subtitle">Deteksi lagu dan video baru secara otomatis</string>
     <string name="account_section">Akun &amp; Audio</string>
-
     <string name="theme_mint_studio_title">Mint Studio</string>
     <string name="theme_mint_studio_badge">Putih &amp; Mint Cerah</string>
     <string name="theme_sky_cyan_title">Sky Cyan</string>
@@ -238,14 +224,12 @@
     <string name="theme_ruby_coral_badge">Putih &amp; Merah Rubi</string>
     <string name="theme_indigo_ink_title">Indigo Studio</string>
     <string name="theme_indigo_ink_badge">Putih &amp; Indigo</string>
-
     <string name="font_manrope_desc">Geometris jelas • Bawaan</string>
     <string name="font_dm_sans_desc">Proporsi bersih &amp; modern</string>
     <string name="font_jakarta_desc">Gaya editorial seimbang</string>
     <string name="font_inter_desc">Keterbacaan antarmuka tinggi</string>
     <string name="font_outfit_desc">Modernitas lembut</string>
     <string name="font_space_desc">Nuansa studio teknis</string>
-
     <string name="status_language_updated">Bahasa diubah ke %1$s.</string>
     <string name="status_sleep_timer_finished">Timer tidur selesai; pemutaran dijeda.</string>
     <string name="status_sleep_timer_set">Timer tidur diatur ke %1$d menit.</string>
@@ -254,7 +238,6 @@
     <string name="status_sleep_timer_cancelled">Timer tidur dibatalkan.</string>
     <string name="status_dynamic_theme_on">Tema dinamis Material You aktif.</string>
     <string name="status_dynamic_theme_off">Kembali ke tema warna tetap.</string>
-
     <string name="cd_play">Putar</string>
     <string name="cd_pause">Jeda</string>
     <string name="cd_next">Berikutnya</string>
@@ -268,4 +251,70 @@
     <string name="cd_album_art">Sampul Album</string>
     <string name="cd_video_thumb">Pratinjau Video</string>
     <string name="cd_language">Ubah Bahasa</string>
+    <string name="apk_license_card_title">Lisensi &amp; Tanda Tangan APK</string>
+    <string name="apk_license_card_subtitle">Sertifikat penandatanganan, lisensi MIT &amp; verifikasi</string>
+    <string name="apk_license_sheet_title">Lisensi &amp; Verifikasi APK</string>
+    <string name="apk_license_signed_badge">APK Ditandatangani</string>
+    <string name="apk_license_debug_badge">Keystore Debug</string>
+    <string name="apk_license_release_badge">Tanda Tangan Rilis</string>
+    <string name="apk_license_pkg_label">ID Paket</string>
+    <string name="apk_license_version_label">Versi</string>
+    <string name="apk_license_sha256_label">Sertifikat SHA-256</string>
+    <string name="apk_license_issuer_label">Subjek Sertifikat</string>
+    <string name="apk_license_installer_label">Sumber Instalasi</string>
+    <string name="apk_license_sideload_value">APK Langsung / Emulator</string>
+    <string name="apk_license_play_value">Google Play Store</string>
+    <string name="apk_license_copy_sha">Salin SHA-256</string>
+    <string name="apk_license_copied">Sidik jari SHA-256 disalin.</string>
+    <string name="apk_license_eula_title">Lisensi Perangkat Lunak (MIT)</string>
+    <string name="apk_license_eula_body">Music Player berlisensi MIT. Hasilkan APK atau App Bundle (.aab) bertanda tangan rilis melalui Settings &gt; Generate APK / AAB.</string>
+    <string name="apk_license_oss_title">Lisensi Sumber Terbuka</string>
+    <string name="eq_preset_jazz">Jazz</string>
+    <string name="eq_dsp_active">DSP Aktif</string>
+    <string name="eq_dsp_ready">DSP Siap</string>
+    <string name="eq_dsp_bypass">Bypass</string>
+    <string name="eq_band_sub">Sub</string>
+    <string name="eq_band_bass">Bas</string>
+    <string name="eq_band_mid">Mid</string>
+    <string name="eq_band_vocal">Vokal</string>
+    <string name="eq_band_treble">Treble</string>
+    <string name="radio_all_countries">Semua Negara</string>
+    <string name="radio_refreshed_status">Memperbarui %1$d stasiun langsung untuk %2$s.</string>
+    <string name="radio_refresh_fallback_status">Direktori langsung tidak tersedia; stasiun pilihan aktif.</string>
+    <string name="player_waveform_cd">Bentuk gelombang audio waktu nyata</string>
+    <string name="ai_dj_title">Gemini AI DJ</string>
+    <string name="ai_dj_subtitle">Smart playlist curation &amp; music assistant</string>
+    <string name="ai_dj_banner_title">AI DJ • Smart Mix &amp; Chat</string>
+    <string name="ai_dj_banner_subtitle">Curate playlists from your tracks or ask about music &amp; EQ</string>
+    <string name="ai_dj_tab_mix">Smart Mix</string>
+    <string name="ai_dj_tab_chat">Music Chat</string>
+    <string name="ai_dj_mix_prompt_label">Describe your vibe, workout, or mood…</string>
+    <string name="ai_dj_mix_generate">Generate Mix</string>
+    <string name="ai_dj_mix_streaming">Curating tracks with Gemini AI…</string>
+    <string name="ai_dj_mix_play">Play Mix</string>
+    <string name="ai_dj_mix_save">Save Playlist</string>
+    <string name="ai_dj_mix_apply_eq">Apply %1$s EQ</string>
+    <string name="ai_dj_mix_no_tracks">Scan or add local tracks first so AI DJ can curate a mix from your library.</string>
+    <string name="ai_dj_chat_prompt_label">Ask about the active track, genres, or EQ…</string>
+    <string name="ai_dj_chat_send">Send</string>
+    <string name="ai_dj_chat_empty">Ask Gemini AI for equalizer tips, mood ideas, or context about what is playing now.</string>
+    <string name="ai_dj_chip_workout">High-energy workout mix</string>
+    <string name="ai_dj_chip_chill">Late-night chill &amp; focus</string>
+    <string name="ai_dj_chip_roadtrip">Upbeat road trip hits</string>
+    <string name="ai_dj_chip_now_playing_insight">Analyze current sound &amp; EQ</string>
+    <string name="ai_dj_chip_eq_tips">Best EQ for my track</string>
+    <string name="ai_dj_chip_discover">Suggest music moods</string>
+    <string name="ai_dj_error_timeout">AI request timed out. Please try again.</string>
+    <string name="ai_dj_retry">Retry</string>
+    <string name="ai_dj_clear_chat">Clear</string>
+    <string name="ai_dj_tab_for_you">Untukmu</string>
+    <string name="ai_dj_history_card_title">Selera Musikmu</string>
+    <string name="ai_dj_history_plays_badge">%1$d putar</string>
+    <string name="ai_dj_history_plays_subtitle">Berdasarkan %1$d pemutaran di riwayat mendengarkanmu</string>
+    <string name="ai_dj_history_empty_hint">Putar lagu atau stasiun radio untuk membangun profilmu, atau buat campuran dari pustakamu sekarang.</string>
+    <string name="ai_dj_recent_listens_label">Baru Diputar</string>
+    <string name="ai_dj_clear_history">Hapus Riwayat</string>
+    <string name="ai_dj_foryou_generate">Buat Daftar Putar Pribadi</string>
+    <string name="ai_dj_foryou_refresh">Segarkan Rekomendasi</string>
+    <string name="ai_dj_foryou_streaming">Menganalisis riwayat mendengarkan…</string>
 </resources>

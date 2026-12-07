@@ -26,6 +26,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.AudioFile
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.AutoMode
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.CreateNewFolder
@@ -111,6 +112,7 @@ fun LibraryScreen(
     onRemoveLinkedFolder: (String) -> Unit,
     onOpenEqualizer: () -> Unit,
     onOpenCollections: () -> Unit,
+    onOpenAiDj: () -> Unit,
     onPlayItem: (SyncedMediaItem) -> Unit,
     onToggleFavorite: (SyncedMediaItem) -> Unit,
     onShareItem: (SyncedMediaItem) -> Unit,
@@ -474,6 +476,66 @@ fun LibraryScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
                         contentDescription = stringResource(id = R.string.nav_collections),
+                        tint = ritimColors.accentPill,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+        }
+
+        // --- GEMINI AI DJ SMART MIX & CHAT BANNER ---
+        item {
+            FrostedGlassSurface(
+                shape = RoundedCornerShape(22.dp),
+                elevated = true,
+                onClick = onOpenAiDj,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("library_ai_dj_banner")
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp, vertical = 12.dp)
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(40.dp)
+                            .clip(CircleShape)
+                            .background(
+                                Brush.linearGradient(
+                                    listOf(ritimColors.accentPill, ritimColors.playGradEnd)
+                                )
+                            )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.AutoAwesome,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(id = R.string.ai_dj_banner_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = ritimColors.onGlass,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = stringResource(id = R.string.ai_dj_banner_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = ritimColors.onGlassMuted,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                        contentDescription = stringResource(id = R.string.ai_dj_title),
                         tint = ritimColors.accentPill,
                         modifier = Modifier.size(20.dp)
                     )

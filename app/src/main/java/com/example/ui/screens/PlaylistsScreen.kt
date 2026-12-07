@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -55,6 +56,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.ai.AiForYouPlaylist
+import com.example.data.ai.AiForYouUiState
+import com.example.data.ai.ListeningProfileSummary
 import com.example.data.model.CategoryOption
 import com.example.data.model.SmartPlaylist
 import com.example.data.model.SyncedMediaItem
@@ -90,7 +94,11 @@ fun PlaylistsScreen(
     categories: List<CategoryOption>,
     playbackState: PlaybackUiState,
     thumbnailProvider: (String) -> File?,
+    aiForYouState: AiForYouUiState = AiForYouUiState.Idle,
+    listeningProfile: ListeningProfileSummary = ListeningProfileSummary(),
     onCreatePlaylistClick: () -> Unit,
+    onOpenAiDj: () -> Unit,
+    onSaveAiPlaylist: (AiForYouPlaylist) -> Unit = {},
     onDeletePlaylist: (UserPlaylist) -> Unit,
     onRemoveTrackFromPlaylist: (UserPlaylist, String) -> Unit,
     onPlayQueue: (List<SyncedMediaItem>, Boolean) -> Unit,
@@ -286,6 +294,140 @@ fun PlaylistsScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = ritimColors.onGlassMuted
                         )
+                    }
+                }
+            }
+        }
+
+        // --- GEMINI AI SMART MIX CURATOR CARD ---
+        item {
+            FrostedGlassSurface(
+                shape = RoundedCornerShape(22.dp),
+                elevated = true,
+                onClick = onOpenAiDj,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("playlists_ai_dj_card")
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 14.dp)
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(
+                                Brush.linearGradient(
+                                    listOf(ritimColors.accentPill, ritimColors.playGradEnd)
+                                )
+                            )
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.AutoAwesome,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(24.dp)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(14.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(id = R.string.ai_dj_banner_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = ritimColors.onGlass,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = stringResource(
+                                id = if (listeningProfile.totalPlayCount > 0) {
+                                    R.string.ai_dj_history_plays_subtitle
+                                } else {
+                                    R.string.ai_dj_banner_subtitle
+                                },
+                                listeningProfile.totalPlayCount
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = ritimColors.onGlassMuted,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            }
+        }
+
+        if (aiForYouState is AiForYouUiState.Success) {
+            item {
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    items(aiForYouState.result.playlists, key = { it.id }) { aiPlaylist ->
+                        FrostedGlassSurface(
+                            shape = RoundedCornerShape(20.dp),
+                            elevated = true,
+                            onClick = { onPlayQueue(aiPlaylist.tracks, false) },
+                            modifier = Modifier.width(236.dp)
+                        ) {
+                            Column(
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
+                                modifier = Modifier.padding(14.dp)
+                            ) {
+                                Surface(
+                                    shape = CircleShape,
+                                    color = ritimColors.accentPill.copy(alpha = 0.14f)
+                                ) {
+                                    Text(
+                                        text = aiPlaylist.vibeTag,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = ritimColors.accentPill,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                    )
+                                }
+                                Text(
+                                    text = aiPlaylist.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = ritimColors.onGlass,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Text(
+                                    text = aiPlaylist.reason,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = ritimColors.onGlassMuted,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    modifier = Modifier.fillMaxWidth()
+                                ) {
+                                    Text(
+                                        text = stringResource(id = R.string.playlists_tracks_count, aiPlaylist.tracks.size),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = ritimColors.onGlassMuted
+                                    )
+                                    IconButton(
+                                        onClick = { onSaveAiPlaylist(aiPlaylist) },
+                                        modifier = Modifier.minimumInteractiveComponentSize()
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Add,
+                                            contentDescription = stringResource(id = R.string.ai_dj_mix_save),
+                                            tint = ritimColors.accentPill
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }

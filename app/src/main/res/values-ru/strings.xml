@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Music Player</string>
-
     <string name="language_section_title">Язык</string>
     <string name="language_section_subtitle">Выберите язык интерфейса в любое время</string>
     <string name="language_picker_title">Выбрать язык</string>
@@ -9,7 +8,6 @@
     <string name="language_search_placeholder">Поиск языка или страны…</string>
     <string name="language_current_badge">Активен</string>
     <string name="language_rtl_badge">RTL</string>
-
     <string name="auth_headline">Ваша музыка и видео всегда с вами</string>
     <string name="auth_subtitle">Автосканирование локальных файлов, умные плейлисты, 10 тем студии и резервная копия в облаке.</string>
     <string name="auth_google_button">Войти через Google</string>
@@ -25,14 +23,12 @@
     <string name="auth_sign_out">Выйти</string>
     <string name="auth_signing_in">Вход…</string>
     <string name="auth_or">или</string>
-
     <string name="nav_library">Медиатека</string>
     <string name="nav_playlists">Плейлисты</string>
     <string name="nav_radio">Радио</string>
     <string name="nav_cloud">Облако</string>
     <string name="nav_appearance">Студия</string>
     <string name="nav_collections">Коллекция</string>
-
     <string name="library_title">Обзор</string>
     <string name="library_header_subtitle">Все ваши локальные треки, видео и папки</string>
     <string name="search_placeholder">Поиск треков, видео, артистов или папок…</string>
@@ -78,10 +74,8 @@
     <string name="library_pill_favorites">Избранное</string>
     <string name="library_pill_videos">Видео</string>
     <string name="library_pill_recent">Недавние</string>
-
     <string name="empty_library_title">Загрузите музыку и видео с устройства</string>
     <string name="empty_library_body">Разрешите доступ к медиа, чтобы Music Player автоматически нашёл все MP3 и видео.</string>
-
     <string name="collections_title">Коллекция</string>
     <string name="collections_subtitle">Группировка по артистам, альбомам и жанрам</string>
     <string name="collections_banner_title">Артист • Альбом • Жанр</string>
@@ -96,7 +90,6 @@
     <string name="collections_shuffle">Перемешать</string>
     <string name="collections_back_to_groups">Все группы</string>
     <string name="cd_back">Назад</string>
-
     <string name="playlists_title">Плейлисты</string>
     <string name="playlists_subtitle">Умные подборки и ваши списки</string>
     <string name="playlists_smart_section">Умные плейлисты</string>
@@ -117,12 +110,10 @@
     <string name="smart_kind_category">Авто • Категория</string>
     <string name="smart_kind_artist">Авто • Артист</string>
     <string name="smart_kind_duration">Авто • Длинные</string>
-
     <string name="category_picker_title">Выбрать категорию</string>
     <string name="category_dialog_title">Новая категория</string>
     <string name="category_dialog_name">Название категории</string>
     <string name="category_color_label">Цвет</string>
-
     <string name="player_now_playing">Сейчас играет</string>
     <string name="player_video_mode">Видеоплеер</string>
     <string name="player_audio_mode">Аудиоплеер</string>
@@ -156,7 +147,6 @@
     <string name="sleep_timer_extend_15">+15 мин</string>
     <string name="sleep_timer_minutes_format">%1$d мин</string>
     <string name="cd_sleep_timer">Настроить таймер сна</string>
-
     <string name="eq_title">Студийный эквалайзер</string>
     <string name="eq_subtitle">5 полос и усиление басов</string>
     <string name="eq_enabled_label">Эквалайзер включён</string>
@@ -171,21 +161,19 @@
     <string name="eq_preset_acoustic">Акустика</string>
     <string name="eq_preset_electronic">Электроника</string>
     <string name="eq_preset_custom">Свой</string>
-
-    <string name="radio_title">Турецкое радио</string>
-    <string name="radio_subtitle">Слушайте популярные станции в фоновом режиме без перебоев</string>
+    <string name="radio_title">Мировое Радио</string>
+    <string name="radio_subtitle">Слушайте радиостанции в прямом эфире на 18 языках мира без пауз</string>
     <string name="radio_search_placeholder">Поиск станции, жанра или частоты…</string>
     <string name="radio_stations_count">%1$d Станций</string>
     <string name="radio_cat_all">Все</string>
     <string name="radio_cat_favorites">Избранное</string>
-    <string name="radio_cat_pop">Турецкий поп</string>
+    <string name="radio_cat_pop">Поп и Хиты</string>
     <string name="radio_cat_slow">Медленные</string>
     <string name="radio_cat_arabesk">Арабеск</string>
     <string name="radio_cat_turku">Народные</string>
     <string name="radio_cat_foreign">Мировые хиты</string>
     <string name="radio_cat_rock">Рок и инди</string>
     <string name="radio_cat_news">Новости и спорт</string>
-
     <string name="cloud_title">Облако и копии</string>
     <string name="cloud_subtitle">Синхронизация плейлистов между устройствами</string>
     <string name="cloud_sync_active">Облачная синхронизация активна</string>
@@ -206,7 +194,6 @@
     <string name="cloud_import_catalog">Восстановить из копии</string>
     <string name="cloud_backed_up_badge">В облаке</string>
     <string name="cloud_local_only_badge">На устройстве</string>
-
     <string name="appearance_title">Темы студии</string>
     <string name="appearance_subtitle">10 светлых тем, современные шрифты и мировые языки</string>
     <string name="themes_section">10 цветовых тем</string>
@@ -217,7 +204,6 @@
     <string name="auto_scan_title">Автосканирование при запуске</string>
     <string name="auto_scan_subtitle">Искать новые треки и видео при открытии</string>
     <string name="account_section">Аккаунт и звук</string>
-
     <string name="theme_mint_studio_title">Mint Studio</string>
     <string name="theme_mint_studio_badge">Белый и мятный</string>
     <string name="theme_sky_cyan_title">Sky Cyan</string>
@@ -238,14 +224,12 @@
     <string name="theme_ruby_coral_badge">Белый и рубиновый</string>
     <string name="theme_indigo_ink_title">Indigo Studio</string>
     <string name="theme_indigo_ink_badge">Белый и индиго</string>
-
     <string name="font_manrope_desc">Чёткая геометрия • По умолчанию</string>
     <string name="font_dm_sans_desc">Чистые пропорции</string>
     <string name="font_jakarta_desc">Сбалансированный студийный</string>
     <string name="font_inter_desc">Максимальная читаемость</string>
     <string name="font_outfit_desc">Мягкий современный</string>
     <string name="font_space_desc">Технический акцент</string>
-
     <string name="status_language_updated">Язык изменён на %1$s.</string>
     <string name="status_sleep_timer_finished">Таймер сна завершён; пауза.</string>
     <string name="status_sleep_timer_set">Таймер сна установлен на %1$d мин.</string>
@@ -254,7 +238,6 @@
     <string name="status_sleep_timer_cancelled">Таймер сна отменён.</string>
     <string name="status_dynamic_theme_on">Динамическая тема Material You включена.</string>
     <string name="status_dynamic_theme_off">Включена фиксированная тема.</string>
-
     <string name="cd_play">Воспроизвести</string>
     <string name="cd_pause">Пауза</string>
     <string name="cd_next">Далее</string>
@@ -268,4 +251,70 @@
     <string name="cd_album_art">Обложка</string>
     <string name="cd_video_thumb">Превью видео</string>
     <string name="cd_language">Сменить язык</string>
+    <string name="apk_license_card_title">Лицензия и подпись APK</string>
+    <string name="apk_license_card_subtitle">Сертификат подписи, лицензия MIT и проверка сборки</string>
+    <string name="apk_license_sheet_title">Лицензия и проверка APK</string>
+    <string name="apk_license_signed_badge">Подписанный APK</string>
+    <string name="apk_license_debug_badge">Debug Keystore</string>
+    <string name="apk_license_release_badge">Release подпись</string>
+    <string name="apk_license_pkg_label">ID пакета</string>
+    <string name="apk_license_version_label">Версия</string>
+    <string name="apk_license_sha256_label">Сертификат SHA-256</string>
+    <string name="apk_license_issuer_label">Владелец сертификата</string>
+    <string name="apk_license_installer_label">Источник установки</string>
+    <string name="apk_license_sideload_value">Прямой APK / Эмулятор</string>
+    <string name="apk_license_play_value">Google Play Store</string>
+    <string name="apk_license_copy_sha">Копировать SHA-256</string>
+    <string name="apk_license_copied">Отпечаток SHA-256 скопирован.</string>
+    <string name="apk_license_eula_title">Лицензия ПО (MIT)</string>
+    <string name="apk_license_eula_body">Music Player распространяется под лицензией MIT. Создайте подписанный Release APK или App Bundle (.aab) через Settings &gt; Generate APK / AAB.</string>
+    <string name="apk_license_oss_title">Лицензии открытого ПО</string>
+    <string name="eq_preset_jazz">Джаз</string>
+    <string name="eq_dsp_active">DSP Активен</string>
+    <string name="eq_dsp_ready">DSP Готов</string>
+    <string name="eq_dsp_bypass">Выкл</string>
+    <string name="eq_band_sub">Суб</string>
+    <string name="eq_band_bass">Бас</string>
+    <string name="eq_band_mid">Средн.</string>
+    <string name="eq_band_vocal">Вокал</string>
+    <string name="eq_band_treble">Высок.</string>
+    <string name="radio_all_countries">Все страны</string>
+    <string name="radio_refreshed_status">Обновлено %1$d станций для: %2$s.</string>
+    <string name="radio_refresh_fallback_status">Онлайн-каталог недоступен; активны избранные станции.</string>
+    <string name="player_waveform_cd">Аудиоволна в реальном времени</string>
+    <string name="ai_dj_title">Gemini AI DJ</string>
+    <string name="ai_dj_subtitle">Умные миксы и музыкальный ассистент</string>
+    <string name="ai_dj_banner_title">AI DJ • Умный микс и чат</string>
+    <string name="ai_dj_banner_subtitle">Создавайте миксы из треков или спрашивайте о музыке и EQ</string>
+    <string name="ai_dj_tab_mix">Умный микс</string>
+    <string name="ai_dj_tab_chat">Муз-чат</string>
+    <string name="ai_dj_mix_prompt_label">Опишите настроение или занятие…</string>
+    <string name="ai_dj_mix_generate">Создать микс</string>
+    <string name="ai_dj_mix_streaming">Gemini AI подбирает треки…</string>
+    <string name="ai_dj_mix_play">Включить</string>
+    <string name="ai_dj_mix_save">Сохранить</string>
+    <string name="ai_dj_mix_apply_eq">Применить EQ %1$s</string>
+    <string name="ai_dj_mix_no_tracks">Сначала просканируйте локальные треки для создания микса.</string>
+    <string name="ai_dj_chat_prompt_label">Спросите о треке, жанре или EQ…</string>
+    <string name="ai_dj_chat_send">Отправить</string>
+    <string name="ai_dj_chat_empty">Спросите Gemini AI о настройках эквалайзера или текущем треке.</string>
+    <string name="ai_dj_chip_workout">Энергичный микс для спорта</string>
+    <string name="ai_dj_chip_chill">Ночной чилл и фокус</string>
+    <string name="ai_dj_chip_roadtrip">Бодрые хиты в дорогу</string>
+    <string name="ai_dj_chip_now_playing_insight">Анализ звука и EQ</string>
+    <string name="ai_dj_chip_eq_tips">Лучший EQ для трека</string>
+    <string name="ai_dj_chip_discover">Идеи настроения</string>
+    <string name="ai_dj_error_timeout">Время ожидания ИИ истекло. Повторите попытку.</string>
+    <string name="ai_dj_retry">Повторить</string>
+    <string name="ai_dj_clear_chat">Очистить</string>
+    <string name="ai_dj_tab_for_you">Для вас</string>
+    <string name="ai_dj_history_card_title">Ваш музыкальный вкус</string>
+    <string name="ai_dj_history_plays_badge">%1$d прослушиваний</string>
+    <string name="ai_dj_history_plays_subtitle">На основе %1$d прослушиваний из вашей истории</string>
+    <string name="ai_dj_history_empty_hint">Слушайте треки или радио, чтобы сформировать профиль, или создайте миксы из вашей медиатеки.</string>
+    <string name="ai_dj_recent_listens_label">Недавно прослушанные</string>
+    <string name="ai_dj_clear_history">Очистить историю</string>
+    <string name="ai_dj_foryou_generate">Создать персональные плейлисты</string>
+    <string name="ai_dj_foryou_refresh">Обновить рекомендации</string>
+    <string name="ai_dj_foryou_streaming">Анализ истории прослушивания…</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.example.player
 
+import androidx.annotation.OptIn
 import androidx.annotation.StringRes
 import com.example.R
 import android.content.ComponentName
@@ -19,7 +20,12 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
+import androidx.media3.exoplayer.audio.TeeAudioProcessor
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.example.data.model.RadioStation
@@ -37,6 +43,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import kotlin.math.abs
+import kotlin.math.sqrt
 
 enum class RepeatModeOption(
     @StringRes val labelRes: Int,
@@ -54,13 +64,19 @@ enum class EqualizerPreset(
     val defaultBassBoost: Float
 ) {
     FLAT(R.string.eq_preset_flat, "Düz (Doğal)", listOf(0f, 0f, 0f, 0f, 0f), 0f),
+    POP(R.string.eq_preset_pop, "Pop Stüdyo", listOf(0.25f, 0.45f, 0.2f, 0.4f, 0.55f), 0.35f),
+    JAZZ(R.string.eq_preset_jazz, "Jazz", listOf(0.42f, 0.28f, -0.18f, 0.34f, 0.48f), 0.30f),
+    ROCK(R.string.eq_preset_rock, "Rock & Enerji", listOf(0.65f, 0.25f, -0.15f, 0.45f, 0.75f), 0.50f),
     BASS_BOOST(R.string.eq_preset_bass, "Derin Bas", listOf(0.85f, 0.55f, 0.05f, 0.15f, 0.25f), 0.72f),
     VOCAL(R.string.eq_preset_vocal, "Vokal Netliği", listOf(-0.2f, 0.15f, 0.75f, 0.55f, 0.15f), 0.15f),
-    POP(R.string.eq_preset_pop, "Pop Stüdyo", listOf(0.25f, 0.45f, 0.2f, 0.4f, 0.55f), 0.35f),
-    ROCK(R.string.eq_preset_rock, "Rock & Enerji", listOf(0.65f, 0.25f, -0.15f, 0.45f, 0.75f), 0.50f),
     ACOUSTIC(R.string.eq_preset_acoustic, "Akustik & Klasik", listOf(0.35f, 0.2f, 0.3f, 0.4f, 0.5f), 0.20f),
     ELECTRONIC(R.string.eq_preset_electronic, "Elektronik", listOf(0.8f, 0.35f, 0.0f, 0.5f, 0.8f), 0.65f),
-    CUSTOM(R.string.eq_preset_custom, "Özel Ayar", listOf(0f, 0f, 0f, 0f, 0f), 0f)
+    CUSTOM(R.string.eq_preset_custom, "Özel Ayar", listOf(0f, 0f, 0f, 0f, 0f), 0f);
+
+    companion object {
+        fun fromName(raw: String?): EqualizerPreset =
+            entries.firstOrNull { it.name.equals(raw, ignoreCase = true) } ?: FLAT
+    }
 }
 
 data class EqualizerBandState(
@@ -133,7 +149,29 @@ class RitimPlayerController private constructor(
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
-    val exoPlayer: ExoPlayer = ExoPlayer.Builder(appContext).build().apply {
+    private val _waveformLevels = MutableStateFlow(List(WAVEFORM_BAR_COUNT) { 0.06f })
+    val waveformLevels: StateFlow<List<Float>> = _waveformLevels.asStateFlow()
+
+    private val waveformSink = WaveformAudioSink { levels ->
+        _waveformLevels.value = levels
+    }
+
+    @OptIn(UnstableApi::class)
+    private val renderersFactory = object : DefaultRenderersFactory(appContext) {
+        override fun buildAudioSink(
+            context: Context,
+            enableFloatOutput: Boolean,
+            enableAudioTrackPlaybackParams: Boolean
+        ): AudioSink {
+            return DefaultAudioSink.Builder(context)
+                .setEnableFloatOutput(enableFloatOutput)
+                .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
+                .setAudioProcessors(arrayOf(TeeAudioProcessor(waveformSink)))
+                .build()
+        }
+    }
+
+    val exoPlayer: ExoPlayer = ExoPlayer.Builder(appContext, renderersFactory).build().apply {
         val attrs = AudioAttributes.Builder()
             .setUsage(C.USAGE_MEDIA)
             .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
@@ -183,6 +221,7 @@ class RitimPlayerController private constructor(
             } else {
                 stopProgressLoop()
                 syncPositionNow()
+                waveformSink.reset()
             }
         }
 
@@ -453,14 +492,15 @@ class RitimPlayerController private constructor(
             )
         }
         prepareRadioStreamUrl(station, candidates.first())
+        onTrackStartedCallback?.invoke(mediaItemModel)
     }
 
     private fun prepareRadioStreamUrl(station: RadioStation, url: String) {
         val metaBuilder = MediaMetadata.Builder()
             .setTitle(station.name)
-            .setDisplayTitle("${station.name} • CANLI")
+            .setDisplayTitle("${station.name} • LIVE")
             .setArtist("${station.slogan} • ${station.cityOrFrequency}")
-            .setAlbumTitle("Music Player Türkiye Radyoları")
+            .setAlbumTitle("${station.countryFlag} ${station.languageLabel} Radio")
         station.faviconUrl?.takeIf { it.startsWith("https://") }?.let { iconUrl ->
             metaBuilder.setArtworkUri(Uri.parse(iconUrl))
         }
@@ -779,6 +819,29 @@ class RitimPlayerController private constructor(
         }
     }
 
+    fun restoreEqualizerState(
+        enabled: Boolean,
+        preset: EqualizerPreset,
+        bandLevels: List<Float>,
+        bassBoostStrength: Float
+    ) {
+        val currentBands = _equalizerState.value.bands
+        val mappedBands = currentBands.mapIndexed { idx, band ->
+            val targetLevel = bandLevels.getOrElse(idx) {
+                preset.bandOffsetsNormalized.getOrElse(idx) { 0f }
+            }
+            band.copy(normalizedLevel = targetLevel.coerceIn(-1f, 1f))
+        }
+        val nextState = _equalizerState.value.copy(
+            enabled = enabled,
+            activePreset = preset,
+            bands = mappedBands,
+            bassBoostStrength = bassBoostStrength.coerceIn(0f, 1f)
+        )
+        _equalizerState.value = nextState
+        applyEqualizerStateToHardware(nextState)
+    }
+
     fun setEqualizerEnabled(enabled: Boolean) {
         _equalizerState.update { it.copy(enabled = enabled) }
         applyEqualizerStateToHardware(_equalizerState.value)
@@ -920,9 +983,108 @@ class RitimPlayerController private constructor(
         bassBoost = null
     }
 
+    @OptIn(UnstableApi::class)
+    private class WaveformAudioSink(
+        private val onWaveformUpdated: (List<Float>) -> Unit
+    ) : TeeAudioProcessor.AudioBufferSink {
+        @Volatile
+        private var currentEncoding: Int = C.ENCODING_PCM_16BIT
+
+        @Volatile
+        private var currentChannels: Int = 2
+
+        private var lastEmitMs: Long = 0L
+        private val smoothedBars = FloatArray(WAVEFORM_BAR_COUNT) { 0.06f }
+
+        override fun flush(sampleRateHz: Int, channelCount: Int, encoding: Int) {
+            currentEncoding = encoding
+            currentChannels = channelCount.coerceAtLeast(1)
+        }
+
+        fun reset() {
+            for (i in smoothedBars.indices) {
+                smoothedBars[i] = 0.06f
+            }
+            onWaveformUpdated(smoothedBars.toList())
+        }
+
+        override fun handleBuffer(buffer: ByteBuffer) {
+            val remaining = buffer.remaining()
+            if (remaining <= 0) return
+
+            val now = SystemClock.elapsedRealtime()
+            if (now - lastEmitMs < 32L) return
+            lastEmitMs = now
+
+            val readBuf = buffer.asReadOnlyBuffer().order(ByteOrder.LITTLE_ENDIAN)
+            val bytesPerSample = when (currentEncoding) {
+                C.ENCODING_PCM_8BIT -> 1
+                C.ENCODING_PCM_16BIT -> 2
+                C.ENCODING_PCM_24BIT -> 3
+                C.ENCODING_PCM_32BIT, C.ENCODING_PCM_FLOAT -> 4
+                else -> 2
+            }
+            val frameSize = bytesPerSample * currentChannels
+            val totalFrames = remaining / frameSize.coerceAtLeast(1)
+            if (totalFrames <= 0) return
+
+            val basePos = readBuf.position()
+            val framesPerBar = (totalFrames / WAVEFORM_BAR_COUNT).coerceAtLeast(1)
+            val frameStride = (framesPerBar / 6).coerceAtLeast(1)
+
+            for (bar in 0 until WAVEFORM_BAR_COUNT) {
+                val startFrame = (bar * totalFrames) / WAVEFORM_BAR_COUNT
+                val endFrame = (((bar + 1) * totalFrames) / WAVEFORM_BAR_COUNT)
+                    .coerceAtLeast(startFrame + 1)
+                    .coerceAtMost(totalFrames)
+
+                var peak = 0f
+                var sumSq = 0f
+                var count = 0
+
+                var f = startFrame
+                while (f < endFrame) {
+                    val byteOffset = basePos + f * frameSize
+                    if (byteOffset + bytesPerSample <= readBuf.limit()) {
+                        val amp = when (currentEncoding) {
+                            C.ENCODING_PCM_FLOAT -> abs(readBuf.getFloat(byteOffset)).coerceIn(0f, 1f)
+                            C.ENCODING_PCM_16BIT -> abs(readBuf.getShort(byteOffset).toFloat() / 32768f)
+                            C.ENCODING_PCM_8BIT -> abs(((readBuf.get(byteOffset).toInt() and 0xFF) - 128) / 128f)
+                            C.ENCODING_PCM_32BIT -> abs(readBuf.getInt(byteOffset).toFloat() / Int.MAX_VALUE.toFloat())
+                            C.ENCODING_PCM_24BIT -> {
+                                val b0 = readBuf.get(byteOffset).toInt() and 0xFF
+                                val b1 = readBuf.get(byteOffset + 1).toInt() and 0xFF
+                                val b2 = readBuf.get(byteOffset + 2).toInt()
+                                val sample24 = (b2 shl 16) or (b1 shl 8) or b0
+                                abs(sample24.toFloat() / 8_388_608f)
+                            }
+                            else -> abs(readBuf.getShort(byteOffset).toFloat() / 32768f)
+                        }
+                        if (amp > peak) peak = amp
+                        sumSq += amp * amp
+                        count++
+                    }
+                    f += frameStride
+                }
+
+                val rms = if (count > 0) sqrt(sumSq / count) else 0f
+                val perceptual = ((rms * 0.65f + peak * 0.35f) * 2.1f).let {
+                    sqrt(it.coerceIn(0f, 1f))
+                }.coerceIn(0.06f, 1f)
+
+                val prev = smoothedBars[bar]
+                val factor = if (perceptual > prev) 0.65f else 0.32f
+                smoothedBars[bar] = prev + (perceptual - prev) * factor
+            }
+
+            onWaveformUpdated(smoothedBars.toList())
+        }
+    }
+
     companion object {
         private const val TAG = "RitimPlayer"
         private const val SLEEP_FADE_WINDOW_MS = 6_000L
+        const val WAVEFORM_BAR_COUNT = 32
 
         @Volatile
         private var instance: RitimPlayerController? = null

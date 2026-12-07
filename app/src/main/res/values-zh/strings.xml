@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Music Player</string>
-
     <string name="language_section_title">语言</string>
     <string name="language_section_subtitle">随时切换应用界面语言</string>
     <string name="language_picker_title">选择语言</string>
@@ -9,7 +8,6 @@
     <string name="language_search_placeholder">搜索语言或国家…</string>
     <string name="language_current_badge">当前</string>
     <string name="language_rtl_badge">RTL</string>
-
     <string name="auth_headline">您的音乐与视频，随时随地相伴</string>
     <string name="auth_subtitle">自动扫描本地文件、生成智能播放列表、定制工作室主题并安全备份至云端。</string>
     <string name="auth_google_button">使用 Google 登录</string>
@@ -25,14 +23,12 @@
     <string name="auth_sign_out">退出登录</string>
     <string name="auth_signing_in">正在登录…</string>
     <string name="auth_or">或</string>
-
     <string name="nav_library">媒体库</string>
     <string name="nav_playlists">播放列表</string>
     <string name="nav_radio">广播</string>
     <string name="nav_cloud">云端</string>
     <string name="nav_appearance">主题</string>
     <string name="nav_collections">合集</string>
-
     <string name="library_title">浏览</string>
     <string name="library_header_subtitle">所有本地曲目、视频与智能文件夹</string>
     <string name="search_placeholder">搜索歌曲、视频、艺人或文件夹…</string>
@@ -78,10 +74,8 @@
     <string name="library_pill_favorites">收藏</string>
     <string name="library_pill_videos">视频</string>
     <string name="library_pill_recent">最近</string>
-
     <string name="empty_library_title">从手机导入音乐与视频</string>
     <string name="empty_library_body">授权后，Music Player 将自动扫描手机中的 MP3、音频和视频并智能分类。</string>
-
     <string name="collections_title">合集</string>
     <string name="collections_subtitle">按艺人、专辑和流派分组</string>
     <string name="collections_banner_title">艺人 • 专辑 • 流派</string>
@@ -96,7 +90,6 @@
     <string name="collections_shuffle">随机播放</string>
     <string name="collections_back_to_groups">全部合集</string>
     <string name="cd_back">返回</string>
-
     <string name="playlists_title">播放列表</string>
     <string name="playlists_subtitle">自动智能合集与自定义歌单</string>
     <string name="playlists_smart_section">智能播放列表</string>
@@ -117,12 +110,10 @@
     <string name="smart_kind_category">智能 • 分类</string>
     <string name="smart_kind_artist">智能 • 艺人</string>
     <string name="smart_kind_duration">智能 • 长时长</string>
-
     <string name="category_picker_title">选择分类</string>
     <string name="category_dialog_title">新建分类</string>
     <string name="category_dialog_name">分类名称</string>
     <string name="category_color_label">强调色</string>
-
     <string name="player_now_playing">正在播放</string>
     <string name="player_video_mode">视频播放器</string>
     <string name="player_audio_mode">音频播放器</string>
@@ -156,7 +147,6 @@
     <string name="sleep_timer_extend_15">+15 分钟</string>
     <string name="sleep_timer_minutes_format">%1$d 分钟</string>
     <string name="cd_sleep_timer">设置睡眠定时器</string>
-
     <string name="eq_title">工作室均衡器</string>
     <string name="eq_subtitle">5 段频响调节与重低音增强</string>
     <string name="eq_enabled_label">启用均衡器</string>
@@ -171,21 +161,19 @@
     <string name="eq_preset_acoustic">原声</string>
     <string name="eq_preset_electronic">电子</string>
     <string name="eq_preset_custom">自定义</string>
-
-    <string name="radio_title">土耳其电台</string>
-    <string name="radio_subtitle">在后台畅听热门国家及数字广播电台</string>
+    <string name="radio_title">世界电台</string>
+    <string name="radio_subtitle">畅听 18 种世界语言的在线直播电台</string>
     <string name="radio_search_placeholder">搜索电台、类型或频率…</string>
     <string name="radio_stations_count">%1$d 个电台</string>
     <string name="radio_cat_all">全部</string>
     <string name="radio_cat_favorites">收藏</string>
-    <string name="radio_cat_pop">土耳其流行</string>
+    <string name="radio_cat_pop">流行热歌</string>
     <string name="radio_cat_slow">舒缓抒情</string>
     <string name="radio_cat_arabesk">阿拉贝斯克</string>
     <string name="radio_cat_turku">民谣与古典</string>
     <string name="radio_cat_foreign">全球热曲</string>
     <string name="radio_cat_rock">摇滚与独立</string>
     <string name="radio_cat_news">新闻与体育</string>
-
     <string name="cloud_title">云端与备份</string>
     <string name="cloud_subtitle">跨设备同步歌单并备份媒体文件</string>
     <string name="cloud_sync_active">云同步已启用</string>
@@ -206,7 +194,6 @@
     <string name="cloud_import_catalog">从备份恢复歌单</string>
     <string name="cloud_backed_up_badge">已备份</string>
     <string name="cloud_local_only_badge">本地设备</string>
-
     <string name="appearance_title">工作室主题</string>
     <string name="appearance_subtitle">10 套明快浅色主题、现代字体与多语言支持</string>
     <string name="themes_section">10 种色彩主题</string>
@@ -217,7 +204,6 @@
     <string name="auto_scan_title">启动时自动扫描</string>
     <string name="auto_scan_subtitle">打开应用时自动发现新歌曲与视频</string>
     <string name="account_section">账号与音效</string>
-
     <string name="theme_mint_studio_title">Mint Studio</string>
     <string name="theme_mint_studio_badge">纯白与薄荷绿</string>
     <string name="theme_sky_cyan_title">Sky Cyan</string>
@@ -238,14 +224,12 @@
     <string name="theme_ruby_coral_badge">纯白与红宝石</string>
     <string name="theme_indigo_ink_title">Indigo Studio</string>
     <string name="theme_indigo_ink_badge">纯白与深靛蓝</string>
-
     <string name="font_manrope_desc">清晰几何排版 • 默认</string>
     <string name="font_dm_sans_desc">现代清爽比例</string>
     <string name="font_jakarta_desc">均衡编辑风格</string>
     <string name="font_inter_desc">极高界面清晰度</string>
     <string name="font_outfit_desc">柔和圆润现代感</string>
     <string name="font_space_desc">独特科技工作室风格</string>
-
     <string name="status_language_updated">语言已切换为 %1$s。</string>
     <string name="status_sleep_timer_finished">睡眠定时结束，播放已暂停。</string>
     <string name="status_sleep_timer_set">睡眠定时已设为 %1$d 分钟。</string>
@@ -254,7 +238,6 @@
     <string name="status_sleep_timer_cancelled">已取消睡眠定时器。</string>
     <string name="status_dynamic_theme_on">已开启 Material You 封面动态配色。</string>
     <string name="status_dynamic_theme_off">已切回固定主题颜色。</string>
-
     <string name="cd_play">播放</string>
     <string name="cd_pause">暂停</string>
     <string name="cd_next">下一首</string>
@@ -268,4 +251,70 @@
     <string name="cd_album_art">专辑封面</string>
     <string name="cd_video_thumb">视频缩略图</string>
     <string name="cd_language">切换语言</string>
+    <string name="apk_license_card_title">APK 许可与签名</string>
+    <string name="apk_license_card_subtitle">查看签名证书、MIT 许可证和构建验证</string>
+    <string name="apk_license_sheet_title">APK 许可与验证</string>
+    <string name="apk_license_signed_badge">已签名 APK</string>
+    <string name="apk_license_debug_badge">调试密钥库</string>
+    <string name="apk_license_release_badge">正式版签名</string>
+    <string name="apk_license_pkg_label">包名</string>
+    <string name="apk_license_version_label">版本</string>
+    <string name="apk_license_sha256_label">SHA-256 证书指纹</string>
+    <string name="apk_license_issuer_label">证书主体</string>
+    <string name="apk_license_installer_label">安装来源</string>
+    <string name="apk_license_sideload_value">直接 APK / 模拟器</string>
+    <string name="apk_license_play_value">Google Play 商店</string>
+    <string name="apk_license_copy_sha">复制 SHA-256</string>
+    <string name="apk_license_copied">已复制 SHA-256 指纹。</string>
+    <string name="apk_license_eula_title">软件许可证 (MIT)</string>
+    <string name="apk_license_eula_body">Music Player 基于 MIT 许可证发布。可通过 Settings &gt; Generate APK / AAB 使用上传密钥生成正式签名 APK 或 AAB。</string>
+    <string name="apk_license_oss_title">开源许可证</string>
+    <string name="eq_preset_jazz">爵士</string>
+    <string name="eq_dsp_active">DSP 已启用</string>
+    <string name="eq_dsp_ready">DSP 就绪</string>
+    <string name="eq_dsp_bypass">直通</string>
+    <string name="eq_band_sub">超低</string>
+    <string name="eq_band_bass">低音</string>
+    <string name="eq_band_mid">中音</string>
+    <string name="eq_band_vocal">人声</string>
+    <string name="eq_band_treble">高音</string>
+    <string name="radio_all_countries">全部国家</string>
+    <string name="radio_refreshed_status">已更新 %2$s 的 %1$d 个直播电台。</string>
+    <string name="radio_refresh_fallback_status">直播目录暂不可用；已启用精选电台。</string>
+    <string name="player_waveform_cd">实时音频波形</string>
+    <string name="ai_dj_title">Gemini AI DJ</string>
+    <string name="ai_dj_subtitle">智能歌单编排与音乐助手</string>
+    <string name="ai_dj_banner_title">AI DJ • 智能混音与对话</string>
+    <string name="ai_dj_banner_subtitle">根据本地曲库生成混音或咨询音乐与均衡器</string>
+    <string name="ai_dj_tab_mix">智能混音</string>
+    <string name="ai_dj_tab_chat">音乐对话</string>
+    <string name="ai_dj_mix_prompt_label">描述你的心情、运动或氛围…</string>
+    <string name="ai_dj_mix_generate">生成混音</string>
+    <string name="ai_dj_mix_streaming">Gemini AI 正在编排曲目…</string>
+    <string name="ai_dj_mix_play">播放混音</string>
+    <string name="ai_dj_mix_save">保存歌单</string>
+    <string name="ai_dj_mix_apply_eq">应用 %1$s 均衡器</string>
+    <string name="ai_dj_mix_no_tracks">请先扫描本地音乐，以便 AI DJ 生成混音。</string>
+    <string name="ai_dj_chat_prompt_label">询问当前曲目、流派或均衡器…</string>
+    <string name="ai_dj_chat_send">发送</string>
+    <string name="ai_dj_chat_empty">向 Gemini AI 询问均衡器建议或当前播放曲目解析。</string>
+    <string name="ai_dj_chip_workout">高能运动混音</string>
+    <string name="ai_dj_chip_chill">深夜放松与专注</string>
+    <string name="ai_dj_chip_roadtrip">动感公路金曲</string>
+    <string name="ai_dj_chip_now_playing_insight">分析当前音效与均衡器</string>
+    <string name="ai_dj_chip_eq_tips">当前曲目的最佳均衡器</string>
+    <string name="ai_dj_chip_discover">推荐音乐氛围</string>
+    <string name="ai_dj_error_timeout">AI 请求超时，请重试。</string>
+    <string name="ai_dj_retry">重试</string>
+    <string name="ai_dj_clear_chat">清空</string>
+    <string name="ai_dj_tab_for_you">为你推荐</string>
+    <string name="ai_dj_history_card_title">你的听歌品味</string>
+    <string name="ai_dj_history_plays_badge">%1$d 次播放</string>
+    <string name="ai_dj_history_plays_subtitle">基于你收听历史中的 %1$d 次播放</string>
+    <string name="ai_dj_history_empty_hint">播放曲目或电台以建立收听画像，或立即根据你的曲库生成精选歌单。</string>
+    <string name="ai_dj_recent_listens_label">最近播放</string>
+    <string name="ai_dj_clear_history">清除历史</string>
+    <string name="ai_dj_foryou_generate">生成个性化歌单</string>
+    <string name="ai_dj_foryou_refresh">刷新推荐</string>
+    <string name="ai_dj_foryou_streaming">正在分析收听历史…</string>
 </resources>

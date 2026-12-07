@@ -29,10 +29,18 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Album
+import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Equalizer
 import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.LibraryMusic
+import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.Piano
 import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.material.icons.rounded.Speaker
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -44,6 +52,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -63,6 +72,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -128,12 +138,41 @@ fun EqualizerBottomSheet(
                 }
                 Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(id = R.string.eq_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = ritimColors.onGlass,
-                        fontWeight = FontWeight.Bold
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = stringResource(id = R.string.eq_title),
+                            style = MaterialTheme.typography.titleLarge,
+                            color = ritimColors.onGlass,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Surface(
+                            shape = CircleShape,
+                            color = if (eqState.enabled) {
+                                ritimColors.accentPill.copy(alpha = 0.14f)
+                            } else {
+                                ritimColors.glassSurfaceSubtle
+                            }
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    id = if (eqState.enabled && eqState.hardwareAttached) {
+                                        R.string.eq_dsp_active
+                                    } else if (eqState.enabled) {
+                                        R.string.eq_dsp_ready
+                                    } else {
+                                        R.string.eq_dsp_bypass
+                                    }
+                                ),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (eqState.enabled) ritimColors.accentPill else ritimColors.onGlassMuted,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+                            )
+                        }
+                    }
                     Text(
                         text = stringResource(id = R.string.eq_subtitle),
                         style = MaterialTheme.typography.bodySmall,
@@ -155,6 +194,7 @@ fun EqualizerBottomSheet(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Interactive 5-Band Graphic Curve Canvas
             FrostedGlassSurface(
                 shape = RoundedCornerShape(22.dp),
                 subtle = true,
@@ -162,18 +202,47 @@ fun EqualizerBottomSheet(
                 borderColor = if (eqState.enabled) ritimColors.accentPill.copy(alpha = 0.55f) else ritimColors.glassBorder,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(106.dp)
+                    .height(126.dp)
             ) {
-                EqualizerCurveCanvas(
-                    levels = eqState.bands.map { if (eqState.enabled) it.normalizedLevel else 0f },
-                    highlightedBandIndex = activeDraggingBand,
-                    boostColor = ritimColors.accentPill,
-                    cutColor = ritimColors.onGlassMuted,
-                    gridColor = ritimColors.glassBorder,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 18.dp, vertical = 14.dp)
-                )
+                Box(modifier = Modifier.fillMaxSize()) {
+                    EqualizerCurveCanvas(
+                        levels = eqState.bands.map { if (eqState.enabled) it.normalizedLevel else 0f },
+                        enabled = eqState.enabled,
+                        highlightedBandIndex = activeDraggingBand,
+                        boostColor = ritimColors.accentPill,
+                        cutColor = ritimColors.onGlassMuted,
+                        gridColor = ritimColors.glassBorder,
+                        onHighlightBand = { activeDraggingBand = it },
+                        onBandLevelChange = onBandLevelChange,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(start = 40.dp, end = 18.dp, top = 16.dp, bottom = 16.dp)
+                    )
+
+                    Column(
+                        verticalArrangement = Arrangement.SpaceBetween,
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .padding(start = 10.dp, top = 12.dp, bottom = 12.dp)
+                    ) {
+                        Text(
+                            text = "+12",
+                            style = MaterialTheme.typography.labelSmall.copy(fontFamily = JetBrainsMonoFontFamily),
+                            color = ritimColors.onGlassMuted
+                        )
+                        Text(
+                            text = "0dB",
+                            style = MaterialTheme.typography.labelSmall.copy(fontFamily = JetBrainsMonoFontFamily),
+                            color = ritimColors.accentPill,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "-12",
+                            style = MaterialTheme.typography.labelSmall.copy(fontFamily = JetBrainsMonoFontFamily),
+                            color = ritimColors.onGlassMuted
+                        )
+                    }
+                }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -191,7 +260,9 @@ fun EqualizerBottomSheet(
                 TextButton(
                     onClick = { onSelectPreset(EqualizerPreset.FLAT) },
                     colors = ButtonDefaults.textButtonColors(contentColor = ritimColors.accentPill),
-                    modifier = Modifier.testTag("eq_reset_button")
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .testTag("eq_reset_button")
                 ) {
                     Icon(Icons.Rounded.RestartAlt, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
@@ -199,6 +270,7 @@ fun EqualizerBottomSheet(
                 }
             }
 
+            // Quick Preset Chips (Flat, Pop, Jazz, Rock, Deep Bass, Vocal, Acoustic, Electronic)
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 contentPadding = PaddingValues(vertical = 4.dp)
@@ -209,6 +281,7 @@ fun EqualizerBottomSheet(
                         shape = CircleShape,
                         color = if (active) ritimColors.accentPill else ritimColors.glassSurfaceSubtle,
                         modifier = Modifier
+                            .minimumInteractiveComponentSize()
                             .clip(CircleShape)
                             .border(
                                 width = 1.dp,
@@ -218,19 +291,31 @@ fun EqualizerBottomSheet(
                             .clickable { onSelectPreset(preset) }
                             .testTag("eq_preset_${preset.name.lowercase()}")
                     ) {
-                        Text(
-                            text = stringResource(id = preset.titleRes),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (active) ritimColors.onAccentPill else ritimColors.onGlass,
-                            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                        ) {
+                            Icon(
+                                imageVector = presetIcon(preset),
+                                contentDescription = null,
+                                tint = if (active) ritimColors.onAccentPill else ritimColors.accentPill,
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Text(
+                                text = stringResource(id = preset.titleRes),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (active) ritimColors.onAccentPill else ritimColors.onGlass,
+                                fontWeight = if (active) FontWeight.Bold else FontWeight.Medium
+                            )
+                        }
                     }
                 }
             }
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // 5-Band Vertical Graphic Faders
             FrostedGlassSurface(
                 shape = RoundedCornerShape(22.dp),
                 subtle = true,
@@ -270,7 +355,13 @@ fun EqualizerBottomSheet(
 
                     Spacer(modifier = Modifier.height(12.dp))
 
-                    val bandRoles = remember { listOf("Sub", "Bass", "Mid", "Vocal", "Treble") }
+                    val bandRoles = listOf(
+                        stringResource(id = R.string.eq_band_sub),
+                        stringResource(id = R.string.eq_band_bass),
+                        stringResource(id = R.string.eq_band_mid),
+                        stringResource(id = R.string.eq_band_vocal),
+                        stringResource(id = R.string.eq_band_treble)
+                    )
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -306,7 +397,13 @@ fun EqualizerBottomSheet(
                                 enabled = eqState.enabled,
                                 isDragging = activeDraggingBand == band.index,
                                 onDragStateChange = { dragging ->
-                                    activeDraggingBand = if (dragging) band.index else if (activeDraggingBand == band.index) null else activeDraggingBand
+                                    activeDraggingBand = if (dragging) {
+                                        band.index
+                                    } else if (activeDraggingBand == band.index) {
+                                        null
+                                    } else {
+                                        activeDraggingBand
+                                    }
                                 },
                                 onValueChange = { newVal ->
                                     onBandLevelChange(band.index, newVal)
@@ -322,6 +419,8 @@ fun EqualizerBottomSheet(
 
             Spacer(modifier = Modifier.height(14.dp))
 
+            // Dedicated Bass Boost Fader
+            val bassBoostTitle = stringResource(id = R.string.eq_bass_boost)
             FrostedGlassSurface(
                 shape = RoundedCornerShape(20.dp),
                 subtle = true,
@@ -342,7 +441,7 @@ fun EqualizerBottomSheet(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = stringResource(id = R.string.eq_bass_boost),
+                                text = bassBoostTitle,
                                 style = MaterialTheme.typography.titleSmall,
                                 color = ritimColors.onGlass,
                                 fontWeight = FontWeight.SemiBold
@@ -365,6 +464,7 @@ fun EqualizerBottomSheet(
                     CustomHorizontalFader(
                         value = eqState.bassBoostStrength,
                         enabled = eqState.enabled,
+                        labelPrefix = bassBoostTitle,
                         accentColor = ritimColors.accentPill,
                         trackColor = ritimColors.sliderTrackInactive,
                         thumbSurfaceColor = Color.White,
@@ -390,7 +490,7 @@ fun EqualizerBottomSheet(
                     .testTag("open_system_eq_button")
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.OpenInNew,
+                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
                     contentDescription = null,
                     modifier = Modifier.size(18.dp)
                 )
@@ -399,6 +499,18 @@ fun EqualizerBottomSheet(
             }
         }
     }
+}
+
+private fun presetIcon(preset: EqualizerPreset): ImageVector = when (preset) {
+    EqualizerPreset.FLAT -> Icons.Rounded.Tune
+    EqualizerPreset.POP -> Icons.Rounded.MusicNote
+    EqualizerPreset.JAZZ -> Icons.Rounded.Piano
+    EqualizerPreset.ROCK -> Icons.Rounded.Bolt
+    EqualizerPreset.BASS_BOOST -> Icons.Rounded.Speaker
+    EqualizerPreset.VOCAL -> Icons.Rounded.Mic
+    EqualizerPreset.ACOUSTIC -> Icons.Rounded.Album
+    EqualizerPreset.ELECTRONIC -> Icons.Rounded.GraphicEq
+    EqualizerPreset.CUSTOM -> Icons.Rounded.LibraryMusic
 }
 
 @Composable
@@ -617,6 +729,7 @@ private fun CustomVerticalEqSlider(
 private fun CustomHorizontalFader(
     value: Float,
     enabled: Boolean,
+    labelPrefix: String,
     accentColor: Color,
     trackColor: Color,
     thumbSurfaceColor: Color,
@@ -630,7 +743,7 @@ private fun CustomHorizontalFader(
     Box(
         modifier = modifier
             .semantics {
-                contentDescription = "Bass Boost ${(clamped * 100).roundToInt()}%"
+                contentDescription = "$labelPrefix ${(clamped * 100).roundToInt()}%"
             }
             .pointerInput(enabled) {
                 if (!enabled) return@pointerInput
@@ -750,13 +863,60 @@ private fun CustomHorizontalFader(
 @Composable
 private fun EqualizerCurveCanvas(
     levels: List<Float>,
+    enabled: Boolean,
     highlightedBandIndex: Int?,
     boostColor: Color,
     cutColor: Color,
     gridColor: Color,
+    onHighlightBand: (Int?) -> Unit,
+    onBandLevelChange: (Int, Float) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Canvas(modifier = modifier) {
+    val latestCount by rememberUpdatedState(levels.size)
+    val latestOnHighlight by rememberUpdatedState(onHighlightBand)
+    val latestOnBandChange by rememberUpdatedState(onBandLevelChange)
+
+    Canvas(
+        modifier = modifier.pointerInput(enabled) {
+            if (!enabled || latestCount < 2) return@pointerInput
+            awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false)
+                down.consume()
+
+                fun updateAt(pos: Offset, lockedBand: Int? = null): Int {
+                    val count = latestCount.coerceAtLeast(2)
+                    val bandIdx = lockedBand ?: ((pos.x / size.width.coerceAtLeast(1)) * (count - 1))
+                        .roundToInt()
+                        .coerceIn(0, count - 1)
+                    val midY = size.height / 2f
+                    val usableHalf = (size.height * 0.38f).coerceAtLeast(1f)
+                    val raw = ((midY - pos.y) / usableHalf).coerceIn(-1f, 1f)
+                    val snapped = if (abs(raw) < 0.04f) 0f else raw
+                    latestOnHighlight(bandIdx)
+                    latestOnBandChange(bandIdx, snapped)
+                    return bandIdx
+                }
+
+                val targetBand = updateAt(down.position)
+                try {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val change = event.changes.firstOrNull { it.id == down.id }
+                            ?: event.changes.firstOrNull()
+                            ?: break
+                        if (!change.pressed) {
+                            change.consume()
+                            break
+                        }
+                        change.consume()
+                        updateAt(change.position, lockedBand = targetBand)
+                    }
+                } finally {
+                    latestOnHighlight(null)
+                }
+            }
+        }
+    ) {
         val midY = size.height / 2f
         val dashedEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f), 0f)
 
@@ -797,7 +957,7 @@ private fun EqualizerCurveCanvas(
                 color = if (isHighlighted) boostColor.copy(alpha = 0.55f) else gridColor.copy(alpha = 0.45f),
                 start = Offset(pt.x, 0f),
                 end = Offset(pt.x, size.height),
-                strokeWidth = if (isHighlighted) 2f else 1f
+                strokeWidth = if (isHighlighted) 2.2f else 1f
             )
         }
 
@@ -818,12 +978,13 @@ private fun EqualizerCurveCanvas(
             close()
         }
 
+        val effectiveStroke = if (enabled) boostColor else cutColor
         drawPath(
             path = fillPath,
             brush = Brush.verticalGradient(
                 colors = listOf(
-                    boostColor.copy(alpha = 0.28f),
-                    boostColor.copy(alpha = 0.06f),
+                    effectiveStroke.copy(alpha = 0.28f),
+                    effectiveStroke.copy(alpha = 0.06f),
                     cutColor.copy(alpha = 0.12f)
                 )
             )
@@ -831,27 +992,27 @@ private fun EqualizerCurveCanvas(
 
         drawPath(
             path = curvePath,
-            color = boostColor.copy(alpha = 0.22f),
+            color = effectiveStroke.copy(alpha = 0.22f),
             style = Stroke(width = 11f, cap = StrokeCap.Round)
         )
 
         drawPath(
             path = curvePath,
-            color = boostColor,
+            color = effectiveStroke,
             style = Stroke(width = 4.5f, cap = StrokeCap.Round)
         )
 
         points.forEachIndexed { idx, pt ->
             val isHighlighted = highlightedBandIndex == idx
-            val nodeColor = if (levels[idx] >= -0.02f) boostColor else cutColor
+            val nodeColor = if (!enabled) cutColor else if (levels[idx] >= -0.02f) boostColor else cutColor
             if (isHighlighted) {
                 drawCircle(
                     color = nodeColor.copy(alpha = 0.30f),
-                    radius = 15f,
+                    radius = 16f,
                     center = pt
                 )
             }
-            drawCircle(color = nodeColor, radius = if (isHighlighted) 8.5f else 6.5f, center = pt)
+            drawCircle(color = nodeColor, radius = if (isHighlighted) 9f else 6.5f, center = pt)
             drawCircle(color = Color.White, radius = 2.6f, center = pt)
         }
     }

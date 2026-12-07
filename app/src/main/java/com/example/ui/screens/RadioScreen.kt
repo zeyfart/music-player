@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,6 +29,7 @@ import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.OpenInFull
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
@@ -46,6 +48,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -69,6 +72,7 @@ import com.example.ui.components.EditorialCircleIconButton
 import com.example.ui.components.FrostedGlassSurface
 import com.example.ui.components.FrostedPlayCircleButton
 import com.example.ui.components.StudioUnderlineTab
+import com.example.ui.theme.AppLanguageOption
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.LocalRitimColors
 import com.example.ui.theme.parseHexColorSafe
@@ -80,11 +84,14 @@ fun RadioScreen(
     favoriteRadioIds: Set<String>,
     searchQuery: String,
     selectedCategory: RadioCategory,
+    selectedLanguageFilter: AppLanguageOption?,
+    activeAppLanguage: AppLanguageOption,
     isRefreshing: Boolean,
     playbackState: PlaybackUiState,
     equalizerState: EqualizerUiState,
     onSearchQueryChange: (String) -> Unit,
     onCategorySelected: (RadioCategory) -> Unit,
+    onLanguageFilterSelected: (AppLanguageOption?) -> Unit,
     onRefreshStations: () -> Unit,
     onPlayStation: (RadioStation) -> Unit,
     onTogglePlayPause: () -> Unit,
@@ -98,6 +105,9 @@ fun RadioScreen(
 ) {
     val ritimColors = LocalRitimColors.current
     val activeStation = if (playbackState.isLiveRadio) playbackState.activeRadioStation else null
+    val orderedLanguages = remember(activeAppLanguage) {
+        listOf(activeAppLanguage) + AppLanguageOption.entries.filter { it != activeAppLanguage }
+    }
 
     LazyColumn(
         contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 12.dp, bottom = bottomPadding),
@@ -126,8 +136,11 @@ fun RadioScreen(
                             color = ritimColors.onGlass,
                             fontWeight = FontWeight.Bold
                         )
+                        val countScopeLabel = selectedLanguageFilter?.let {
+                            "${it.flagEmoji} ${it.nativeName} • ${stations.size}"
+                        } ?: stringResource(id = R.string.radio_stations_count, totalStationsCount)
                         Text(
-                            text = stringResource(id = R.string.radio_stations_count, totalStationsCount),
+                            text = countScopeLabel,
                             style = MaterialTheme.typography.bodySmall,
                             color = ritimColors.onGlassMuted
                         )
@@ -270,6 +283,89 @@ fun RadioScreen(
             )
         }
 
+        // World Countries / Languages Selector Pills (All 18 Languages)
+        item(key = "radio_languages") {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("radio_languages_row")
+            ) {
+                item(key = "lang_all") {
+                    val isAll = selectedLanguageFilter == null
+                    Surface(
+                        shape = CircleShape,
+                        color = if (isAll) ritimColors.accentPill else ritimColors.glassSurfaceElevated,
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .clip(CircleShape)
+                            .border(
+                                width = 1.dp,
+                                color = if (isAll) ritimColors.accentPill else ritimColors.glassBorder,
+                                shape = CircleShape
+                            )
+                            .clickable { onLanguageFilterSelected(null) }
+                            .testTag("radio_lang_all")
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Public,
+                                contentDescription = null,
+                                tint = if (isAll) ritimColors.onAccentPill else ritimColors.accentPill,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Text(
+                                text = stringResource(id = R.string.radio_all_countries),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (isAll) ritimColors.onAccentPill else ritimColors.onGlass,
+                                fontWeight = if (isAll) FontWeight.Bold else FontWeight.Medium
+                            )
+                        }
+                    }
+                }
+
+                items(orderedLanguages, key = { it.code }) { langOption ->
+                    val selected = selectedLanguageFilter == langOption
+                    Surface(
+                        shape = CircleShape,
+                        color = if (selected) ritimColors.accentPill else ritimColors.glassSurfaceElevated,
+                        modifier = Modifier
+                            .minimumInteractiveComponentSize()
+                            .clip(CircleShape)
+                            .border(
+                                width = 1.dp,
+                                color = if (selected) ritimColors.accentPill else ritimColors.glassBorder,
+                                shape = CircleShape
+                            )
+                            .clickable { onLanguageFilterSelected(langOption) }
+                            .testTag("radio_lang_${langOption.code}")
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                        ) {
+                            Text(
+                                text = langOption.flagEmoji,
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                            Text(
+                                text = langOption.nativeName,
+                                style = MaterialTheme.typography.labelLarge,
+                                color = if (selected) ritimColors.onAccentPill else ritimColors.onGlass,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                maxLines = 1
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         // Studio Underline Category Tabs
         item(key = "radio_categories") {
             LazyRow(
@@ -332,6 +428,7 @@ fun RadioScreen(
                             onClick = {
                                 onSearchQueryChange("")
                                 onCategorySelected(RadioCategory.ALL)
+                                onLanguageFilterSelected(null)
                             },
                             shape = CircleShape,
                             colors = ButtonDefaults.buttonColors(
@@ -439,7 +536,7 @@ private fun LiveRadioHeroCard(
                 }
 
                 Text(
-                    text = "${station.cityOrFrequency} • ${station.bitrateKbps} kbps",
+                    text = "${station.countryFlag} ${station.cityOrFrequency} • ${station.bitrateKbps} kbps",
                     style = MaterialTheme.typography.labelSmall.copy(fontFamily = JetBrainsMonoFontFamily),
                     color = ritimColors.onGlassMuted
                 )
@@ -641,6 +738,18 @@ private fun RadioStationCard(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
+                    Surface(
+                        shape = CircleShape,
+                        color = ritimColors.glassSurfaceSubtle
+                    ) {
+                        Text(
+                            text = "${station.countryFlag} ${station.languageCode.uppercase()}",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = ritimColors.onGlass,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
+                        )
+                    }
                     Surface(
                         shape = CircleShape,
                         color = ritimColors.accentPill.copy(alpha = 0.12f)

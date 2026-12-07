@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Music Player</string>
-
     <string name="language_section_title">Sprache</string>
     <string name="language_section_subtitle">App-Sprache jederzeit sofort wechseln</string>
     <string name="language_picker_title">Sprache wählen</string>
@@ -9,7 +8,6 @@
     <string name="language_search_placeholder">Sprache oder Land suchen…</string>
     <string name="language_current_badge">Aktiv</string>
     <string name="language_rtl_badge">RTL</string>
-
     <string name="auth_headline">Deine Musik &amp; Videos, überall dabei</string>
     <string name="auth_subtitle">Lokale Dateien automatisch scannen, smarte Playlists erstellen, Studio-Themes anpassen und sicher in der Cloud sichern.</string>
     <string name="auth_google_button">Mit Google anmelden</string>
@@ -25,14 +23,12 @@
     <string name="auth_sign_out">Abmelden</string>
     <string name="auth_signing_in">Anmeldung läuft…</string>
     <string name="auth_or">oder</string>
-
     <string name="nav_library">Mediathek</string>
     <string name="nav_playlists">Listen</string>
     <string name="nav_radio">Radio</string>
     <string name="nav_cloud">Cloud</string>
     <string name="nav_appearance">Studio</string>
     <string name="nav_collections">Sammlung</string>
-
     <string name="library_title">Entdecken</string>
     <string name="library_header_subtitle">Alle lokalen Titel, Videos und Ordner</string>
     <string name="search_placeholder">Titel, Videos, Künstler oder Ordner suchen…</string>
@@ -78,10 +74,8 @@
     <string name="library_pill_favorites">Favoriten</string>
     <string name="library_pill_videos">Videos</string>
     <string name="library_pill_recent">Neu</string>
-
     <string name="empty_library_title">Musik &amp; Videos vom Gerät laden</string>
     <string name="empty_library_body">Erlaube den Medienzugriff, damit Music Player automatisch alle MP3-, Audio- und Videodateien erkennt und sortiert.</string>
-
     <string name="collections_title">Sammlung</string>
     <string name="collections_subtitle">Gruppiert nach Künstler, Album und Genre</string>
     <string name="collections_banner_title">Künstler • Album • Genre</string>
@@ -96,7 +90,6 @@
     <string name="collections_shuffle">Zufall</string>
     <string name="collections_back_to_groups">Alle Gruppen</string>
     <string name="cd_back">Zurück</string>
-
     <string name="playlists_title">Playlists</string>
     <string name="playlists_subtitle">Automatische Sammlungen und eigene Listen</string>
     <string name="playlists_smart_section">Smarte Playlists</string>
@@ -117,12 +110,10 @@
     <string name="smart_kind_category">Auto • Kategorie</string>
     <string name="smart_kind_artist">Auto • Künstler</string>
     <string name="smart_kind_duration">Auto • Langer Mix</string>
-
     <string name="category_picker_title">Kategorie wählen</string>
     <string name="category_dialog_title">Neue Kategorie</string>
     <string name="category_dialog_name">Kategoriename</string>
     <string name="category_color_label">Akzentfarbe</string>
-
     <string name="player_now_playing">Wird abgespielt</string>
     <string name="player_video_mode">Video-Player</string>
     <string name="player_audio_mode">Audio-Player</string>
@@ -156,7 +147,6 @@
     <string name="sleep_timer_extend_15">+15 Min</string>
     <string name="sleep_timer_minutes_format">%1$d Min</string>
     <string name="cd_sleep_timer">Sleep-Timer einstellen</string>
-
     <string name="eq_title">Studio-Equalizer</string>
     <string name="eq_subtitle">5-Band-Klangregelung &amp; Bass-Boost</string>
     <string name="eq_enabled_label">Equalizer aktiv</string>
@@ -171,21 +161,19 @@
     <string name="eq_preset_acoustic">Akustik</string>
     <string name="eq_preset_electronic">Elektronisch</string>
     <string name="eq_preset_custom">Benutzerdefiniert</string>
-
-    <string name="radio_title">Türkisches Radio</string>
-    <string name="radio_subtitle">Nationale und digitale Sender unterbrechungsfrei im Hintergrund hören</string>
+    <string name="radio_title">Weltradio</string>
+    <string name="radio_subtitle">Live-Radiosender in 18 Weltsprachen unterbrechungsfrei hören</string>
     <string name="radio_search_placeholder">Sender, Genre oder Frequenz suchen…</string>
     <string name="radio_stations_count">%1$d Sender</string>
     <string name="radio_cat_all">Alle</string>
     <string name="radio_cat_favorites">Favoriten</string>
-    <string name="radio_cat_pop">Türkischer Pop</string>
+    <string name="radio_cat_pop">Pop &amp; Hits</string>
     <string name="radio_cat_slow">Slow &amp; Romantik</string>
     <string name="radio_cat_arabesk">Arabesk</string>
     <string name="radio_cat_turku">Folk &amp; Klassik</string>
     <string name="radio_cat_foreign">Internationale Hits</string>
     <string name="radio_cat_rock">Rock &amp; Indie</string>
     <string name="radio_cat_news">Nachrichten &amp; Sport</string>
-
     <string name="cloud_title">Cloud &amp; Backup</string>
     <string name="cloud_subtitle">Playlists synchronisieren und Dateien sichern</string>
     <string name="cloud_sync_active">Cloud-Sync aktiv</string>
@@ -206,7 +194,6 @@
     <string name="cloud_import_catalog">Listen aus Backup wiederherstellen</string>
     <string name="cloud_backed_up_badge">Gesichert</string>
     <string name="cloud_local_only_badge">Auf Gerät</string>
-
     <string name="appearance_title">Studio-Design</string>
     <string name="appearance_subtitle">10 helle Studio-Farbthemen, moderne Schriften &amp; Sprachen</string>
     <string name="themes_section">10 Farbthemen</string>
@@ -217,7 +204,6 @@
     <string name="auto_scan_title">Automatischer Medienscan</string>
     <string name="auto_scan_subtitle">Neue Songs und Videos beim Start erkennen</string>
     <string name="account_section">Konto &amp; Audio</string>
-
     <string name="theme_mint_studio_title">Mint Studio</string>
     <string name="theme_mint_studio_badge">Weiß &amp; Lebhaftes Mint</string>
     <string name="theme_sky_cyan_title">Sky Cyan</string>
@@ -238,14 +224,12 @@
     <string name="theme_ruby_coral_badge">Weiß &amp; Rubinrot</string>
     <string name="theme_indigo_ink_title">Indigo Studio</string>
     <string name="theme_indigo_ink_badge">Weiß &amp; Tiefes Indigo</string>
-
     <string name="font_manrope_desc">Klare Geometrie • Standard</string>
     <string name="font_dm_sans_desc">Saubere moderne Proportionen</string>
     <string name="font_jakarta_desc">Ausgewogenes Editorial-Design</string>
     <string name="font_inter_desc">Höchste Lesbarkeit für UI</string>
     <string name="font_outfit_desc">Weiche moderne Rundungen</string>
     <string name="font_space_desc">Markanter Studio-Tech-Stil</string>
-
     <string name="status_language_updated">Sprache auf %1$s geändert.</string>
     <string name="status_sleep_timer_finished">Sleep-Timer beendet; Wiedergabe pausiert.</string>
     <string name="status_sleep_timer_set">Sleep-Timer auf %1$d Min gesetzt.</string>
@@ -254,7 +238,6 @@
     <string name="status_sleep_timer_cancelled">Sleep-Timer abgebrochen.</string>
     <string name="status_dynamic_theme_on">Material You Cover-Theme aktiviert.</string>
     <string name="status_dynamic_theme_off">Auf festes Farbthema umgestellt.</string>
-
     <string name="cd_play">Abspielen</string>
     <string name="cd_pause">Pause</string>
     <string name="cd_next">Weiter</string>
@@ -268,4 +251,70 @@
     <string name="cd_album_art">Albumcover</string>
     <string name="cd_video_thumb">Video-Vorschau</string>
     <string name="cd_language">Sprache ändern</string>
+    <string name="apk_license_card_title">APK-Lizenz &amp; Signatur</string>
+    <string name="apk_license_card_subtitle">Signaturzertifikat, MIT-Lizenz &amp; Build-Prüfung</string>
+    <string name="apk_license_sheet_title">APK-Lizenz &amp; Verifizierung</string>
+    <string name="apk_license_signed_badge">Signierte APK</string>
+    <string name="apk_license_debug_badge">Debug-Keystore</string>
+    <string name="apk_license_release_badge">Release-Signatur</string>
+    <string name="apk_license_pkg_label">Paket-ID</string>
+    <string name="apk_license_version_label">Version</string>
+    <string name="apk_license_sha256_label">SHA-256-Zertifikat</string>
+    <string name="apk_license_issuer_label">Zertifikatsinhaber</string>
+    <string name="apk_license_installer_label">Installationsquelle</string>
+    <string name="apk_license_sideload_value">Direkte APK / Emulator</string>
+    <string name="apk_license_play_value">Google Play Store</string>
+    <string name="apk_license_copy_sha">SHA-256 kopieren</string>
+    <string name="apk_license_copied">SHA-256-Fingerabdruck kopiert.</string>
+    <string name="apk_license_eula_title">Softwarelizenz (MIT)</string>
+    <string name="apk_license_eula_body">Music Player steht unter der MIT-Lizenz. Signierte Release-APKs oder App Bundles (.aab) können über Settings &gt; Generate APK / AAB erstellt werden.</string>
+    <string name="apk_license_oss_title">Open-Source-Lizenzen</string>
+    <string name="eq_preset_jazz">Jazz</string>
+    <string name="eq_dsp_active">DSP Aktiv</string>
+    <string name="eq_dsp_ready">DSP Bereit</string>
+    <string name="eq_dsp_bypass">Bypass</string>
+    <string name="eq_band_sub">Sub</string>
+    <string name="eq_band_bass">Bass</string>
+    <string name="eq_band_mid">Mitten</string>
+    <string name="eq_band_vocal">Gesang</string>
+    <string name="eq_band_treble">Höhen</string>
+    <string name="radio_all_countries">Alle Länder</string>
+    <string name="radio_refreshed_status">%1$d Live-Sender für %2$s aktualisiert.</string>
+    <string name="radio_refresh_fallback_status">Live-Verzeichnis nicht erreichbar; kuratierte Sender aktiv.</string>
+    <string name="player_waveform_cd">Echtzeit-Audiowellenform</string>
+    <string name="ai_dj_title">Gemini AI DJ</string>
+    <string name="ai_dj_subtitle">Smarte Playlist-Kuration &amp; Musikassistent</string>
+    <string name="ai_dj_banner_title">AI DJ • Smart Mix &amp; Chat</string>
+    <string name="ai_dj_banner_subtitle">Mixes aus deinen Titeln erstellen oder zu Musik &amp; EQ fragen</string>
+    <string name="ai_dj_tab_mix">Smart Mix</string>
+    <string name="ai_dj_tab_chat">Musik-Chat</string>
+    <string name="ai_dj_mix_prompt_label">Beschreibe Stimmung, Workout oder Vibe…</string>
+    <string name="ai_dj_mix_generate">Mix erstellen</string>
+    <string name="ai_dj_mix_streaming">Gemini AI stellt Titel zusammen…</string>
+    <string name="ai_dj_mix_play">Abspielen</string>
+    <string name="ai_dj_mix_save">Speichern</string>
+    <string name="ai_dj_mix_apply_eq">%1$s EQ anwenden</string>
+    <string name="ai_dj_mix_no_tracks">Scanne zuerst lokale Titel, damit AI DJ einen Mix erstellen kann.</string>
+    <string name="ai_dj_chat_prompt_label">Frage zu Titel, Genre oder EQ…</string>
+    <string name="ai_dj_chat_send">Senden</string>
+    <string name="ai_dj_chat_empty">Frage Gemini AI nach Equalizer-Tipps oder Details zum aktuellen Titel.</string>
+    <string name="ai_dj_chip_workout">Energiegeladener Workout-Mix</string>
+    <string name="ai_dj_chip_chill">Späte Ruhe &amp; Fokus</string>
+    <string name="ai_dj_chip_roadtrip">Schwungvolle Roadtrip-Hits</string>
+    <string name="ai_dj_chip_now_playing_insight">Sound &amp; EQ analysieren</string>
+    <string name="ai_dj_chip_eq_tips">Bester EQ für diesen Titel</string>
+    <string name="ai_dj_chip_discover">Musikstimmungen vorschlagen</string>
+    <string name="ai_dj_error_timeout">KI-Anfrage abgelaufen. Bitte erneut versuchen.</string>
+    <string name="ai_dj_retry">Wiederholen</string>
+    <string name="ai_dj_clear_chat">Leeren</string>
+    <string name="ai_dj_tab_for_you">Für dich</string>
+    <string name="ai_dj_history_card_title">Dein Hörprofil</string>
+    <string name="ai_dj_history_plays_badge">%1$d Wiedergaben</string>
+    <string name="ai_dj_history_plays_subtitle">Basierend auf %1$d Wiedergaben in deinem Hörverlauf</string>
+    <string name="ai_dj_history_empty_hint">Spiele Titel oder Radiosender ab, um dein Hörprofil aufzubauen, oder erstelle jetzt Mixe aus deiner Mediathek.</string>
+    <string name="ai_dj_recent_listens_label">Zuletzt gespielt</string>
+    <string name="ai_dj_clear_history">Verlauf löschen</string>
+    <string name="ai_dj_foryou_generate">Personalisierte Playlists erstellen</string>
+    <string name="ai_dj_foryou_refresh">Empfehlungen aktualisieren</string>
+    <string name="ai_dj_foryou_streaming">Hörverlauf wird analysiert…</string>
 </resources>

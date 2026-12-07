@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Music Player</string>
-
     <string name="language_section_title">اللغة</string>
     <string name="language_section_subtitle">اختر لغة التطبيق المفضلة في أي وقت</string>
     <string name="language_picker_title">اختر اللغة</string>
@@ -9,7 +8,6 @@
     <string name="language_search_placeholder">ابحث عن اللغة أو البلد…</string>
     <string name="language_current_badge">نشط</string>
     <string name="language_rtl_badge">يمين لليسار</string>
-
     <string name="auth_headline">موسيقاك وفيديوهاتك معك في كل مكان</string>
     <string name="auth_subtitle">افحص الملفات المحلية تلقائياً، أنشئ قوائم تشغيل ذكية، خصص سمات الاستوديو واحفظ نسخة احتياطية على السحابة.</string>
     <string name="auth_google_button">تسجيل الدخول عبر Google</string>
@@ -25,14 +23,12 @@
     <string name="auth_sign_out">تسجيل الخروج</string>
     <string name="auth_signing_in">جارٍ تسجيل الدخول…</string>
     <string name="auth_or">أو</string>
-
     <string name="nav_library">المكتبة</string>
     <string name="nav_playlists">القوائم</string>
     <string name="nav_radio">الراديو</string>
     <string name="nav_cloud">السحابة</string>
     <string name="nav_appearance">الاستوديو</string>
     <string name="nav_collections">المجموعات</string>
-
     <string name="library_title">تصفح</string>
     <string name="library_header_subtitle">جميع المقاطع والفيديوهات والمجلدات المحلية</string>
     <string name="search_placeholder">ابحث عن أغنية أو فيديو أو فنان…</string>
@@ -78,10 +74,8 @@
     <string name="library_pill_favorites">المفضلة</string>
     <string name="library_pill_videos">الفيديو</string>
     <string name="library_pill_recent">الحديثة</string>
-
     <string name="empty_library_title">جلب الموسيقى والفيديو من هاتفك</string>
     <string name="empty_library_body">امنح إذن الوسائط ليكتشف Music Player ملفات MP3 والفيديو تلقائياً وينظمها.</string>
-
     <string name="collections_title">المجموعات</string>
     <string name="collections_subtitle">ملفات مجمعة حسب الفنان والألبوم والنوع</string>
     <string name="collections_banner_title">الفنان • الألبوم • النوع</string>
@@ -96,7 +90,6 @@
     <string name="collections_shuffle">عشوائي</string>
     <string name="collections_back_to_groups">كل المجموعات</string>
     <string name="cd_back">رجوع</string>
-
     <string name="playlists_title">قوائم التشغيل</string>
     <string name="playlists_subtitle">مجموعات ذكية وقوائمك الخاصة</string>
     <string name="playlists_smart_section">قوائم ذكية تلقائية</string>
@@ -117,12 +110,10 @@
     <string name="smart_kind_category">تلقائي • فئة</string>
     <string name="smart_kind_artist">تلقائي • فنان</string>
     <string name="smart_kind_duration">تلقائي • طويل</string>
-
     <string name="category_picker_title">اختر الفئة</string>
     <string name="category_dialog_title">فئة جديدة</string>
     <string name="category_dialog_name">اسم الفئة</string>
     <string name="category_color_label">اللون</string>
-
     <string name="player_now_playing">قيد التشغيل</string>
     <string name="player_video_mode">مشغل الفيديو</string>
     <string name="player_audio_mode">مشغل الصوت</string>
@@ -156,7 +147,6 @@
     <string name="sleep_timer_extend_15">+15 د</string>
     <string name="sleep_timer_minutes_format">%1$d د</string>
     <string name="cd_sleep_timer">ضبط مؤقت النوم</string>
-
     <string name="eq_title">معادل الصوت</string>
     <string name="eq_subtitle">ضبط 5 نطاقات وتعزيز الجهير</string>
     <string name="eq_enabled_label">المعادل مفعل</string>
@@ -171,21 +161,19 @@
     <string name="eq_preset_acoustic">أكوستيك</string>
     <string name="eq_preset_electronic">إلكتروني</string>
     <string name="eq_preset_custom">مخصص</string>
-
-    <string name="radio_title">الإذاعات التركية</string>
-    <string name="radio_subtitle">استمع إلى المحطات الوطنية والرقمية في الخلفية بدون انقطاع</string>
+    <string name="radio_title">راديو العالم</string>
+    <string name="radio_subtitle">استمع إلى محطات الراديو المباشرة بـ 18 لغة عالمية دون انقطاع</string>
     <string name="radio_search_placeholder">ابحث عن محطة أو تردد…</string>
     <string name="radio_stations_count">%1$d محطة</string>
     <string name="radio_cat_all">الكل</string>
     <string name="radio_cat_favorites">المفضلة</string>
-    <string name="radio_cat_pop">بوب تركي</string>
+    <string name="radio_cat_pop">بوب وأغاني</string>
     <string name="radio_cat_slow">هادئ ورومانسي</string>
     <string name="radio_cat_arabesk">أرابيسك</string>
     <string name="radio_cat_turku">فلكلور وكلاسيك</string>
     <string name="radio_cat_foreign">أغاني عالمية</string>
     <string name="radio_cat_rock">روك وبديل</string>
     <string name="radio_cat_news">أخبار ورياضة</string>
-
     <string name="cloud_title">السحابة والنسخ</string>
     <string name="cloud_subtitle">مزامنة القوائم بين الأجهزة</string>
     <string name="cloud_sync_active">المزامنة السحابية مفعلة</string>
@@ -206,7 +194,6 @@
     <string name="cloud_import_catalog">استعادة القوائم من نسخة</string>
     <string name="cloud_backed_up_badge">منسوخ</string>
     <string name="cloud_local_only_badge">على الجهاز</string>
-
     <string name="appearance_title">سمة الاستوديو</string>
     <string name="appearance_subtitle">10 ألوان فاتحة حديثة وخطوط عصرية ولغات عالمية</string>
     <string name="themes_section">10 خيارات ألوان</string>
@@ -217,7 +204,6 @@
     <string name="auto_scan_title">الفحص التلقائي عند الفتح</string>
     <string name="auto_scan_subtitle">اكتشاف المقاطع والفيديوهات الجديدة تلقائياً</string>
     <string name="account_section">الحساب والصوت</string>
-
     <string name="theme_mint_studio_title">Mint Studio</string>
     <string name="theme_mint_studio_badge">أبيض ونعناعي</string>
     <string name="theme_sky_cyan_title">Sky Cyan</string>
@@ -238,14 +224,12 @@
     <string name="theme_ruby_coral_badge">أبيض وياقوتي</string>
     <string name="theme_indigo_ink_title">Indigo Studio</string>
     <string name="theme_indigo_ink_badge">أبيض ونيلي</string>
-
     <string name="font_manrope_desc">وضوح هندسي • افتراضي</string>
     <string name="font_dm_sans_desc">نسب حديثة ونظيفة</string>
     <string name="font_jakarta_desc">خط استوديو متوازن</string>
     <string name="font_inter_desc">وضوح عالٍ للواجهة</string>
     <string name="font_outfit_desc">عصري وناعم</string>
     <string name="font_space_desc">طابع تقني مميز</string>
-
     <string name="status_language_updated">تم تغيير اللغة إلى %1$s.</string>
     <string name="status_sleep_timer_finished">انتهى مؤقت النوم؛ تم إيقاف التشغيل.</string>
     <string name="status_sleep_timer_set">تم ضبط مؤقت النوم على %1$d دقيقة.</string>
@@ -254,7 +238,6 @@
     <string name="status_sleep_timer_cancelled">تم إلغاء مؤقت النوم.</string>
     <string name="status_dynamic_theme_on">تم تفعيل ألوان Material You للغلاف.</string>
     <string name="status_dynamic_theme_off">تمت العودة للون الثابت.</string>
-
     <string name="cd_play">تشغيل</string>
     <string name="cd_pause">إيقاف مؤقت</string>
     <string name="cd_next">التالي</string>
@@ -268,4 +251,70 @@
     <string name="cd_album_art">غلاف الألبوم</string>
     <string name="cd_video_thumb">معاينة الفيديو</string>
     <string name="cd_language">تغيير اللغة</string>
+    <string name="apk_license_card_title">ترخيص وتوقيع APK</string>
+    <string name="apk_license_card_subtitle">شهادة التوقيع وترخيص MIT والتحقق من البناء</string>
+    <string name="apk_license_sheet_title">ترخيص والتحقق من APK</string>
+    <string name="apk_license_signed_badge">APK موقّع</string>
+    <string name="apk_license_debug_badge">مفتاح Debug</string>
+    <string name="apk_license_release_badge">توقيع Release</string>
+    <string name="apk_license_pkg_label">معرّف الحزمة</string>
+    <string name="apk_license_version_label">الإصدار</string>
+    <string name="apk_license_sha256_label">بصمة SHA-256</string>
+    <string name="apk_license_issuer_label">صاحب الشهادة</string>
+    <string name="apk_license_installer_label">مصدر التثبيت</string>
+    <string name="apk_license_sideload_value">APK مباشر / محاكي</string>
+    <string name="apk_license_play_value">متجر Google Play</string>
+    <string name="apk_license_copy_sha">نسخ SHA-256</string>
+    <string name="apk_license_copied">تم نسخ بصمة SHA-256.</string>
+    <string name="apk_license_eula_title">ترخيص البرنامج (MIT)</string>
+    <string name="apk_license_eula_body">تطبيق Music Player مرخص بموجب رخصة MIT. يمكنك إنشاء APK أو App Bundle موقّع من Settings &gt; Generate APK / AAB.</string>
+    <string name="apk_license_oss_title">تراخيص المصادر المفتوحة</string>
+    <string name="eq_preset_jazz">جاز</string>
+    <string name="eq_dsp_active">DSP نشط</string>
+    <string name="eq_dsp_ready">DSP جاهز</string>
+    <string name="eq_dsp_bypass">متوقف</string>
+    <string name="eq_band_sub">عميق</string>
+    <string name="eq_band_bass">جهير</string>
+    <string name="eq_band_mid">وسط</string>
+    <string name="eq_band_vocal">صوت</string>
+    <string name="eq_band_treble">عالي</string>
+    <string name="radio_all_countries">كل الدول</string>
+    <string name="radio_refreshed_status">تم تحديث %1$d محطة مباشرة لـ %2$s.</string>
+    <string name="radio_refresh_fallback_status">تعذر الوصول للدليل المباشر؛ المحطات المختارة نشطة.</string>
+    <string name="player_waveform_cd">موجة صوتية في الوقت الفعلي</string>
+    <string name="ai_dj_title">Gemini AI DJ</string>
+    <string name="ai_dj_subtitle">تنسيق ذكي لقوائم التشغيل ومساعد موسيقي</string>
+    <string name="ai_dj_banner_title">AI DJ • مزيج ذكي ودردشة</string>
+    <string name="ai_dj_banner_subtitle">أنشئ مزيجًا من مقاطعك أو اسأل عن الموسيقى والمعادل</string>
+    <string name="ai_dj_tab_mix">مزيج ذكي</string>
+    <string name="ai_dj_tab_chat">دردشة موسيقية</string>
+    <string name="ai_dj_mix_prompt_label">صف مزاجك أو نشاطك…</string>
+    <string name="ai_dj_mix_generate">إنشاء مزيج</string>
+    <string name="ai_dj_mix_streaming">يقوم Gemini AI بتنسيق المقاطع…</string>
+    <string name="ai_dj_mix_play">تشغيل</string>
+    <string name="ai_dj_mix_save">حفظ القائمة</string>
+    <string name="ai_dj_mix_apply_eq">تطبيق معادل %1$s</string>
+    <string name="ai_dj_mix_no_tracks">امسح المقاطع المحلية أولاً لكي ينشئ AI DJ مزيجًا.</string>
+    <string name="ai_dj_chat_prompt_label">اسأل عن المقطع أو المعادل…</string>
+    <string name="ai_dj_chat_send">إرسال</string>
+    <string name="ai_dj_chat_empty">اسأل Gemini AI عن نصائح المعادل أو المقاطع المشغلة.</string>
+    <string name="ai_dj_chip_workout">مزيج تمرين عالي الطاقة</string>
+    <string name="ai_dj_chip_chill">هدوء ليلي وتركيز</string>
+    <string name="ai_dj_chip_roadtrip">أغاني رحلات حماسية</string>
+    <string name="ai_dj_chip_now_playing_insight">تحليل الصوت والمعادل</string>
+    <string name="ai_dj_chip_eq_tips">أفضل معادل لمقطعي</string>
+    <string name="ai_dj_chip_discover">اقترح أجواء موسيقية</string>
+    <string name="ai_dj_error_timeout">انتهت مهلة طلب الذكاء الاصطناعي. حاول مجددًا.</string>
+    <string name="ai_dj_retry">إعادة المحاولة</string>
+    <string name="ai_dj_clear_chat">مسح</string>
+    <string name="ai_dj_tab_for_you">لك</string>
+    <string name="ai_dj_history_card_title">ذوقك الموسيقي</string>
+    <string name="ai_dj_history_plays_badge">%1$d تشغيل</string>
+    <string name="ai_dj_history_plays_subtitle">بناءً على %1$d مرات تشغيل في سجل استماعك</string>
+    <string name="ai_dj_history_empty_hint">شغّل مقاطع أو محطات راديو لبناء ملف استماعك، أو أنشئ قوائم من مكتبتك الآن.</string>
+    <string name="ai_dj_recent_listens_label">المشغّلة مؤخرًا</string>
+    <string name="ai_dj_clear_history">مسح السجل</string>
+    <string name="ai_dj_foryou_generate">إنشاء قوائم مخصصة</string>
+    <string name="ai_dj_foryou_refresh">تحديث التوصيات</string>
+    <string name="ai_dj_foryou_streaming">جارٍ تحليل سجل الاستماع…</string>
 </resources>

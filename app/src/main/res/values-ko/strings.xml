@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Music Player</string>
-
     <string name="language_section_title">언어</string>
     <string name="language_section_subtitle">언제든지 원하는 언어로 앱 언어를 변경하세요</string>
     <string name="language_picker_title">언어 선택</string>
@@ -9,7 +8,6 @@
     <string name="language_search_placeholder">언어 또는 국가 검색…</string>
     <string name="language_current_badge">사용 중</string>
     <string name="language_rtl_badge">RTL</string>
-
     <string name="auth_headline">언제 어디서나 함께하는 음악과 영상</string>
     <string name="auth_subtitle">로컬 파일을 자동 스캔하고 스마트 재생목록, 스튜디오 테마, 클라우드 백업을 한 번에 관리하세요.</string>
     <string name="auth_google_button">Google로 로그인</string>
@@ -25,14 +23,12 @@
     <string name="auth_sign_out">로그아웃</string>
     <string name="auth_signing_in">로그인 중…</string>
     <string name="auth_or">또는</string>
-
     <string name="nav_library">보관함</string>
     <string name="nav_playlists">재생목록</string>
     <string name="nav_radio">라디오</string>
     <string name="nav_cloud">클라우드</string>
     <string name="nav_appearance">스튜디오</string>
     <string name="nav_collections">컬렉션</string>
-
     <string name="library_title">탐색</string>
     <string name="library_header_subtitle">기기의 모든 트랙, 동영상 및 스마트 폴더</string>
     <string name="search_placeholder">곡, 동영상, 아티스트 또는 폴더 검색…</string>
@@ -78,10 +74,8 @@
     <string name="library_pill_favorites">즐겨찾기</string>
     <string name="library_pill_videos">동영상</string>
     <string name="library_pill_recent">최근</string>
-
     <string name="empty_library_title">기기의 음악과 동영상 불러오기</string>
     <string name="empty_library_body">미디어 권한을 허용하면 Music Player가 기기의 MP3, 오디오, 동영상을 자동으로 찾아 정리합니다.</string>
-
     <string name="collections_title">컬렉션</string>
     <string name="collections_subtitle">아티스트, 앨범, 장르별 그룹</string>
     <string name="collections_banner_title">아티스트 • 앨범 • 장르</string>
@@ -96,7 +90,6 @@
     <string name="collections_shuffle">셔플</string>
     <string name="collections_back_to_groups">모든 그룹</string>
     <string name="cd_back">뒤로</string>
-
     <string name="playlists_title">재생목록</string>
     <string name="playlists_subtitle">자동 스마트 모음 및 내 재생목록</string>
     <string name="playlists_smart_section">스마트 재생목록</string>
@@ -117,12 +110,10 @@
     <string name="smart_kind_category">자동 • 카테고리</string>
     <string name="smart_kind_artist">자동 • 아티스트</string>
     <string name="smart_kind_duration">자동 • 긴 재생</string>
-
     <string name="category_picker_title">카테고리 선택</string>
     <string name="category_dialog_title">새 카테고리</string>
     <string name="category_dialog_name">카테고리 이름</string>
     <string name="category_color_label">강조 색상</string>
-
     <string name="player_now_playing">재생 중</string>
     <string name="player_video_mode">비디오 플레이어</string>
     <string name="player_audio_mode">오디오 플레이어</string>
@@ -156,7 +147,6 @@
     <string name="sleep_timer_extend_15">+15분</string>
     <string name="sleep_timer_minutes_format">%1$d분</string>
     <string name="cd_sleep_timer">취침 타이머 설정</string>
-
     <string name="eq_title">스튜디오 이퀄라이저</string>
     <string name="eq_subtitle">5밴드 주파수 조절 &amp; 베이스 부스트</string>
     <string name="eq_enabled_label">이퀄라이저 사용</string>
@@ -171,21 +161,19 @@
     <string name="eq_preset_acoustic">어쿠스틱</string>
     <string name="eq_preset_electronic">일렉트로닉</string>
     <string name="eq_preset_custom">사용자 지정</string>
-
-    <string name="radio_title">터키 라디오</string>
-    <string name="radio_subtitle">인기 라디오 방송을 백그라운드에서 끊김 없이 청취하세요</string>
+    <string name="radio_title">월드 라디오</string>
+    <string name="radio_subtitle">18개 세계 언어로 실시간 라디오 방송을 끊김 없이 감상하세요</string>
     <string name="radio_search_placeholder">방송국, 장르, 주파수 검색…</string>
     <string name="radio_stations_count">%1$d개 방송국</string>
     <string name="radio_cat_all">전체</string>
     <string name="radio_cat_favorites">즐겨찾기</string>
-    <string name="radio_cat_pop">터키 팝</string>
+    <string name="radio_cat_pop">팝 &amp; 히트</string>
     <string name="radio_cat_slow">슬로우 &amp; 로맨틱</string>
     <string name="radio_cat_arabesk">아라베스크</string>
     <string name="radio_cat_turku">포크 &amp; 클래식</string>
     <string name="radio_cat_foreign">글로벌 히트</string>
     <string name="radio_cat_rock">록 &amp; 인디</string>
     <string name="radio_cat_news">뉴스 &amp; 스포츠</string>
-
     <string name="cloud_title">클라우드 &amp; 백업</string>
     <string name="cloud_subtitle">기기 간 재생목록 동기화 및 파일 백업</string>
     <string name="cloud_sync_active">클라우드 동기화 활성</string>
@@ -206,7 +194,6 @@
     <string name="cloud_import_catalog">백업에서 목록 복원</string>
     <string name="cloud_backed_up_badge">백업됨</string>
     <string name="cloud_local_only_badge">기기 내</string>
-
     <string name="appearance_title">스튜디오 테마</string>
     <string name="appearance_subtitle">10가지 라이트 스튜디오 테마, 최신 글꼴 및 18개 언어</string>
     <string name="themes_section">10가지 컬러 테마</string>
@@ -217,7 +204,6 @@
     <string name="auto_scan_title">기기 미디어 자동 스캔</string>
     <string name="auto_scan_subtitle">앱 실행 시 새 노래와 동영상을 자동 감지</string>
     <string name="account_section">계정 &amp; 오디오</string>
-
     <string name="theme_mint_studio_title">Mint Studio</string>
     <string name="theme_mint_studio_badge">화이트 &amp; 민트</string>
     <string name="theme_sky_cyan_title">Sky Cyan</string>
@@ -238,14 +224,12 @@
     <string name="theme_ruby_coral_badge">화이트 &amp; 루비 레드</string>
     <string name="theme_indigo_ink_title">Indigo Studio</string>
     <string name="theme_indigo_ink_badge">화이트 &amp; 인디고</string>
-
     <string name="font_manrope_desc">선명한 지오메트릭 • 기본값</string>
     <string name="font_dm_sans_desc">깔끔한 현대적 비율</string>
     <string name="font_jakarta_desc">균형 잡힌 에디토리얼</string>
     <string name="font_inter_desc">뛰어난 UI 가독성</string>
     <string name="font_outfit_desc">부드러운 라운드 모던</string>
     <string name="font_space_desc">세련된 테크 스튜디오</string>
-
     <string name="status_language_updated">언어가 %1$s(으)로 변경되었습니다.</string>
     <string name="status_sleep_timer_finished">취침 타이머가 종료되어 재생이 일시정지되었습니다.</string>
     <string name="status_sleep_timer_set">취침 타이머가 %1$d분으로 설정되었습니다.</string>
@@ -254,7 +238,6 @@
     <string name="status_sleep_timer_cancelled">취침 타이머가 취소되었습니다.</string>
     <string name="status_dynamic_theme_on">Material You 앨범 커버 테마가 활성화되었습니다.</string>
     <string name="status_dynamic_theme_off">고정 컬러 테마로 돌아갔습니다.</string>
-
     <string name="cd_play">재생</string>
     <string name="cd_pause">일시정지</string>
     <string name="cd_next">다음</string>
@@ -268,4 +251,70 @@
     <string name="cd_album_art">앨범 아트워크</string>
     <string name="cd_video_thumb">동영상 썸네일</string>
     <string name="cd_language">언어 변경</string>
+    <string name="apk_license_card_title">APK 라이선스 및 서명</string>
+    <string name="apk_license_card_subtitle">서명 인증서, MIT 라이선스 및 빌드 검증</string>
+    <string name="apk_license_sheet_title">APK 라이선스 및 검증</string>
+    <string name="apk_license_signed_badge">서명된 APK</string>
+    <string name="apk_license_debug_badge">디버그 키스토어</string>
+    <string name="apk_license_release_badge">릴리스 서명</string>
+    <string name="apk_license_pkg_label">패키지 ID</string>
+    <string name="apk_license_version_label">버전</string>
+    <string name="apk_license_sha256_label">SHA-256 인증서</string>
+    <string name="apk_license_issuer_label">인증서 주체</string>
+    <string name="apk_license_installer_label">설치 출처</string>
+    <string name="apk_license_sideload_value">직접 APK / 에뮬레이터</string>
+    <string name="apk_license_play_value">Google Play 스토어</string>
+    <string name="apk_license_copy_sha">SHA-256 복사</string>
+    <string name="apk_license_copied">SHA-256 지문이 복사되었습니다.</string>
+    <string name="apk_license_eula_title">소프트웨어 라이선스 (MIT)</string>
+    <string name="apk_license_eula_body">Music Player는 MIT 라이선스를 따릅니다. Settings &gt; Generate APK / AAB에서 업로드 키로 서명된 릴리스 APK 또는 AAB를 생성하세요.</string>
+    <string name="apk_license_oss_title">오픈소스 라이선스</string>
+    <string name="eq_preset_jazz">재즈</string>
+    <string name="eq_dsp_active">DSP 활성</string>
+    <string name="eq_dsp_ready">DSP 준비</string>
+    <string name="eq_dsp_bypass">우회</string>
+    <string name="eq_band_sub">서브</string>
+    <string name="eq_band_bass">베이스</string>
+    <string name="eq_band_mid">중음</string>
+    <string name="eq_band_vocal">보컬</string>
+    <string name="eq_band_treble">고음</string>
+    <string name="radio_all_countries">전체 국가</string>
+    <string name="radio_refreshed_status">%2$s 실시간 라디오 %1$d개를 업데이트했습니다.</string>
+    <string name="radio_refresh_fallback_status">실시간 목록에 연결할 수 없어 추천 방송이 활성화되었습니다.</string>
+    <string name="player_waveform_cd">실시간 오디오 파형</string>
+    <string name="ai_dj_title">Gemini AI DJ</string>
+    <string name="ai_dj_subtitle">스마트 믹스 큐레이션 &amp; 음악 어시스턴트</string>
+    <string name="ai_dj_banner_title">AI DJ • 스마트 믹스 &amp; 채팅</string>
+    <string name="ai_dj_banner_subtitle">내 트랙으로 믹스를 만들거나 음악과 EQ를 물어보세요</string>
+    <string name="ai_dj_tab_mix">스마트 믹스</string>
+    <string name="ai_dj_tab_chat">음악 채팅</string>
+    <string name="ai_dj_mix_prompt_label">원하는 분위기나 활동을 입력하세요…</string>
+    <string name="ai_dj_mix_generate">믹스 생성</string>
+    <string name="ai_dj_mix_streaming">Gemini AI가 트랙을 고르는 중…</string>
+    <string name="ai_dj_mix_play">믹스 재생</string>
+    <string name="ai_dj_mix_save">목록 저장</string>
+    <string name="ai_dj_mix_apply_eq">%1$s EQ 적용</string>
+    <string name="ai_dj_mix_no_tracks">먼저 로컬 트랙을 스캔하면 AI DJ가 믹스를 만듭니다.</string>
+    <string name="ai_dj_chat_prompt_label">재생 중인 곡이나 EQ에 대해 물어보세요…</string>
+    <string name="ai_dj_chat_send">전송</string>
+    <string name="ai_dj_chat_empty">Gemini AI에게 이퀄라이저 팁이나 음악 분위기를 물어보세요.</string>
+    <string name="ai_dj_chip_workout">고에너지 운동 믹스</string>
+    <string name="ai_dj_chip_chill">심야 휴식 &amp; 집중</string>
+    <string name="ai_dj_chip_roadtrip">신나는 드라이브 히트곡</string>
+    <string name="ai_dj_chip_now_playing_insight">현재 사운드 및 EQ 분석</string>
+    <string name="ai_dj_chip_eq_tips">이 곡에 맞는 최적 EQ</string>
+    <string name="ai_dj_chip_discover">음악 분위기 추천</string>
+    <string name="ai_dj_error_timeout">AI 요청 시간이 초과되었습니다. 다시 시도하세요.</string>
+    <string name="ai_dj_retry">재시도</string>
+    <string name="ai_dj_clear_chat">지우기</string>
+    <string name="ai_dj_tab_for_you">맞춤 추천</string>
+    <string name="ai_dj_history_card_title">나의 감상 취향</string>
+    <string name="ai_dj_history_plays_badge">%1$d회 재생</string>
+    <string name="ai_dj_history_plays_subtitle">감상 기록의 %1$d회 재생 기반 추천</string>
+    <string name="ai_dj_history_empty_hint">트랙이나 라디오를 재생해 취향 프로필을 만들거나 라이브러리에서 바로 믹스를 생성해 보세요.</string>
+    <string name="ai_dj_recent_listens_label">최근 재생</string>
+    <string name="ai_dj_clear_history">기록 지우기</string>
+    <string name="ai_dj_foryou_generate">맞춤 플레이리스트 만들기</string>
+    <string name="ai_dj_foryou_refresh">추천 새로고침</string>
+    <string name="ai_dj_foryou_streaming">감상 기록 분석 중…</string>
 </resources>

@@ -48,7 +48,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -895,3 +897,88 @@ fun CategorySoundBubbleShowcase(
         }
     }
 }
+
+/**
+ * Real-time symmetrical PCM waveform visualizer rendered at the bottom of the screen
+ * whenever audio or live radio is playing.
+ */
+@Composable
+fun RealtimeAudioWaveform(
+    levels: List<Float>,
+    isPlaying: Boolean,
+    primaryColor: Color,
+    secondaryColor: Color,
+    inactiveColor: Color,
+    modifier: Modifier = Modifier
+) {
+    val barCount = levels.size.coerceAtLeast(16)
+    val contentDesc = stringResource(id = R.string.player_waveform_cd)
+
+    Canvas(
+        modifier = modifier
+            .semantics { contentDescription = contentDesc }
+            .testTag("realtime_audio_waveform")
+    ) {
+        val totalWidth = size.width
+        val totalHeight = size.height
+        val centerY = totalHeight / 2f
+
+        drawLine(
+            color = inactiveColor.copy(alpha = 0.45f),
+            start = Offset(0f, centerY),
+            end = Offset(totalWidth, centerY),
+            strokeWidth = 1.dp.toPx(),
+            cap = StrokeCap.Round
+        )
+
+        val slotWidth = totalWidth / barCount
+        val barWidth = (slotWidth * 0.56f).coerceIn(2.dp.toPx(), 6.dp.toPx())
+        val maxHalfHeight = (totalHeight * 0.46f).coerceAtLeast(2f)
+
+        val topEnvelope = Path()
+        for (i in 0 until barCount) {
+            val raw = levels.getOrElse(i) { 0.06f }.coerceIn(0.05f, 1f)
+            val amplitude = if (isPlaying) raw else 0.07f
+            val barHeight = (amplitude * maxHalfHeight * 2f).coerceAtLeast(3.dp.toPx())
+            val centerX = slotWidth * i + slotWidth / 2f
+            val left = centerX - barWidth / 2f
+            val top = centerY - barHeight / 2f
+
+            val t = i.toFloat() / (barCount - 1).coerceAtLeast(1)
+            val barColor = if (isPlaying) {
+                androidx.compose.ui.graphics.lerp(primaryColor, secondaryColor, t)
+                    .copy(alpha = (0.48f + amplitude * 0.52f).coerceIn(0.45f, 1f))
+            } else {
+                inactiveColor.copy(alpha = 0.55f)
+            }
+
+            drawRoundRect(
+                color = barColor,
+                topLeft = Offset(left, top),
+                size = Size(barWidth, barHeight),
+                cornerRadius = CornerRadius(barWidth / 2f, barWidth / 2f)
+            )
+
+            val crestY = centerY - (barHeight / 2f)
+            if (i == 0) {
+                topEnvelope.moveTo(centerX, crestY)
+            } else {
+                val prevX = slotWidth * (i - 1) + slotWidth / 2f
+                val prevRaw = if (isPlaying) levels.getOrElse(i - 1) { 0.06f }.coerceIn(0.05f, 1f) else 0.07f
+                val prevBarH = (prevRaw * maxHalfHeight * 2f).coerceAtLeast(3.dp.toPx())
+                val prevY = centerY - (prevBarH / 2f)
+                val midX = (prevX + centerX) / 2f
+                topEnvelope.cubicTo(midX, prevY, midX, crestY, centerX, crestY)
+            }
+        }
+
+        if (isPlaying) {
+            drawPath(
+                path = topEnvelope,
+                brush = Brush.horizontalGradient(listOf(primaryColor.copy(alpha = 0.55f), secondaryColor.copy(alpha = 0.55f))),
+                style = Stroke(width = 1.4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+            )
+        }
+    }
+}
+

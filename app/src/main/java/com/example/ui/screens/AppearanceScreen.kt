@@ -31,6 +31,7 @@ import androidx.compose.material.icons.rounded.Login
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.PersonOutline
+import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -60,6 +61,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.player.EqualizerUiState
+import com.example.ui.components.ApkLicenseSheet
 import com.example.ui.components.FrostedGlassSurface
 import com.example.ui.components.FrostedPlayCircleButton
 import com.example.ui.components.GlowingGradientSeekBar
@@ -100,6 +102,7 @@ fun AppearanceScreen(
     val ritimColors = LocalRitimColors.current
     val themePairs = RitimThemeOption.entries.chunked(2)
     var showLanguageSheet by remember { mutableStateOf(false) }
+    var showApkLicenseSheet by remember { mutableStateOf(false) }
 
     LazyColumn(
         contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 12.dp, bottom = bottomPadding),
@@ -777,6 +780,66 @@ fun AppearanceScreen(
                 }
             }
         }
+
+        // APK License, Signing Certificate & Open-Source Notice Card
+        item {
+            FrostedGlassSurface(
+                shape = RoundedCornerShape(22.dp),
+                elevated = true,
+                onClick = { showApkLicenseSheet = true },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("appearance_apk_license_card")
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(42.dp)
+                            .clip(CircleShape)
+                            .background(ritimColors.accentPill.copy(alpha = 0.14f))
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.VerifiedUser,
+                            contentDescription = null,
+                            tint = ritimColors.accentPill,
+                            modifier = Modifier.size(21.dp)
+                        )
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(id = R.string.apk_license_card_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = ritimColors.onGlass,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = stringResource(id = R.string.apk_license_card_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = ritimColors.onGlassMuted
+                        )
+                    }
+                    Surface(
+                        shape = CircleShape,
+                        color = ritimColors.accentPill.copy(alpha = 0.14f)
+                    ) {
+                        Text(
+                            text = "MIT",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = ritimColors.accentPill,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
+                    }
+                }
+            }
+        }
     }
 
     if (showLanguageSheet) {
@@ -784,6 +847,12 @@ fun AppearanceScreen(
             activeLanguage = activeLanguage,
             onSelectLanguage = onSelectLanguage,
             onDismiss = { showLanguageSheet = false }
+        )
+    }
+
+    if (showApkLicenseSheet) {
+        ApkLicenseSheet(
+            onDismiss = { showApkLicenseSheet = false }
         )
     }
 }

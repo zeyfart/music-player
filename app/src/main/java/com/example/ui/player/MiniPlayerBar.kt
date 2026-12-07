@@ -1,5 +1,10 @@
 package com.example.ui.player
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -44,6 +49,7 @@ import com.example.player.SleepTimerMode
 import com.example.player.SleepTimerUiState
 import com.example.ui.components.FrostedGlassSurface
 import com.example.ui.components.MediaArtwork
+import com.example.ui.components.RealtimeAudioWaveform
 import com.example.ui.screens.RadioStationArtwork
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.LocalRitimColors
@@ -53,6 +59,7 @@ import java.io.File
 fun MiniPlayerBar(
     playbackState: PlaybackUiState,
     sleepTimerState: SleepTimerUiState = SleepTimerUiState(),
+    waveformLevels: List<Float> = emptyList(),
     thumbnailFile: File?,
     onExpandClick: () -> Unit,
     onTogglePlayPause: () -> Unit,
@@ -229,6 +236,25 @@ fun MiniPlayerBar(
                         tint = ritimColors.onGlass
                     )
                 }
+            }
+
+            AnimatedVisibility(
+                visible = playbackState.isPlaying,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut()
+            ) {
+                RealtimeAudioWaveform(
+                    levels = waveformLevels,
+                    isPlaying = playbackState.isPlaying,
+                    primaryColor = ritimColors.playGradStart,
+                    secondaryColor = ritimColors.playGradEnd,
+                    inactiveColor = ritimColors.sliderTrackInactive,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 14.dp)
+                        .padding(bottom = 8.dp)
+                        .height(26.dp)
+                )
             }
 
             if (isLiveRadio && playbackState.isBuffering) {

@@ -14,8 +14,21 @@ import com.example.ui.theme.AppLanguageOption
 import com.example.ui.theme.RitimThemeOption
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import org.json.JSONArray
+import org.json.JSONObject
 
 private val Context.ritimDataStore: DataStore<Preferences> by preferencesDataStore(name = "ritim_local_prefs")
+
+data class ListeningHistoryEntry(
+    val itemId: String,
+    val title: String,
+    val artist: String,
+    val album: String,
+    val genre: String,
+    val categoryId: String,
+    val isRadio: Boolean,
+    val playedAtEpochMs: Long
+)
 
 data class LocalAppSettings(
     val themeOption: RitimThemeOption = RitimThemeOption.MINT_STUDIO,
@@ -28,7 +41,12 @@ data class LocalAppSettings(
     val autoScanEnabled: Boolean = true,
     val guestModeEnabled: Boolean = false,
     val hasAutoPromptedMediaPermission: Boolean = false,
-    val favoriteRadioIds: Set<String> = emptySet()
+    val favoriteRadioIds: Set<String> = emptySet(),
+    val eqEnabled: Boolean = true,
+    val eqPresetName: String = "FLAT",
+    val eqBandLevels: List<Float> = listOf(0f, 0f, 0f, 0f, 0f),
+    val eqBassBoost: Float = 0f,
+    val listeningHistory: List<ListeningHistoryEntry> = emptyList()
 )
 
 class LocalPreferencesStore(context: Context) {
@@ -46,9 +64,22 @@ class LocalPreferencesStore(context: Context) {
         val GUEST_MODE = booleanPreferencesKey("guest_mode_enabled")
         val AUTO_PROMPTED_MEDIA_PERM = booleanPreferencesKey("auto_prompted_media_permission")
         val FAVORITE_RADIOS = stringSetPreferencesKey("favorite_radio_ids")
+        val EQ_ENABLED = booleanPreferencesKey("eq_enabled")
+        val EQ_PRESET = stringPreferencesKey("eq_preset")
+        val EQ_BAND_LEVELS = stringPreferencesKey("eq_band_levels")
+        val EQ_BASS_BOOST = stringPreferencesKey("eq_bass_boost")
+        val LISTENING_HISTORY = stringPreferencesKey("listening_history_json")
     }
 
     val settingsFlow: Flow<LocalAppSettings> = dataStore.data.map { prefs ->
+        val rawBands = prefs[Keys.EQ_BAND_LEVELS]
+            ?.split(",")
+            ?.mapNotNull { it.toFloatOrNull()?.coerceIn(-1f, 1f) }
+            ?.takeIf { it.isNotEmpty() }
+            ?: listOf(0f, 0f, 0f, 0f, 0f)
+        val rawBass = prefs[Keys.EQ_BASS_BOOST]?.toFloatOrNull()?.coerceIn(0f, 1f) ?: 0f
+        val history = parseListeningHistory(prefs[Keys.LISTENING_HISTORY])
+
         LocalAppSettings(
             themeOption = RitimThemeOption.fromId(prefs[Keys.THEME_ID]),
             fontOption = AppFontOption.fromId(prefs[Keys.FONT_ID]),
@@ -61,7 +92,12 @@ class LocalPreferencesStore(context: Context) {
             autoScanEnabled = prefs[Keys.AUTO_SCAN] ?: true,
             guestModeEnabled = prefs[Keys.GUEST_MODE] ?: false,
             hasAutoPromptedMediaPermission = prefs[Keys.AUTO_PROMPTED_MEDIA_PERM] ?: false,
-            favoriteRadioIds = prefs[Keys.FAVORITE_RADIOS] ?: emptySet()
+            favoriteRadioIds = prefs[Keys.FAVORITE_RADIOS] ?: emptySet(),
+            eqEnabled = prefs[Keys.EQ_ENABLED] ?: true,
+            eqPresetName = prefs[Keys.EQ_PRESET] ?: "FLAT",
+            eqBandLevels = rawBands,
+            eqBassBoost = rawBass,
+            listeningHistory = history
         )
     }
 
@@ -133,5 +169,94 @@ class LocalPreferencesStore(context: Context) {
                 current + stationId
             }
         }
+    }
+
+    suspend fun saveEqualizerSettings(
+        enabled: Boolean,
+        presetName: String,
+        bandLevels: List<Float>,
+        bassBoost: Float
+    ) {
+        val safeBands = bandLevels.take(8).joinToString(",") { level ->
+            String.format(java.util.Locale.US, "%.3f", level.coerceIn(-1f, 1f))
+        }
+        val safeBass = String.format(java.util.Locale.US, "%.3f", bassBoost.coerceIn(0f, 1f))
+        dataStore.edit { prefs ->
+            prefs[Keys.EQ_ENABLED] = enabled
+            prefs[Keys.EQ_PRESET] = presetName
+            prefs[Keys.EQ_BAND_LEVELS] = safeBands
+            prefs[Keys.EQ_BASS_BOOST] = safeBass
+        }
+    }
+
+    suspend fun recordListeningHistory(entry: ListeningHistoryEntry) {
+        dataStore.edit { prefs ->
+            val current = parseListeningHistory(prefs[Keys.LISTENING_HISTORY])
+            val latestSame = current.firstOrNull()?.let { prev ->
+                prev.itemId == entry.itemId && (entry.playedAtEpochMs - prev.playedAtEpochMs) < 15_000L
+            } == true
+            if (latestSame) return@edit
+
+            val updated = (listOf(entry) + current).take(MAX_LISTENING_HISTORY_ENTRIES)
+            prefs[Keys.LISTENING_HISTORY] = serializeListeningHistory(updated)
+        }
+    }
+
+    suspend fun clearListeningHistory() {
+        dataStore.edit { prefs ->
+            prefs.remove(Keys.LISTENING_HISTORY)
+        }
+    }
+
+    private fun parseListeningHistory(rawJson: String?): List<ListeningHistoryEntry> {
+        if (rawJson.isNullOrBlank()) return emptyList()
+        return try {
+            val array = JSONArray(rawJson)
+            buildList {
+                for (i in 0 until array.length()) {
+                    val obj = array.optJSONObject(i) ?: continue
+                    val itemId = obj.optString("itemId")
+                    val title = obj.optString("title")
+                    if (itemId.isBlank() || title.isBlank()) continue
+                    add(
+                        ListeningHistoryEntry(
+                            itemId = itemId,
+                            title = title,
+                            artist = obj.optString("artist"),
+                            album = obj.optString("album"),
+                            genre = obj.optString("genre"),
+                            categoryId = obj.optString("categoryId", "cat_general"),
+                            isRadio = obj.optBoolean("isRadio", false),
+                            playedAtEpochMs = obj.optLong("playedAtEpochMs", 0L)
+                        )
+                    )
+                }
+            }
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    private fun serializeListeningHistory(entries: List<ListeningHistoryEntry>): String {
+        val array = JSONArray()
+        entries.forEach { entry ->
+            array.put(
+                JSONObject().apply {
+                    put("itemId", entry.itemId)
+                    put("title", entry.title)
+                    put("artist", entry.artist)
+                    put("album", entry.album)
+                    put("genre", entry.genre)
+                    put("categoryId", entry.categoryId)
+                    put("isRadio", entry.isRadio)
+                    put("playedAtEpochMs", entry.playedAtEpochMs)
+                }
+            )
+        }
+        return array.toString()
+    }
+
+    private companion object {
+        const val MAX_LISTENING_HISTORY_ENTRIES = 40
     }
 }

@@ -1,8 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Music Player</string>
-
-    <!-- World Languages -->
     <string name="language_section_title">Language</string>
     <string name="language_section_subtitle">Choose your preferred app language anytime</string>
     <string name="language_picker_title">Select Language</string>
@@ -10,8 +8,6 @@
     <string name="language_search_placeholder">Search language or country…</string>
     <string name="language_current_badge">Active</string>
     <string name="language_rtl_badge">RTL</string>
-
-    <!-- Auth -->
     <string name="auth_headline">Your Music &amp; Videos, Everywhere With You</string>
     <string name="auth_subtitle">Scan local files automatically, build smart playlists, customize studio themes, and back up safely to the cloud.</string>
     <string name="auth_google_button">Sign in with Google</string>
@@ -27,16 +23,12 @@
     <string name="auth_sign_out">Sign Out</string>
     <string name="auth_signing_in">Signing in…</string>
     <string name="auth_or">or</string>
-
-    <!-- Navigation -->
     <string name="nav_library">Library</string>
     <string name="nav_playlists">Playlists</string>
     <string name="nav_radio">Radio</string>
     <string name="nav_cloud">Cloud</string>
     <string name="nav_appearance">Studio</string>
     <string name="nav_collections">Collections</string>
-
-    <!-- Library & Scanner -->
     <string name="library_title">Browse</string>
     <string name="library_header_subtitle">All your local tracks, videos, and smart folders</string>
     <string name="search_placeholder">Search songs, videos, artists or folders…</string>
@@ -82,12 +74,8 @@
     <string name="library_pill_favorites">Favorites</string>
     <string name="library_pill_videos">Videos</string>
     <string name="library_pill_recent">Recent</string>
-
-    <!-- Empty states -->
     <string name="empty_library_title">Pull Music &amp; Videos From Your Phone</string>
     <string name="empty_library_body">Grant media access so Music Player automatically detects all MP3s, audio files, and videos on your device, sorts them into categories, and builds smart playlists.</string>
-
-    <!-- Grouped Media Collections -->
     <string name="collections_title">Collection</string>
     <string name="collections_subtitle">Media grouped by artist, album, and genre</string>
     <string name="collections_banner_title">Artist • Album • Genre</string>
@@ -102,8 +90,6 @@
     <string name="collections_shuffle">Shuffle</string>
     <string name="collections_back_to_groups">All Groups</string>
     <string name="cd_back">Go Back</string>
-
-    <!-- Playlists -->
     <string name="playlists_title">Playlists</string>
     <string name="playlists_subtitle">Auto-curated collections and your custom mixes</string>
     <string name="playlists_smart_section">Smart Auto Playlists</string>
@@ -124,14 +110,10 @@
     <string name="smart_kind_category">Auto • Category</string>
     <string name="smart_kind_artist">Auto • Artist</string>
     <string name="smart_kind_duration">Auto • Long Mix</string>
-
-    <!-- Categories & Dialogs -->
     <string name="category_picker_title">Choose Category</string>
     <string name="category_dialog_title">New Category</string>
     <string name="category_dialog_name">Category name</string>
     <string name="category_color_label">Accent Color</string>
-
-    <!-- Player -->
     <string name="player_now_playing">Now Playing</string>
     <string name="player_video_mode">Video Player</string>
     <string name="player_audio_mode">Audio Player</string>
@@ -165,8 +147,6 @@
     <string name="sleep_timer_extend_15">+15 min</string>
     <string name="sleep_timer_minutes_format">%1$d min</string>
     <string name="cd_sleep_timer">Set sleep timer</string>
-
-    <!-- Equalizer -->
     <string name="eq_title">Studio Equalizer</string>
     <string name="eq_subtitle">5-band frequency tuning &amp; bass boost</string>
     <string name="eq_enabled_label">Equalizer Active</string>
@@ -181,23 +161,19 @@
     <string name="eq_preset_acoustic">Acoustic</string>
     <string name="eq_preset_electronic">Electronic</string>
     <string name="eq_preset_custom">Custom</string>
-
-    <!-- Turkish Radio -->
-    <string name="radio_title">Turkish Radio</string>
-    <string name="radio_subtitle">Listen to popular national and digital radio stations uninterrupted in the background</string>
+    <string name="radio_title">World Radio</string>
+    <string name="radio_subtitle">Listen to live radio stations in 18 world languages uninterrupted</string>
     <string name="radio_search_placeholder">Search station, genre or frequency…</string>
     <string name="radio_stations_count">%1$d Stations</string>
     <string name="radio_cat_all">All</string>
     <string name="radio_cat_favorites">Favorites</string>
-    <string name="radio_cat_pop">Turkish Pop</string>
+    <string name="radio_cat_pop">Pop &amp; Hits</string>
     <string name="radio_cat_slow">Slow &amp; Romantic</string>
     <string name="radio_cat_arabesk">Arabesk</string>
     <string name="radio_cat_turku">Folk &amp; Classical</string>
     <string name="radio_cat_foreign">Global Hits</string>
     <string name="radio_cat_rock">Rock &amp; Indie</string>
     <string name="radio_cat_news">News &amp; Sports</string>
-
-    <!-- Cloud & Backup -->
     <string name="cloud_title">Cloud &amp; Backup</string>
     <string name="cloud_subtitle">Sync playlists across devices and back up files</string>
     <string name="cloud_sync_active">Cloud Sync Active</string>
@@ -218,8 +194,6 @@
     <string name="cloud_import_catalog">Restore Playlists From Backup</string>
     <string name="cloud_backed_up_badge">Backed up</string>
     <string name="cloud_local_only_badge">On device</string>
-
-    <!-- Themes & Fonts -->
     <string name="appearance_title">Studio Theme</string>
     <string name="appearance_subtitle">10 vivid light studio palettes, modern fonts &amp; languages</string>
     <string name="themes_section">10 Color Themes</string>
@@ -230,8 +204,6 @@
     <string name="auto_scan_title">Auto-Scan Device Media</string>
     <string name="auto_scan_subtitle">Detect new songs and videos when opening the app</string>
     <string name="account_section">Account &amp; Audio</string>
-
-    <!-- 10 Light Studio Theme Names -->
     <string name="theme_mint_studio_title">Mint Studio</string>
     <string name="theme_mint_studio_badge">White &amp; Vivid Mint</string>
     <string name="theme_sky_cyan_title">Sky Cyan</string>
@@ -252,16 +224,12 @@
     <string name="theme_ruby_coral_badge">White &amp; Studio Crimson</string>
     <string name="theme_indigo_ink_title">Indigo Studio</string>
     <string name="theme_indigo_ink_badge">White &amp; Deep Indigo</string>
-
-    <!-- Font Subtitles -->
     <string name="font_manrope_desc">Crisp geometric clarity • Default</string>
     <string name="font_dm_sans_desc">Clean &amp; modern proportions</string>
     <string name="font_jakarta_desc">Balanced editorial studio</string>
     <string name="font_inter_desc">Ultra legible interface text</string>
     <string name="font_outfit_desc">Friendly rounded modernism</string>
     <string name="font_space_desc">Distinctive studio tech look</string>
-
-    <!-- Status Messages -->
     <string name="status_language_updated">Language changed to %1$s.</string>
     <string name="status_sleep_timer_finished">Sleep timer finished; playback paused.</string>
     <string name="status_sleep_timer_set">Sleep timer set for %1$d min.</string>
@@ -270,8 +238,6 @@
     <string name="status_sleep_timer_cancelled">Sleep timer cancelled.</string>
     <string name="status_dynamic_theme_on">Material You album cover theme enabled.</string>
     <string name="status_dynamic_theme_off">Switched back to fixed color theme.</string>
-
-    <!-- Common Accessibility -->
     <string name="cd_play">Play</string>
     <string name="cd_pause">Pause</string>
     <string name="cd_next">Next</string>
@@ -285,4 +251,70 @@
     <string name="cd_album_art">Album Artwork</string>
     <string name="cd_video_thumb">Video Thumbnail</string>
     <string name="cd_language">Change Language</string>
+    <string name="apk_license_card_title">APK License &amp; Signature</string>
+    <string name="apk_license_card_subtitle">Inspect signing certificate, MIT license &amp; build verification</string>
+    <string name="apk_license_sheet_title">APK License &amp; Verification</string>
+    <string name="apk_license_signed_badge">Signed APK</string>
+    <string name="apk_license_debug_badge">Debug Keystore</string>
+    <string name="apk_license_release_badge">Release Signed</string>
+    <string name="apk_license_pkg_label">Package ID</string>
+    <string name="apk_license_version_label">Version</string>
+    <string name="apk_license_sha256_label">SHA-256 Certificate</string>
+    <string name="apk_license_issuer_label">Certificate Subject</string>
+    <string name="apk_license_installer_label">Install Source</string>
+    <string name="apk_license_sideload_value">Direct APK / Emulator</string>
+    <string name="apk_license_play_value">Google Play Store</string>
+    <string name="apk_license_copy_sha">Copy SHA-256</string>
+    <string name="apk_license_copied">SHA-256 fingerprint copied.</string>
+    <string name="apk_license_eula_title">Software License (MIT)</string>
+    <string name="apk_license_eula_body">Music Player is licensed under the MIT License. Generate a release-signed APK or App Bundle (.aab) via Settings &gt; Generate APK / AAB using your upload keystore.</string>
+    <string name="apk_license_oss_title">Open-Source Licenses</string>
+    <string name="eq_preset_jazz">Jazz</string>
+    <string name="eq_dsp_active">DSP Active</string>
+    <string name="eq_dsp_ready">DSP Ready</string>
+    <string name="eq_dsp_bypass">Bypass</string>
+    <string name="eq_band_sub">Sub</string>
+    <string name="eq_band_bass">Bass</string>
+    <string name="eq_band_mid">Mid</string>
+    <string name="eq_band_vocal">Vocal</string>
+    <string name="eq_band_treble">Treble</string>
+    <string name="radio_all_countries">All Countries</string>
+    <string name="radio_refreshed_status">Updated %1$d live stations for %2$s.</string>
+    <string name="radio_refresh_fallback_status">Live directory unavailable; curated stations active.</string>
+    <string name="player_waveform_cd">Real-time audio waveform</string>
+    <string name="ai_dj_title">Gemini AI DJ</string>
+    <string name="ai_dj_subtitle">Smart playlist curation &amp; music assistant</string>
+    <string name="ai_dj_banner_title">AI DJ • Smart Mix &amp; Chat</string>
+    <string name="ai_dj_banner_subtitle">Curate playlists from your tracks or ask about music &amp; EQ</string>
+    <string name="ai_dj_tab_mix">Smart Mix</string>
+    <string name="ai_dj_tab_chat">Music Chat</string>
+    <string name="ai_dj_mix_prompt_label">Describe your vibe, workout, or mood…</string>
+    <string name="ai_dj_mix_generate">Generate Mix</string>
+    <string name="ai_dj_mix_streaming">Curating tracks with Gemini AI…</string>
+    <string name="ai_dj_mix_play">Play Mix</string>
+    <string name="ai_dj_mix_save">Save Playlist</string>
+    <string name="ai_dj_mix_apply_eq">Apply %1$s EQ</string>
+    <string name="ai_dj_mix_no_tracks">Scan or add local tracks first so AI DJ can curate a mix from your library.</string>
+    <string name="ai_dj_chat_prompt_label">Ask about the active track, genres, or EQ…</string>
+    <string name="ai_dj_chat_send">Send</string>
+    <string name="ai_dj_chat_empty">Ask Gemini AI for equalizer tips, mood ideas, or context about what is playing now.</string>
+    <string name="ai_dj_chip_workout">High-energy workout mix</string>
+    <string name="ai_dj_chip_chill">Late-night chill &amp; focus</string>
+    <string name="ai_dj_chip_roadtrip">Upbeat road trip hits</string>
+    <string name="ai_dj_chip_now_playing_insight">Analyze current sound &amp; EQ</string>
+    <string name="ai_dj_chip_eq_tips">Best EQ for my track</string>
+    <string name="ai_dj_chip_discover">Suggest music moods</string>
+    <string name="ai_dj_error_timeout">AI request timed out. Please try again.</string>
+    <string name="ai_dj_retry">Retry</string>
+    <string name="ai_dj_clear_chat">Clear</string>
+    <string name="ai_dj_tab_for_you">For You</string>
+    <string name="ai_dj_history_card_title">Your Listening Taste</string>
+    <string name="ai_dj_history_plays_badge">%1$d plays</string>
+    <string name="ai_dj_history_plays_subtitle">Based on %1$d plays in your listening history</string>
+    <string name="ai_dj_history_empty_hint">Play tracks or radio stations to build your listening profile, or generate mixes from your library now.</string>
+    <string name="ai_dj_recent_listens_label">Recently Played</string>
+    <string name="ai_dj_clear_history">Clear History</string>
+    <string name="ai_dj_foryou_generate">Create Personalized Playlists</string>
+    <string name="ai_dj_foryou_refresh">Refresh Recommendations</string>
+    <string name="ai_dj_foryou_streaming">Analyzing listening history…</string>
 </resources>

@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Music Player</string>
-
     <string name="language_section_title">言語</string>
     <string name="language_section_subtitle">アプリの表示言語をいつでも切り替えできます</string>
     <string name="language_picker_title">言語を選択</string>
@@ -9,7 +8,6 @@
     <string name="language_search_placeholder">言語または国名を検索…</string>
     <string name="language_current_badge">使用中</string>
     <string name="language_rtl_badge">RTL</string>
-
     <string name="auth_headline">あなたの音楽と動画を、いつでもどこでも</string>
     <string name="auth_subtitle">ローカルファイルを自動スキャンし、スマートプレイリスト作成やテーマ変更、クラウドバックアップに対応。</string>
     <string name="auth_google_button">Google でログイン</string>
@@ -25,14 +23,12 @@
     <string name="auth_sign_out">ログアウト</string>
     <string name="auth_signing_in">ログイン中…</string>
     <string name="auth_or">または</string>
-
     <string name="nav_library">ライブラリ</string>
     <string name="nav_playlists">リスト</string>
     <string name="nav_radio">ラジオ</string>
     <string name="nav_cloud">クラウド</string>
     <string name="nav_appearance">スタジオ</string>
     <string name="nav_collections">コレクション</string>
-
     <string name="library_title">ブラウズ</string>
     <string name="library_header_subtitle">ローカルの楽曲・動画・スマートフォルダ</string>
     <string name="search_placeholder">曲名、動画、アーティスト、フォルダを検索…</string>
@@ -78,10 +74,8 @@
     <string name="library_pill_favorites">お気に入り</string>
     <string name="library_pill_videos">動画</string>
     <string name="library_pill_recent">最近</string>
-
     <string name="empty_library_title">端末から音楽や動画を取り込む</string>
     <string name="empty_library_body">メディアアクセスを許可すると、Music Player が端末内の MP3 や動画を自動検出して整理します。</string>
-
     <string name="collections_title">コレクション</string>
     <string name="collections_subtitle">アーティスト・アルバム・ジャンル別に整理</string>
     <string name="collections_banner_title">アーティスト • アルバム • ジャンル</string>
@@ -96,7 +90,6 @@
     <string name="collections_shuffle">シャッフル</string>
     <string name="collections_back_to_groups">すべて表示</string>
     <string name="cd_back">戻る</string>
-
     <string name="playlists_title">プレイリスト</string>
     <string name="playlists_subtitle">自動スマートリストとカスタムリスト</string>
     <string name="playlists_smart_section">スマートプレイリスト</string>
@@ -117,12 +110,10 @@
     <string name="smart_kind_category">自動 • カテゴリ</string>
     <string name="smart_kind_artist">自動 • アーティスト</string>
     <string name="smart_kind_duration">自動 • 長時間</string>
-
     <string name="category_picker_title">カテゴリを選択</string>
     <string name="category_dialog_title">新規カテゴリ</string>
     <string name="category_dialog_name">カテゴリ名</string>
     <string name="category_color_label">アクセントカラー</string>
-
     <string name="player_now_playing">再生中</string>
     <string name="player_video_mode">動画プレーヤー</string>
     <string name="player_audio_mode">音楽プレーヤー</string>
@@ -156,7 +147,6 @@
     <string name="sleep_timer_extend_15">+15 分</string>
     <string name="sleep_timer_minutes_format">%1$d 分</string>
     <string name="cd_sleep_timer">スリープタイマー設定</string>
-
     <string name="eq_title">スタジオイコライザー</string>
     <string name="eq_subtitle">5バンド調整＆バスブースト</string>
     <string name="eq_enabled_label">イコライザー有効</string>
@@ -171,21 +161,19 @@
     <string name="eq_preset_acoustic">アコースティック</string>
     <string name="eq_preset_electronic">エレクトロ</string>
     <string name="eq_preset_custom">カスタム</string>
-
-    <string name="radio_title">トルコラジオ</string>
-    <string name="radio_subtitle">人気ラジオ局をバックグラウンドで途切れなく再生</string>
+    <string name="radio_title">ワールドラジオ</string>
+    <string name="radio_subtitle">世界18言語のライブ放送局をバックグラウンドで途切れなく再生</string>
     <string name="radio_search_placeholder">局名・ジャンル・周波数を検索…</string>
     <string name="radio_stations_count">%1$d 局</string>
     <string name="radio_cat_all">すべて</string>
     <string name="radio_cat_favorites">お気に入り</string>
-    <string name="radio_cat_pop">トルコポップ</string>
+    <string name="radio_cat_pop">ポップ &amp; ヒット</string>
     <string name="radio_cat_slow">スロー＆バラード</string>
     <string name="radio_cat_arabesk">アラベスク</string>
     <string name="radio_cat_turku">フォーク＆クラシック</string>
     <string name="radio_cat_foreign">洋楽ヒット</string>
     <string name="radio_cat_rock">ロック＆インディ</string>
     <string name="radio_cat_news">ニュース＆スポーツ</string>
-
     <string name="cloud_title">クラウド＆バックアップ</string>
     <string name="cloud_subtitle">デバイス間でプレイリストを同期・保存</string>
     <string name="cloud_sync_active">クラウド同期が有効</string>
@@ -206,7 +194,6 @@
     <string name="cloud_import_catalog">バックアップから復元</string>
     <string name="cloud_backed_up_badge">保存済み</string>
     <string name="cloud_local_only_badge">端末内</string>
-
     <string name="appearance_title">スタジオテーマ</string>
     <string name="appearance_subtitle">10色のライトテーマ、見やすい最新フォント、世界18言語</string>
     <string name="themes_section">10種類のカラーテーマ</string>
@@ -217,7 +204,6 @@
     <string name="auto_scan_title">起動時自動スキャン</string>
     <string name="auto_scan_subtitle">起動時に新しい音楽と動画を検出</string>
     <string name="account_section">アカウント＆オーディオ</string>
-
     <string name="theme_mint_studio_title">Mint Studio</string>
     <string name="theme_mint_studio_badge">ホワイト＆ミント</string>
     <string name="theme_sky_cyan_title">Sky Cyan</string>
@@ -238,14 +224,12 @@
     <string name="theme_ruby_coral_badge">ホワイト＆ルビー</string>
     <string name="theme_indigo_ink_title">Indigo Studio</string>
     <string name="theme_indigo_ink_badge">ホワイト＆インディゴ</string>
-
     <string name="font_manrope_desc">幾何学的で高い視認性 • 標準</string>
     <string name="font_dm_sans_desc">クリーンでモダンな書体</string>
     <string name="font_jakarta_desc">バランスの良いエディトリアル</string>
     <string name="font_inter_desc">UIに最適な高い可読性</string>
     <string name="font_outfit_desc">丸みのある現代的デザイン</string>
     <string name="font_space_desc">シャープなスタジオテイスト</string>
-
     <string name="status_language_updated">言語を %1$s に変更しました。</string>
     <string name="status_sleep_timer_finished">スリープタイマーが終了し、一時停止しました。</string>
     <string name="status_sleep_timer_set">スリープタイマーを %1$d 分に設定しました。</string>
@@ -254,7 +238,6 @@
     <string name="status_sleep_timer_cancelled">スリープタイマーを解除しました。</string>
     <string name="status_dynamic_theme_on">Material You カバーテーマを有効にしました。</string>
     <string name="status_dynamic_theme_off">固定カラーテーマに戻しました。</string>
-
     <string name="cd_play">再生</string>
     <string name="cd_pause">一時停止</string>
     <string name="cd_next">次へ</string>
@@ -268,4 +251,70 @@
     <string name="cd_album_art">アルバムアート</string>
     <string name="cd_video_thumb">動画サムネイル</string>
     <string name="cd_language">言語を変更</string>
+    <string name="apk_license_card_title">APKライセンスと署名</string>
+    <string name="apk_license_card_subtitle">署名証明書・MITライセンス・ビルド検証</string>
+    <string name="apk_license_sheet_title">APKライセンスと検証</string>
+    <string name="apk_license_signed_badge">署名済みAPK</string>
+    <string name="apk_license_debug_badge">デバッグキー</string>
+    <string name="apk_license_release_badge">リリース署名</string>
+    <string name="apk_license_pkg_label">パッケージID</string>
+    <string name="apk_license_version_label">バージョン</string>
+    <string name="apk_license_sha256_label">SHA-256 証明書</string>
+    <string name="apk_license_issuer_label">証明書主体</string>
+    <string name="apk_license_installer_label">インストール元</string>
+    <string name="apk_license_sideload_value">直接APK / エミュレータ</string>
+    <string name="apk_license_play_value">Google Play ストア</string>
+    <string name="apk_license_copy_sha">SHA-256をコピー</string>
+    <string name="apk_license_copied">SHA-256フィンガープリントをコピーしました。</string>
+    <string name="apk_license_eula_title">ソフトウェアライセンス (MIT)</string>
+    <string name="apk_license_eula_body">Music Player は MIT ライセンスで提供されています。Settings &gt; Generate APK / AAB から署名済みリリースAPKまたはAABを生成できます。</string>
+    <string name="apk_license_oss_title">オープンソースライセンス</string>
+    <string name="eq_preset_jazz">ジャズ</string>
+    <string name="eq_dsp_active">DSP 有効</string>
+    <string name="eq_dsp_ready">DSP 待機</string>
+    <string name="eq_dsp_bypass">バイパス</string>
+    <string name="eq_band_sub">サブ</string>
+    <string name="eq_band_bass">低音</string>
+    <string name="eq_band_mid">中音</string>
+    <string name="eq_band_vocal">ボーカル</string>
+    <string name="eq_band_treble">高音</string>
+    <string name="radio_all_countries">すべての国</string>
+    <string name="radio_refreshed_status">%2$s の %1$d 局を更新しました。</string>
+    <string name="radio_refresh_fallback_status">ライブ一覧に接続できません。厳選局が利用可能です。</string>
+    <string name="player_waveform_cd">リアルタイム音声波形</string>
+    <string name="ai_dj_title">Gemini AI DJ</string>
+    <string name="ai_dj_subtitle">スマートミックス＆音楽アシスタント</string>
+    <string name="ai_dj_banner_title">AI DJ • スマートミックス＆チャット</string>
+    <string name="ai_dj_banner_subtitle">曲からミックス作成や音楽・EQの相談ができます</string>
+    <string name="ai_dj_tab_mix">スマートミックス</string>
+    <string name="ai_dj_tab_chat">音楽チャット</string>
+    <string name="ai_dj_mix_prompt_label">気分やシーンを入力…</string>
+    <string name="ai_dj_mix_generate">ミックス作成</string>
+    <string name="ai_dj_mix_streaming">Gemini AIが選曲中…</string>
+    <string name="ai_dj_mix_play">再生</string>
+    <string name="ai_dj_mix_save">リスト保存</string>
+    <string name="ai_dj_mix_apply_eq">%1$s EQを適用</string>
+    <string name="ai_dj_mix_no_tracks">AIミックスには先にローカル曲をスキャンしてください。</string>
+    <string name="ai_dj_chat_prompt_label">再生中の曲やEQについて質問…</string>
+    <string name="ai_dj_chat_send">送信</string>
+    <string name="ai_dj_chat_empty">Gemini AIにEQ設定や音楽の提案を尋ねてみましょう。</string>
+    <string name="ai_dj_chip_workout">高エネルギーワークアウト</string>
+    <string name="ai_dj_chip_chill">深夜のリラックス＆集中</string>
+    <string name="ai_dj_chip_roadtrip">ドライブ向けアップビート</string>
+    <string name="ai_dj_chip_now_playing_insight">現在の音質とEQを分析</string>
+    <string name="ai_dj_chip_eq_tips">この曲に最適なEQ</string>
+    <string name="ai_dj_chip_discover">ムードを提案</string>
+    <string name="ai_dj_error_timeout">AIリクエストがタイムアウトしました。再試行してください。</string>
+    <string name="ai_dj_retry">再試行</string>
+    <string name="ai_dj_clear_chat">クリア</string>
+    <string name="ai_dj_tab_for_you">おすすめ</string>
+    <string name="ai_dj_history_card_title">あなたの聴取スタイル</string>
+    <string name="ai_dj_history_plays_badge">%1$d回再生</string>
+    <string name="ai_dj_history_plays_subtitle">再生履歴の%1$d回の再生に基づいた提案</string>
+    <string name="ai_dj_history_empty_hint">曲やラジオを再生して聴取プロフィールを作成するか、ライブラリから今すぐミックスを生成できます。</string>
+    <string name="ai_dj_recent_listens_label">最近の再生</string>
+    <string name="ai_dj_clear_history">履歴をクリア</string>
+    <string name="ai_dj_foryou_generate">パーソナライズプレイリストを作成</string>
+    <string name="ai_dj_foryou_refresh">おすすめを更新</string>
+    <string name="ai_dj_foryou_streaming">再生履歴を分析中…</string>
 </resources>

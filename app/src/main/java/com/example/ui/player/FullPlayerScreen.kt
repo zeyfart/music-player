@@ -2,10 +2,15 @@ package com.example.ui.player
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -38,6 +43,7 @@ import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.AspectRatio
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.Close
@@ -118,6 +124,7 @@ import com.example.ui.components.FrostedPlayCircleButton
 import com.example.ui.components.GlassMeshBackdrop
 import com.example.ui.components.GlowingGradientSeekBar
 import com.example.ui.components.MediaArtwork
+import com.example.ui.components.RealtimeAudioWaveform
 import com.example.ui.screens.RadioStationArtwork
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.LocalRitimColors
@@ -135,6 +142,7 @@ fun FullPlayerScreen(
     playbackState: PlaybackUiState,
     lyricsState: LyricsUiState,
     sleepTimerState: SleepTimerUiState,
+    waveformLevels: List<Float> = emptyList(),
     category: CategoryOption?,
     thumbnailProvider: (String) -> File?,
     onClose: () -> Unit,
@@ -154,6 +162,7 @@ fun FullPlayerScreen(
     onCategorize: (SyncedMediaItem) -> Unit,
     onAddToPlaylist: (SyncedMediaItem) -> Unit,
     onOpenSleepTimer: () -> Unit,
+    onOpenAiDj: () -> Unit,
     onRetryLyrics: () -> Unit,
     onSearchLyrics: (String) -> Unit,
     onQueueItemClick: (Int) -> Unit
@@ -781,6 +790,33 @@ fun FullPlayerScreen(
                                         )
                                     }
                                 }
+
+                                FrostedGlassSurface(
+                                    shape = CircleShape,
+                                    subtle = true,
+                                    onClick = onOpenAiDj,
+                                    modifier = Modifier.testTag("full_player_ai_dj_chip")
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp)
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.AutoAwesome,
+                                            contentDescription = null,
+                                            tint = ritimColors.accentPill,
+                                            modifier = Modifier.size(14.dp)
+                                        )
+                                        Spacer(modifier = Modifier.width(5.dp))
+                                        Text(
+                                            text = stringResource(id = R.string.ai_dj_title),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = ritimColors.onGlass,
+                                            fontWeight = FontWeight.SemiBold,
+                                            maxLines = 1
+                                        )
+                                    }
+                                }
                             }
                         }
 
@@ -1032,6 +1068,34 @@ fun FullPlayerScreen(
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
+
+                androidx.compose.animation.AnimatedVisibility(
+                    visible = playbackState.isPlaying && !isLocalVideo,
+                    enter = androidx.compose.animation.expandVertically() + fadeIn(),
+                    exit = androidx.compose.animation.shrinkVertically() + fadeOut()
+                ) {
+                    FrostedGlassSurface(
+                        shape = RoundedCornerShape(20.dp),
+                        subtle = true,
+                        borderWidth = 1.dp,
+                        borderColor = streamAccent.copy(alpha = 0.28f),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 6.dp)
+                    ) {
+                        RealtimeAudioWaveform(
+                            levels = waveformLevels,
+                            isPlaying = playbackState.isPlaying,
+                            primaryColor = streamAccent,
+                            secondaryColor = ritimColors.playGradEnd,
+                            inactiveColor = ritimColors.sliderTrackInactive,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 8.dp)
+                                .height(30.dp)
+                        )
+                    }
+                }
             }
         }
     }

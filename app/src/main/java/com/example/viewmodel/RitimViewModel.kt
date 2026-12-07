@@ -15,9 +15,18 @@ import com.example.data.MediaGroupingMode
 import com.example.data.MediaRepository
 import com.example.data.MediaScanSummary
 import com.example.data.RitimDataRepository
+import com.example.data.ai.AiChatMessage
+import com.example.data.ai.AiChatUiState
+import com.example.data.ai.AiCuratedMix
+import com.example.data.ai.AiForYouPlaylist
+import com.example.data.ai.AiForYouUiState
+import com.example.data.ai.AiMixUiState
+import com.example.data.ai.ListeningProfileSummary
+import com.example.data.ai.RitimAiRepository
 import com.example.data.local.BatchBackupProgress
 import com.example.data.local.CloudBackupManager
 import com.example.data.local.DeviceMediaPermissions
+import com.example.data.local.ListeningHistoryEntry
 import com.example.data.local.LocalAppSettings
 import com.example.data.local.LocalGuestRepository
 import com.example.data.local.LocalMediaScanner
@@ -46,6 +55,7 @@ import com.example.player.RitimPlayerController
 import com.example.player.SleepTimerUiState
 import android.content.res.Configuration
 import androidx.annotation.StringRes
+import androidx.compose.ui.graphics.toArgb
 import com.example.R
 import com.example.ui.theme.AlbumColorExtractor
 import com.example.ui.theme.AppFontOption
@@ -55,6 +65,7 @@ import com.example.ui.theme.RitimThemeOption
 import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -100,11 +111,26 @@ class RitimViewModel(
     val playerController: RitimPlayerController = RitimPlayerController.getInstance(appContext)
     private val radioRepository = TurkishRadioRepository()
     private val lyricsRepository = LyricsRepository(appContext)
+    private val aiRepository = RitimAiRepository()
     val lastMediaScanSummary: StateFlow<MediaScanSummary?> = mediaRepository.lastScanSummary
 
     val playbackState: StateFlow<PlaybackUiState> = playerController.playbackState
     val equalizerState: StateFlow<EqualizerUiState> = playerController.equalizerState
     val sleepTimerState: StateFlow<SleepTimerUiState> = playerController.sleepTimerState
+    val waveformLevels: StateFlow<List<Float>> = playerController.waveformLevels
+
+    private val _aiForYouState = MutableStateFlow<AiForYouUiState>(AiForYouUiState.Idle)
+    val aiForYouState: StateFlow<AiForYouUiState> = _aiForYouState.asStateFlow()
+    private var aiForYouJob: Job? = null
+
+    private val _aiMixState = MutableStateFlow<AiMixUiState>(AiMixUiState.Idle)
+    val aiMixState: StateFlow<AiMixUiState> = _aiMixState.asStateFlow()
+    private var aiMixJob: Job? = null
+
+    private val _aiChatState = MutableStateFlow<AiChatUiState>(AiChatUiState.Ready())
+    val aiChatState: StateFlow<AiChatUiState> = _aiChatState.asStateFlow()
+    private var aiChatJob: Job? = null
+    private var lastAiChatPrompt: String? = null
 
     private val _lyricsState = MutableStateFlow<LyricsUiState>(LyricsUiState.Idle)
     val lyricsState: StateFlow<LyricsUiState> = _lyricsState.asStateFlow()
@@ -200,6 +226,55 @@ class RitimViewModel(
         SmartPlaylistEngine.generateSmartPlaylists(items, categories)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
 
+    val listeningProfile: StateFlow<ListeningProfileSummary> = combine(
+        localSettings,
+        mediaItemsState,
+        allCategories
+    ) { settings, itemsState, categories ->
+        val items = (itemsState as? UiState.Success)?.data.orEmpty()
+        val history = settings.listeningHistory
+        val artistCounts = linkedMapOf<String, Int>()
+        val genreCounts = linkedMapOf<String, Int>()
+
+        history.forEachIndexed { idx, entry ->
+            val weight = if (idx < 10) 2 else 1
+            val artist = entry.artist.trim()
+            if (artist.isNotBlank() && !artist.equals("<unknown>", ignoreCase = true)) {
+                artistCounts[artist] = (artistCounts[artist] ?: 0) + weight
+            }
+            val genre = entry.genre.trim()
+            if (genre.isNotBlank() && !genre.equals("<unknown>", ignoreCase = true)) {
+                genreCounts[genre] = (genreCounts[genre] ?: 0) + weight
+            }
+        }
+
+        items.forEach { item ->
+            val weight = item.playCount.toInt().coerceAtLeast(0) + (if (item.favorite) 2 else 0)
+            if (weight > 0) {
+                val artist = item.artist.trim()
+                if (artist.isNotBlank() && !artist.equals("<unknown>", ignoreCase = true)) {
+                    artistCounts[artist] = (artistCounts[artist] ?: 0) + weight
+                }
+                val genre = item.resolvedGenre(categories).trim()
+                if (genre.isNotBlank()) {
+                    genreCounts[genre] = (genreCounts[genre] ?: 0) + weight
+                }
+            }
+        }
+
+        val totalPlays = maxOf(
+            history.size,
+            items.sumOf { it.playCount }.toInt()
+        )
+        ListeningProfileSummary(
+            recentHistory = history,
+            topArtists = artistCounts.entries.sortedByDescending { it.value }.take(5).map { it.key },
+            topGenres = genreCounts.entries.sortedByDescending { it.value }.take(5).map { it.key },
+            totalPlayCount = totalPlays,
+            favoriteCount = items.count { it.favorite }
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), ListeningProfileSummary())
+
     // --- FILTER & TRANSIENT UI STATES ---
 
     private val _searchQuery = MutableStateFlow("")
@@ -273,9 +348,9 @@ class RitimViewModel(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
 
-    // --- TURKISH RADIO STATE ---
+    // --- WORLD RADIO STATE (18 LANGUAGES) ---
 
-    private val _radioStations = MutableStateFlow(radioRepository.curatedTurkishStations())
+    private val _radioStations = MutableStateFlow(radioRepository.curatedWorldStations())
     val radioStations: StateFlow<List<RadioStation>> = _radioStations.asStateFlow()
 
     private val _isRefreshingRadio = MutableStateFlow(false)
@@ -287,15 +362,24 @@ class RitimViewModel(
     private val _selectedRadioCategory = MutableStateFlow(RadioCategory.ALL)
     val selectedRadioCategory: StateFlow<RadioCategory> = _selectedRadioCategory.asStateFlow()
 
+    private val _selectedRadioLanguage = MutableStateFlow<AppLanguageOption?>(null)
+    val selectedRadioLanguage: StateFlow<AppLanguageOption?> = _selectedRadioLanguage.asStateFlow()
+
+    private var userPinnedRadioLanguage = false
+    private val enrichedLanguageCodes = mutableSetOf<String>()
+
     val filteredRadioStations: StateFlow<List<RadioStation>> = combine(
         radioStations,
         radioSearchQuery,
         selectedRadioCategory,
+        selectedRadioLanguage,
         localSettings
-    ) { stations, query, category, settings ->
+    ) { stations, query, category, langFilter, settings ->
         val q = query.trim().lowercase()
         val favIds = settings.favoriteRadioIds
         stations.filter { station ->
+            val matchesLang = langFilter == null ||
+                station.languageCode.equals(langFilter.code, ignoreCase = true)
             val matchesCat = when (category) {
                 RadioCategory.ALL -> true
                 RadioCategory.FAVORITES -> station.id in favIds
@@ -305,10 +389,12 @@ class RitimViewModel(
                 station.name.lowercase().contains(q) ||
                 station.slogan.lowercase().contains(q) ||
                 station.cityOrFrequency.lowercase().contains(q) ||
+                station.languageLabel.lowercase().contains(q) ||
+                station.countryCode.lowercase().contains(q) ||
                 station.category.labelTr.lowercase().contains(q)
-            matchesCat && matchesQuery
+            matchesLang && matchesCat && matchesQuery
         }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), radioRepository.curatedTurkishStations())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), radioRepository.curatedWorldStations())
 
     private val deviceScanMutex = Mutex()
     private var mediaObserverDebounceJob: Job? = null
@@ -316,8 +402,20 @@ class RitimViewModel(
 
     init {
         playerController.setOnTrackStartedListener { item ->
-            if (!item.id.startsWith("radio_")) {
-                viewModelScope.launch {
+            val isRadio = item.id.startsWith("radio_")
+            val entry = ListeningHistoryEntry(
+                itemId = item.id,
+                title = item.title,
+                artist = item.artist,
+                album = item.album,
+                genre = item.resolvedGenre(allCategories.value),
+                categoryId = item.categoryId,
+                isRadio = isRadio,
+                playedAtEpochMs = System.currentTimeMillis()
+            )
+            viewModelScope.launch {
+                localPrefs.recordListeningHistory(entry)
+                if (!isRadio) {
                     repository.incrementPlayCount(currentUserId, item.id)
                 }
             }
@@ -327,7 +425,6 @@ class RitimViewModel(
         }
         initializeUserAndSync()
         registerDeviceMediaObserver()
-        refreshTurkishRadioStations(silent = true)
         observePlaybackForLyrics()
         observePlaybackForDynamicTheme()
     }
@@ -425,6 +522,17 @@ class RitimViewModel(
     private fun initializeUserAndSync() {
         viewModelScope.launch {
             val local = localPrefs.settingsFlow.first()
+            playerController.restoreEqualizerState(
+                enabled = local.eqEnabled,
+                preset = EqualizerPreset.fromName(local.eqPresetName),
+                bandLevels = local.eqBandLevels,
+                bassBoostStrength = local.eqBassBoost
+            )
+            if (!userPinnedRadioLanguage) {
+                _selectedRadioLanguage.value = local.languageOption
+            }
+            refreshRadioStationsForLanguage(local.languageOption, silent = true)
+
             repository.ensureUserProfile(
                 userId = currentUserId,
                 displayName = if (isGuest) {
@@ -820,19 +928,40 @@ class RitimViewModel(
         _selectedRadioCategory.value = category
     }
 
+    fun setSelectedRadioLanguage(languageOption: AppLanguageOption?) {
+        userPinnedRadioLanguage = true
+        _selectedRadioLanguage.value = languageOption
+        if (languageOption != null && languageOption.code !in enrichedLanguageCodes) {
+            refreshRadioStationsForLanguage(languageOption, silent = true)
+        }
+    }
+
     fun refreshTurkishRadioStations(silent: Boolean = false) {
+        val targetLang = _selectedRadioLanguage.value ?: localSettings.value.languageOption
+        refreshRadioStationsForLanguage(targetLang, silent = silent)
+    }
+
+    fun refreshRadioStationsForLanguage(languageOption: AppLanguageOption, silent: Boolean = false) {
         viewModelScope.launch {
             _isRefreshingRadio.value = true
-            radioRepository.fetchEnrichedTurkishStations()
-                .onSuccess { merged ->
-                    _radioStations.value = merged
+            radioRepository.fetchEnrichedStationsForLanguage(languageOption)
+                .onSuccess { mergedForLang ->
+                    enrichedLanguageCodes.add(languageOption.code)
+                    val others = _radioStations.value.filterNot {
+                        it.languageCode.equals(languageOption.code, ignoreCase = true)
+                    }
+                    _radioStations.value = mergedForLang + others
                     if (!silent) {
-                        _statusMessage.value = "${merged.size} canlı Türkiye radyosu güncellendi."
+                        _statusMessage.value = localizedString(
+                            R.string.radio_refreshed_status,
+                            mergedForLang.size,
+                            languageOption.nativeName
+                        )
                     }
                 }
                 .onFailure {
                     if (!silent) {
-                        _statusMessage.value = "Canlı dizin güncellenemedi; hazır popüler Türkiye radyoları aktif."
+                        _statusMessage.value = localizedString(R.string.radio_refresh_fallback_status)
                     }
                 }
             _isRefreshingRadio.value = false
@@ -908,11 +1037,37 @@ class RitimViewModel(
         }
     }
 
-    fun setEqualizerEnabled(enabled: Boolean) = playerController.setEqualizerEnabled(enabled)
-    fun applyEqualizerPreset(preset: EqualizerPreset) = playerController.applyEqualizerPreset(preset)
-    fun setEqualizerBandLevel(bandIndex: Int, normalizedLevel: Float) =
+    fun setEqualizerEnabled(enabled: Boolean) {
+        playerController.setEqualizerEnabled(enabled)
+        persistCurrentEqualizerState()
+    }
+
+    fun applyEqualizerPreset(preset: EqualizerPreset) {
+        playerController.applyEqualizerPreset(preset)
+        persistCurrentEqualizerState()
+    }
+
+    fun setEqualizerBandLevel(bandIndex: Int, normalizedLevel: Float) {
         playerController.setEqualizerBandLevel(bandIndex, normalizedLevel)
-    fun setBassBoostStrength(strength: Float) = playerController.setBassBoostStrength(strength)
+        persistCurrentEqualizerState()
+    }
+
+    fun setBassBoostStrength(strength: Float) {
+        playerController.setBassBoostStrength(strength)
+        persistCurrentEqualizerState()
+    }
+
+    private fun persistCurrentEqualizerState() {
+        val current = equalizerState.value
+        viewModelScope.launch {
+            localPrefs.saveEqualizerSettings(
+                enabled = current.enabled,
+                presetName = current.activePreset.name,
+                bandLevels = current.bands.map { it.normalizedLevel },
+                bassBoost = current.bassBoostStrength
+            )
+        }
+    }
 
     fun startSleepTimer(durationMinutes: Int) {
         val safeMinutes = durationMinutes.coerceIn(1, 240)
@@ -1255,6 +1410,11 @@ class RitimViewModel(
     fun selectLanguage(languageOption: AppLanguageOption) {
         viewModelScope.launch {
             localPrefs.saveLanguage(languageOption)
+            userPinnedRadioLanguage = false
+            _selectedRadioLanguage.value = languageOption
+            if (languageOption.code !in enrichedLanguageCodes) {
+                refreshRadioStationsForLanguage(languageOption, silent = true)
+            }
             val locale = Locale.forLanguageTag(languageOption.code)
             val config = Configuration(appContext.resources.configuration).apply {
                 setLocale(locale)
@@ -1313,11 +1473,197 @@ class RitimViewModel(
         }
     }
 
+    // --- GEMINI AI DJ MIX & MUSIC ASSISTANT ---
+
+    fun generateAiForYouPlaylists() {
+        val libraryItems = (mediaItemsState.value as? UiState.Success)?.data.orEmpty()
+        if (libraryItems.isEmpty()) {
+            _aiForYouState.value = AiForYouUiState.Error(localizedString(R.string.ai_dj_mix_no_tracks))
+            return
+        }
+
+        aiForYouJob?.cancel()
+        aiForYouJob = viewModelScope.launch {
+            _aiForYouState.value = AiForYouUiState.Loading
+            try {
+                val result = aiRepository.generatePersonalizedHistoryRecommendations(
+                    libraryItems = libraryItems,
+                    profile = listeningProfile.value,
+                    languageName = localSettings.value.languageOption.nativeName,
+                    onStreamingProgress = { chars ->
+                        _aiForYouState.value = AiForYouUiState.Streaming(chars)
+                    }
+                )
+                _aiForYouState.value = AiForYouUiState.Success(result)
+            } catch (e: TimeoutCancellationException) {
+                Log.e(TAG, "Gemini AI DJ personalized recommendations timed out", e)
+                _aiForYouState.value = AiForYouUiState.Error(localizedString(R.string.ai_dj_error_timeout))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Gemini AI DJ personalized recommendations failed", e)
+                _aiForYouState.value = AiForYouUiState.Error(
+                    e.localizedMessage ?: localizedString(R.string.ai_dj_error_timeout)
+                )
+            }
+        }
+    }
+
+    fun saveAiForYouPlaylist(playlist: AiForYouPlaylist) {
+        val hex = String.format("#%06X", 0xFFFFFF and localSettings.value.themeOption.previewPrimary.toArgb())
+        createPlaylist(
+            name = playlist.title,
+            description = playlist.reason,
+            accentHex = hex,
+            initialTrackIds = playlist.tracks.map { it.id }
+        )
+    }
+
+    fun clearListeningHistory() {
+        viewModelScope.launch {
+            localPrefs.clearListeningHistory()
+            _aiForYouState.value = AiForYouUiState.Idle
+        }
+    }
+
+    fun generateAiSmartMix(prompt: String) {
+        val trimmed = prompt.trim()
+        if (trimmed.isEmpty()) return
+        val libraryItems = (mediaItemsState.value as? UiState.Success)?.data.orEmpty()
+        if (libraryItems.isEmpty()) {
+            _aiMixState.value = AiMixUiState.Error(localizedString(R.string.ai_dj_mix_no_tracks))
+            return
+        }
+
+        aiMixJob?.cancel()
+        aiMixJob = viewModelScope.launch {
+            _aiMixState.value = AiMixUiState.Loading
+            try {
+                val mix = aiRepository.generateSmartMix(
+                    userPrompt = trimmed,
+                    libraryItems = libraryItems,
+                    profile = listeningProfile.value,
+                    languageName = localSettings.value.languageOption.nativeName,
+                    onStreamingProgress = { chars ->
+                        _aiMixState.value = AiMixUiState.Streaming(chars)
+                    }
+                )
+                _aiMixState.value = AiMixUiState.Success(mix)
+            } catch (e: TimeoutCancellationException) {
+                Log.e(TAG, "Gemini AI Smart Mix timed out", e)
+                _aiMixState.value = AiMixUiState.Error(localizedString(R.string.ai_dj_error_timeout))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Gemini AI Smart Mix failed", e)
+                _aiMixState.value = AiMixUiState.Error(
+                    e.localizedMessage ?: localizedString(R.string.ai_dj_error_timeout)
+                )
+            }
+        }
+    }
+
+    fun saveAiMixAsPlaylist(mix: AiCuratedMix) {
+        val hex = String.format("#%06X", 0xFFFFFF and localSettings.value.themeOption.previewPrimary.toArgb())
+        createPlaylist(
+            name = mix.title,
+            description = mix.moodSummary,
+            accentHex = hex,
+            initialTrackIds = mix.tracks.map { it.id }
+        )
+    }
+
+    fun sendAiChatMessage(prompt: String) {
+        val trimmed = prompt.trim()
+        if (trimmed.isEmpty()) return
+        lastAiChatPrompt = trimmed
+
+        val existingMessages = when (val current = _aiChatState.value) {
+            is AiChatUiState.Ready -> current.messages
+            is AiChatUiState.Loading -> current.messages
+            is AiChatUiState.Streaming -> current.messages
+            is AiChatUiState.Error -> current.messages
+        }
+        val userMessage = AiChatMessage(
+            id = "u_${System.currentTimeMillis()}",
+            isUser = true,
+            text = trimmed
+        )
+        val updatedWithUser = existingMessages + userMessage
+
+        aiChatJob?.cancel()
+        aiChatJob = viewModelScope.launch {
+            _aiChatState.value = AiChatUiState.Loading(updatedWithUser)
+            try {
+                val libraryCount = (mediaItemsState.value as? UiState.Success)?.data?.size ?: 0
+                val reply = aiRepository.sendMusicChatStream(
+                    userPrompt = trimmed,
+                    priorMessages = existingMessages,
+                    currentTrack = playbackState.value.currentItem,
+                    activeRadio = playbackState.value.activeRadioStation,
+                    eqState = equalizerState.value,
+                    profile = listeningProfile.value,
+                    libraryCount = libraryCount,
+                    languageName = localSettings.value.languageOption.nativeName,
+                    onChunkAccumulated = { partial ->
+                        _aiChatState.value = AiChatUiState.Streaming(updatedWithUser, partial)
+                    }
+                )
+                val modelMessage = AiChatMessage(
+                    id = "m_${System.currentTimeMillis()}",
+                    isUser = false,
+                    text = reply
+                )
+                _aiChatState.value = AiChatUiState.Ready(updatedWithUser + modelMessage)
+            } catch (e: TimeoutCancellationException) {
+                Log.e(TAG, "Gemini AI chat timed out", e)
+                _aiChatState.value = AiChatUiState.Error(
+                    message = localizedString(R.string.ai_dj_error_timeout),
+                    messages = updatedWithUser
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Gemini AI chat failed", e)
+                _aiChatState.value = AiChatUiState.Error(
+                    message = e.localizedMessage ?: localizedString(R.string.ai_dj_error_timeout),
+                    messages = updatedWithUser
+                )
+            }
+        }
+    }
+
+    fun retryLastAiChat() {
+        val last = lastAiChatPrompt ?: return
+        val currentMessages = when (val current = _aiChatState.value) {
+            is AiChatUiState.Ready -> current.messages
+            is AiChatUiState.Loading -> current.messages
+            is AiChatUiState.Streaming -> current.messages
+            is AiChatUiState.Error -> current.messages
+        }
+        val cleaned = if (currentMessages.lastOrNull()?.isUser == true) {
+            currentMessages.dropLast(1)
+        } else {
+            currentMessages
+        }
+        _aiChatState.value = AiChatUiState.Ready(cleaned)
+        sendAiChatMessage(last)
+    }
+
+    fun clearAiChat() {
+        aiChatJob?.cancel()
+        lastAiChatPrompt = null
+        _aiChatState.value = AiChatUiState.Ready()
+    }
+
     override fun onCleared() {
         super.onCleared()
         // Keep singleton playerController running in RitimPlaybackService for background playback!
         playerController.setOnTrackStartedListener(null)
         playerController.setOnSleepTimerFinishedListener(null)
+        aiForYouJob?.cancel()
+        aiMixJob?.cancel()
+        aiChatJob?.cancel()
         lyricsFetchJob?.cancel()
         paletteExtractionJob?.cancel()
         mediaObserverDebounceJob?.cancel()
